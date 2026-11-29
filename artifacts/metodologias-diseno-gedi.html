@@ -1,0 +1,1087 @@
+<title>Metodologías del Diseño GEDI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400..700;1,400&family=Chivo+Mono:wght@400..500&display=swap">
+<style>
+/* Layout: hoja de estudio — banda oscura arriba con la cuenta atrás, pestañas fijas; el test ocupa el centro en una columna. Paleta cool-grey-cobalt, Chivo + Chivo Mono (deal de tasteskill, página de software). */
+:root{
+  --paper:#EEF0F3; --sheet:#FBFBFC; --surface:#E2E5EA; --ink:#0B0C0E; --muted:#5D6470; --line:#D3D7DE;
+  --accent:#1F2DE6; --accent-ink:#FFFFFF; --accent-soft:#E2E4FB; --mark:#1F2DE6;
+  --inv-bg:#0B0C0E; --inv-ink:#EEF0F3; --inv-muted:#8E8F92; --inv-line:#26282C;
+  --good:#17703A; --good-soft:#DDF0E3; --bad:#B42318; --bad-soft:#FBE4E1; --warn:#8A5A00; --warn-soft:#F7EDD6;
+  --f-display:"Chivo",system-ui,sans-serif; --f-body:"Chivo",system-ui,sans-serif;
+  --f-mono:"Chivo Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
+  --m-in:150ms; --m-out:120ms; --m-press:90ms;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A0D14; --sheet:#131824; --surface:#1A2030; --ink:#E9EDF3; --muted:#9099A8; --line:#262D3D;
+  --accent:#5AB9FC; --accent-ink:#0A0D14; --accent-soft:#132A3F; --mark:#5AB9FC;
+  --inv-bg:#05070B; --inv-ink:#E9EDF3; --inv-muted:#8E97A6; --inv-line:#1C2230;
+  --good:#5BD07A; --good-soft:#132C1C; --bad:#FF7B6E; --bad-soft:#3A1A17; --warn:#F0B44C; --warn-soft:#33270F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0A0D14; --sheet:#131824; --surface:#1A2030; --ink:#E9EDF3; --muted:#9099A8; --line:#262D3D;
+  --accent:#5AB9FC; --accent-ink:#0A0D14; --accent-soft:#132A3F; --mark:#5AB9FC;
+  --inv-bg:#05070B; --inv-ink:#E9EDF3; --inv-muted:#8E97A6; --inv-line:#1C2230;
+  --good:#5BD07A; --good-soft:#132C1C; --bad:#FF7B6E; --bad-soft:#3A1A17; --warn:#F0B44C; --warn-soft:#33270F; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--inv-bg)}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:400}
+h3{font-size:1.2rem;font-weight:500;letter-spacing:-.02em}
+h4{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+p{margin:.5em 0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--inv-bg);color:var(--inv-ink)}
+header.top .wrap{padding-block:18px 14px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{font-family:var(--f-display);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.brand .sub{color:var(--inv-muted);font-weight:400}
+.code-tag{font-family:var(--f-mono);font-size:.78rem;color:var(--inv-muted);border:1px solid var(--inv-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--inv-bg);border-bottom:1px solid var(--inv-line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;position:relative;text-decoration:none;color:var(--inv-muted);font-weight:500;font-size:.94rem;padding:13px 14px 12px;min-height:44px;transition:color var(--m-out) var(--ease)}
+nav.tabs a::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--inv-ink);transform:scaleX(0);transform-origin:right;transition:transform var(--m-out) var(--ease)}
+nav.tabs a:hover{color:var(--inv-ink);transition-duration:var(--m-in)}
+nav.tabs a:hover::after{transform:scaleX(1);transform-origin:left;transition-duration:var(--m-in)}
+nav.tabs a[aria-current="page"]{color:var(--inv-ink)}
+nav.tabs a[aria-current="page"]::after{transform:scaleX(1);background:var(--accent)}
+nav.tabs a .n{font-family:var(--f-mono);font-size:.72rem;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:0 6px;margin-left:6px}
+nav.tabs a .n:empty{display:none}
+main{padding-block:28px 64px}
+section.view{display:none}
+section.view.on{display:block}
+.hero{background:var(--inv-bg);color:var(--inv-ink);border-radius:18px;padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px 48px;border:1px solid var(--inv-line);align-items:end;margin-bottom:16px}
+.hero .eyebrow{color:var(--inv-muted)}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.2rem);font-weight:400;letter-spacing:-.04em;line-height:1.02;margin:12px 0 14px}
+.hero h1 .ln{display:block}
+.hero h1 .ln.dim{color:var(--inv-muted)}
+[data-enter] .ln:nth-child(3){animation-delay:.2s}
+.hero p{color:var(--inv-muted);max-width:46ch;margin:0 0 22px;font-size:1.05rem}
+.hero .count{border-left:1px solid var(--inv-line);padding-left:clamp(0px,3vw,40px)}
+.hero .count .big{font-size:clamp(4rem,11vw,8rem);font-weight:400;letter-spacing:-.05em}
+.hero .count .muted{color:var(--inv-muted)}
+.hero button:not(.primary){background:transparent;color:var(--inv-ink);border-color:var(--inv-line)}
+.hero button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+[data-enter] .ln,[data-enter] .e{opacity:0;transform:translateY(14px);animation:enter .7s var(--ease-enter) forwards}
+[data-enter] .ln:nth-child(2){animation-delay:.12s}
+[data-enter] .e1{animation-delay:.3s} [data-enter] .e2{animation-delay:.42s} [data-enter] .e3{animation-delay:.5s}
+@keyframes enter{to{opacity:1;transform:none}}
+@media (max-width:600px){.brand .sub,.code-tag{display:none}.hero .row>a{flex:1 1 100%}.hero .row button{width:100%}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .count{border-left:0;border-top:1px solid var(--inv-line);padding:18px 0 0}}
+.lead{font-size:1.05rem;color:var(--muted);max-width:68ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
+a.card{display:block;color:inherit;text-decoration:none;transition:transform var(--m-out) var(--ease),border-color var(--m-out) var(--ease),box-shadow var(--m-out) var(--ease)}
+@media (hover:hover) and (pointer:fine){a.card:hover{transform:translateY(-2px);border-color:var(--muted);box-shadow:0 10px 24px rgba(11,12,14,.08);transition-duration:180ms}}
+a.card .go{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-weight:500;color:var(--accent)}
+a.card .go svg{transition:transform var(--m-out) var(--ease)}
+a.card:hover .go svg{transform:translateX(3px);transition-duration:var(--m-in)}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big{font-family:var(--f-display);font-size:2.6rem;font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.warn-box,.tip{border-radius:8px;padding:12px 16px;margin:12px 0}
+.warn-box{background:var(--warn-soft)}
+.tip{background:var(--accent-soft)}
+.warn-box b:first-child,.tip b:first-child{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--line);white-space:nowrap}
+.pill.yes{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.pill.mid{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.pill.no{background:transparent;border-style:dashed;color:var(--muted)}
+button{font:500 .94rem var(--f-body);border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;
+  transition:transform var(--m-out) var(--ease),background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease),color var(--m-out) var(--ease)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled):hover{transform:translateY(-1px);border-color:var(--muted);background:color-mix(in srgb,var(--sheet) 86%,var(--ink));transition-duration:var(--m-in)}
+  button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink));border-color:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+  .hero button:not(.primary):hover{background:rgba(255,255,255,.06);border-color:var(--inv-muted)}
+  .opts button:not(:disabled):hover{transform:none;border-color:var(--ink);background:var(--sheet)}
+}
+button:not(:disabled):active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+button.chip{font-size:.85rem;padding:6px 13px;min-height:36px;border-radius:999px}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.opts button:disabled{opacity:1;color:var(--muted)}
+.opts button.right:disabled{color:var(--good)}
+.opts button.wrong:disabled{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* apuntes */
+.notes{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+.toc{position:sticky;top:64px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.88rem}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:3px 0}
+article.doc{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(18px,4vw,40px) 30px;min-width:0}
+article.doc>section{border-bottom:1px solid var(--line);padding-block:18px 24px}
+article.doc>section:last-child{border-bottom:0}
+article.doc p,article.doc li{max-width:72ch}
+article.doc h3{margin-top:1.1em}
+.blocktag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+.src{font-size:.8rem;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.steps span{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:3px 8px}
+.steps span b{font-family:var(--f-mono);color:var(--accent);margin-right:4px}
+.def{background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:10px 0}
+/* test */
+.quiz{max-width:780px;margin:0 auto}
+.topicbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.progress span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .24s var(--ease)}
+.q{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:22px clamp(18px,3vw,28px)}
+.q .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q .stem{font-family:var(--f-display);font-size:clamp(1.2rem,2.4vw,1.45rem);font-weight:400;letter-spacing:-.02em;line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:400;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;line-height:1.45}
+.opts button .k{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opts button.picked{border-color:var(--accent);background:var(--accent-soft)}
+.expl{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.expl .verdict{font-weight:700}
+.expl .verdict.ok{color:var(--good)} .expl .verdict.ko{color:var(--bad)}
+.scorebar{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;margin-bottom:6px}
+.scorebar .big{font-size:2rem}
+.sim-q{margin-bottom:14px}
+.timer{font-family:var(--f-mono);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.stat-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 60px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.stat-row:last-child{border-bottom:0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--accent)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:var(--sheet)}
+footer .wrap{padding-block:18px 26px;font-size:.84rem;color:var(--muted)}
+@media (max-width:860px){.notes{grid-template-columns:1fr}.toc{position:static}}
+@media (max-width:520px){.stat-row{grid-template-columns:minmax(0,1fr) 70px 44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}[data-enter] .ln,[data-enter] .e{opacity:1;transform:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">MD</span>Metodologías del Diseño <span class="sub">· GEDI 1.º · Elisava</span></div>
+    <span class="code-tag">Código 17047 · 6 ECTS</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio">Inicio</a>
+    <a href="#temario">Qué entra</a>
+    <a href="#apuntes">Apuntes</a>
+    <a href="#test">Test por temas</a>
+    <a href="#simulacro">Simulacro</a>
+    <a href="#falladas">Falladas<span class="n" id="nfail"></span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+  <div class="hero" data-enter>
+    <div>
+      <div class="eyebrow e e1">Prueba de investigación teórica · tipo test</div>
+      <h1><span class="ln">Parcial de Metodologías</span><span class="ln">del Diseño</span><span class="ln dim">2 de diciembre</span></h1>
+      <p class="e e2">Vale el 20 % de la nota y se puede recuperar. Aquí tienes <span id="nq">todas las</span> preguntas con su explicación, simulacros de 25 y un repaso de las que fallas.</p>
+      <div class="row e e3">
+        <a href="#test"><button class="primary" type="button">Practicar por temas</button></a>
+        <a href="#simulacro"><button type="button">Hacer un simulacro</button></a>
+      </div>
+    </div>
+    <div class="count e e3">
+      <div class="big" id="days">–</div><div class="muted" id="days-label">días</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="eyebrow">Tu progreso en este navegador</div>
+    <div id="home-stats" style="margin-top:8px"></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card">
+      <div class="eyebrow">Qué cuenta el examen</div>
+      <p>Es la actividad <b>«Prueba de investigación teórica»</b> del plan docente: <b>20 %</b> de la nota (sistema P-4, exámenes). Es la única actividad recuperable de la asignatura.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Regla que importa</div>
+      <p>Para calcular la nota final necesitas como mínimo un <b>4</b> en la media de los exámenes. Si suspendes, puedes recuperarlo (máximo un 50 % de la asignatura).</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Cómo usar esta web</div>
+      <p>1. Repasa <a href="#apuntes">Apuntes</a>. 2. Practica en <a href="#test">Test por temas</a>, con la explicación de cada respuesta. 3. Haz <a href="#simulacro">simulacros</a> de 25 preguntas. 4. Repite tus <a href="#falladas">falladas</a> hasta vaciarlas.</p>
+    </div>
+  </div>
+
+  <div class="warn-box"><b>Fecha y temario sin confirmar en el campus</b>
+    El plan de trabajo situaba esta prueba el <b>11 de noviembre</b> (semana 9). Ni el calendario de Moodle ni ningún aviso recogen el <b>2 de diciembre</b>, ni la duración, el número de preguntas o si las respuestas mal resta. Confírmalo con el profesorado. El temario de esta web sale del plan de trabajo, del plan docente y de las lecturas obligatorias; mira <a href="#temario">Qué entra</a>.
+  </div>
+</section>
+
+<!-- ============ TEMARIO ============ -->
+<section class="view" id="v-temario">
+  <h2>Qué entra en el parcial</h2>
+  <p class="lead">El profesorado no ha publicado en Moodle las diapositivas de las sesiones de aula. Esta lista cruza las sesiones de aula del plan de trabajo anteriores al 2 de diciembre con el plan docente y las lecturas obligatorias del IM.</p>
+  <div class="row" style="margin:12px 0 14px">
+    <span class="pill yes">Con diapositivas</span><span class="pill mid">Tema del plan, sin diapositivas</span><span class="pill no">Probablemente no entra</span>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Sem.</th><th>Fecha</th><th>Sesión de aula</th><th>Material</th><th>Tema en esta web</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>16 sep</td><td>Introducción a la ingeniería en diseño industrial y su metodología</td><td><span class="pill mid">Plan + lecturas</span></td><td>Proceso y método · Design thinking</td></tr>
+        <tr><td>2</td><td>23 sep</td><td>Sesiones dinámicas, ODS y fichas del IM · Charla de diseño inclusivo</td><td><span class="pill yes">Diapositivas de inclusión</span></td><td>Diseño inclusivo · ODS</td></tr>
+        <tr><td>3–5</td><td>30 sep – 14 oct</td><td>Sesiones dinámicas: investigar, prototipar, comunicar (Wallmap, propuesta de valor)</td><td><span class="pill mid">Taller</span></td><td>User research · Prototipado · Creatividad</td></tr>
+        <tr><td>6</td><td>21 oct</td><td>Metodologías de la investigación y criterios del uso de la información (biblioteca)</td><td><span class="pill mid">Plan</span></td><td>Investigación e información</td></tr>
+        <tr><td>7</td><td>28 oct</td><td>User research</td><td><span class="pill mid">Plan</span></td><td>User research</td></tr>
+        <tr><td>8</td><td>4 nov</td><td>Ergonomía</td><td><span class="pill mid">Plan</span></td><td>Ergonomía</td></tr>
+        <tr><td>9</td><td>11 nov</td><td>Diseño experimental · Iteración en el proceso de diseño</td><td><span class="pill yes">Diapositivas de clase</span></td><td>Diseño experimental · Iteración</td></tr>
+        <tr><td>10</td><td>18 nov</td><td>FORUM: charlas con profesionales</td><td><span class="pill no">Sin teoría</span></td><td>—</td></tr>
+        <tr><td>11</td><td>25 nov</td><td>Roles of prototyping · Habilidad técnica y herramientas</td><td><span class="pill mid">Plan</span></td><td>Prototipado</td></tr>
+        <tr><td>13–14</td><td>9 y 16 dic</td><td>Comunicación oral · Propiedad intelectual · Reflexión crítica</td><td><span class="pill no">Después del parcial</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h4>Lecturas obligatorias (enunciado del IM)</h4>
+      <ul class="small" style="padding-left:18px;margin:8px 0">
+        <li>Brown, Tim. 2008. «Design Thinking». <i>Harvard Business Review</i>.</li>
+        <li>Del Corral, Anna M.ª et al. 2016. «Una mirada a l’Enginyeria de Disseny Industrial d’ELISAVA». <i>Temes de Disseny</i> 32.</li>
+        <li>IDEO. 2015. <i>The Field Guide to Human-Centered Design</i>.</li>
+        <li>Munari, Bruno. <i>¿Cómo nacen los objetos?</i> Gustavo Gili.</li>
+        <li>Nessler, Dan. 2018. «How to apply a design thinking, HCD, UX or any creative process from scratch». Medium.</li>
+        <li>Van Boeijen, Annemiek et al. 2014. <i>Delft Design Guide</i>. BIS Publishers.</li>
+        <li>Verweij, Lucas. 2015. «Prescribed design processes are for bad designers». Dezeen.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Contenidos del plan docente</h4>
+      <p class="small"><b>I.</b> Metodología científica: proceso de trabajo, métodos y ciencia, técnicas de investigación, métodos de análisis.<br>
+      <b>II.</b> Metodologías de diseño: centrado en la persona, experimentación y crítica, prospectivas y diseño especulativo, técnicas de creatividad.<br>
+      <b>III.</b> Metodologías de desarrollo: ingeniería de desarrollo, materiales, ergonomía, viabilidad, propuesta de valor.<br>
+      <b>IV.</b> Metodologías de comunicación: prototipado para comunicar, estructura de un documento de investigación, citación.</p>
+      <p class="src">Fuentes: Plan de trabajo y Plan docente (aula.elisava.net, curso 3162), enunciado del IM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APUNTES ============ -->
+<section class="view" id="v-apuntes">
+  <div class="notes">
+    <nav class="toc" aria-label="Índice de los apuntes" id="toc"></nav>
+    <article class="doc">
+
+<section id="ap-lect">
+  <span class="blocktag">Lecturas obligatorias</span>
+  <h2>Resumen de las lecturas del IM</h2>
+  <div class="warn-box"><b>De dónde sale cada resumen</b>He leído el texto original de <b>Verweij</b> (Dezeen) y de las mentalidades de <b>IDEO</b> (Design Kit). <b>Brown</b> (HBR, con muro de pago), <b>Nessler</b> (Medium) y <b>Del Corral</b> (RACO) bloquean la descarga, y <b>Munari</b> y la <b>Delft Design Guide</b> son libros. Esos resúmenes salen de lo que se sabe de cada obra y no los he comprobado con el texto: contrástalos con tu copia.</div>
+
+  <h3>Lucas Verweij · «Prescribed design processes are for bad designers» · Dezeen, 7 oct 2015 <span class="pill yes">Texto leído</span></h3>
+  <ul>
+    <li>El diseño vive una <b>crisis de identidad</b>: unos dicen que es creatividad aplicada, otros que es oficio ligado a la producción industrial y otros que es una actitud emprendedora. Aun así, casi todos describen igual el «proceso de diseño».</li>
+    <li>El proceso arquetípico tiene <b>cinco fases</b>: <b>analítica, síntesis, creativa, ejecutiva y de prueba</b>. Hay variantes de <b>tres</b> (think, create, act) a <b>siete</b> (define, research, ideation, prototype, select, implement, learn), y casi no cambian entre producto, gráfico, arquitectura o diseño social.</li>
+    <li>Su tesis: <b>«these prescribed design processes are for bad designers. Good designers don't use them.»</b> Como mucho ayudan si no tienes ideas y necesitas enseñar algo antes de la entrega.</li>
+    <li><b>Dos problemas</b> del modelo: 1) encierra la creatividad en una fase corta, cuando en un buen diseñador está en todo el proceso; 2) los procesos de un buen diseñador <b>nunca se repiten</b>, solo se pueden describir <b>después</b> y no se pueden fijar de antemano.</li>
+    <li>El proceso real es <b>caótico</b>: se salta pasos, se alarga, se repite, a veces va al revés (un modelo antes que el concepto). Hay tantos procesos como diseñadores; cita a Sagmeister, Gehry, Starck y Urquiola.</li>
+    <li>¿Por qué existen estos esquemas? Los diseñadores los usan para <b>tranquilizar al cliente</b> y dividir el trabajo en partes facturables. Pero los verdaderos culpables son quienes «venden el proceso»: <b>design managers, design thinkers y escritores de diseño</b>.</li>
+    <li>La gestión se puede guionizar; la creatividad no: «Creativity can't be duplicated in laboratory conditions». La compara con el <b>amor</b>: se puede observar, pero no repetir a demanda. Cierra pidiendo dejar de presentar el diseño como un simple proceso de gestión.</li>
+  </ul>
+
+  <h3>IDEO.org · <i>The Field Guide to Human-Centered Design</i> · 2015 <span class="pill yes">Texto leído (Design Kit)</span></h3>
+  <ul>
+    <li>Guía para el sector social con las <b>mentalidades</b>, <b>57 métodos</b> y casos reales. Fases: <b>Inspiración</b> (entender a las personas), <b>Ideación</b> (dar sentido a lo aprendido, generar ideas y prototipar) e <b>Implementación</b> (llevar la solución al mundo).</li>
+    <li><b>Aprende del fracaso</b>: «no lo veas como un fracaso, sino como experimentos de los que aprender».</li>
+    <li><b>Hazlo (Make it)</b>: hacer tangible una idea es la mejor forma de pensarla; quitas riesgo haciendo algo simple primero.</li>
+    <li><b>Confianza creativa</b>: todo el mundo es creativo; la creatividad es una forma de abordar el mundo, no saber dibujar.</li>
+    <li><b>Empatía</b>: ponerse en el lugar de las personas para las que diseñas; son tu hoja de ruta.</li>
+    <li><b>Abraza la ambigüedad</b>: empezar sin saber la respuesta da permiso para explorar.</li>
+    <li><b>Optimismo</b>: todo problema tiene solución; las restricciones empujan a soluciones inesperadas.</li>
+    <li><b>Itera, itera, itera</b>: el feedback de las personas guía la evolución; no acertarás a la primera.</li>
+  </ul>
+
+  <h3>Tim Brown · «Design Thinking» · <i>Harvard Business Review</i>, junio 2008 <span class="pill mid">Sin comprobar con el texto</span></h3>
+  <ul>
+    <li>El diseño solía entrar <b>al final</b> del desarrollo para embellecer el producto. Brown propone llevarlo <b>al principio</b> y aplicarlo a servicios, procesos y estrategia.</li>
+    <li>Define el design thinking como usar la sensibilidad y los métodos del diseñador para unir lo que la gente <b>necesita</b>, lo que la tecnología hace <b>factible</b> y lo que un negocio hace <b>viable</b>.</li>
+    <li><b>Edison</b> como ejemplo: la bombilla era poco más que un truco sin un <b>sistema</b> de generación y distribución eléctrica, así que lo creó también (esto sí aparece en la parte pública del artículo).</li>
+    <li>Perfil del design thinker: <b>empatía, pensamiento integrador, optimismo, experimentalismo y colaboración</b>.</li>
+    <li>Tres espacios que se solapan y no son pasos lineales: <b>inspiración, ideación e implementación</b>.</li>
+    <li>Casos que cita: el cambio de turno de enfermería en <b>Kaiser Permanente</b>, la bicicleta <b>Coasting</b> de Shimano y el programa «Keep the Change» de <b>Bank of America</b>.</li>
+  </ul>
+
+  <h3>Dan Nessler · «How to apply a design thinking, HCD, UX or any creative process from scratch» · Medium <span class="pill mid">Sin comprobar con el texto</span></h3>
+  <ul>
+    <li>Revisa el <b>doble diamante</b> del Design Council y le añade detalle práctico.</li>
+    <li>Primer diamante, <b>espacio del problema</b> («doing the right thing»): <b>investigar</b> (descubrir, recoger insights) y <b>sintetizar</b> (definir el área en la que centrarse).</li>
+    <li>En medio, el reto reformulado como pregunta <b>«How might we…?»</b>.</li>
+    <li>Segundo diamante, <b>espacio de la solución</b> («doing things right»): <b>idear</b> (desarrollar posibles soluciones, prototipar) e <b>implementar</b> (entregar lo que funciona).</li>
+    <li>El proceso no es lineal: se vuelve atrás e itera, y propone métodos concretos para cada fase.</li>
+  </ul>
+
+  <h3>Bruno Munari · <i>¿Cómo nacen los objetos?</i> (<i>Da cosa nasce cosa</i>, 1981) <span class="pill mid">Libro</span></h3>
+  <ul>
+    <li>El <b>método proyectual</b> es una serie de operaciones necesarias en un orden lógico dictado por la experiencia, para lograr el máximo resultado con el mínimo esfuerzo.</li>
+    <li>Pasos: problema → definición → componentes → recopilación de datos → análisis → creatividad → materiales y tecnologías → experimentación → modelos → verificación → dibujos constructivos → solución.</li>
+    <li>La <b>creatividad</b> sustituye a la «idea» genial y trabaja dentro de los límites del problema; no es improvisar sin método.</li>
+    <li>Ejemplo del <b>arroz verde</b>: una receta es un método proyectual. El método no es absoluto: se puede cambiar si se encuentra algo que lo mejore.</li>
+  </ul>
+
+  <h3>Van Boeijen et al. · <i>Delft Design Guide</i> · 2014 <span class="pill mid">Libro</span></h3>
+  <ul>
+    <li>Manual de la TU Delft que reúne <b>modelos del proceso de diseño</b> y un catálogo de <b>métodos</b>, cada uno explicado en una ficha: qué es, cuándo usarlo, cómo y consejos.</li>
+    <li>Incluye el <b>ciclo básico de diseño</b> de Roozenburg y Eekels: análisis → síntesis → simulación → evaluación → decisión.</li>
+    <li>Ejemplos de métodos: mapa mental, brainstorming, matriz morfológica, persona, mapa de contexto, objetivos ponderados.</li>
+  </ul>
+
+  <h3>Del Corral et al. · «Una mirada a l'Enginyeria de Disseny Industrial d'ELISAVA» · <i>Temes de Disseny</i> 32, 2016 <span class="pill mid">Sin comprobar con el texto</span></h3>
+  <ul>
+    <li>Presenta el grado de Elisava como una ingeniería que <b>interpreta, proyecta, representa y construye</b> (el subtítulo del artículo).</li>
+    <li>Une la formación técnica de la ingeniería con la cultura y los métodos del diseño: el ingeniero o ingeniera de diseño entiende el contexto y las personas, proyecta, comunica lo que propone y lo lleva a la fabricación.</li>
+  </ul>
+</section>
+
+<section id="ap-intro">
+  <span class="blocktag">Proceso y método</span>
+  <h2>Método, metodología y el proceso de la ingeniería de diseño</h2>
+  <div class="def"><b>Método</b> es un camino ordenado de pasos para llegar a un objetivo. <b>Metodología</b> es el estudio y el conjunto de métodos de una disciplina. <b>Técnica</b> es un procedimiento concreto que usas dentro de un paso. <b>Herramienta</b> es el instrumento o soporte con el que la aplicas (una plantilla, un canvas, un software).</div>
+  <h3>El método proyectual de Bruno Munari</h3>
+  <p>En <i>¿Cómo nacen los objetos?</i>, Munari ordena el proceso en pasos para no depender de una «idea genial»:</p>
+  <div class="steps"><span><b>1</b>Problema</span><span><b>2</b>Definición del problema</span><span><b>3</b>Componentes del problema</span><span><b>4</b>Recopilación de datos</span><span><b>5</b>Análisis de datos</span><span><b>6</b>Creatividad</span><span><b>7</b>Materiales y tecnologías</span><span><b>8</b>Experimentación</span><span><b>9</b>Modelos</span><span><b>10</b>Verificación</span><span><b>11</b>Dibujos constructivos</span><span><b>12</b>Solución</span></div>
+  <ul>
+    <li>La <b>creatividad</b> sustituye a la idea: trabaja dentro de los límites que marcan los datos analizados.</li>
+    <li>Lo explica con la receta del <b>arroz verde</b>: el método sirve para cualquier problema, también para cocinar.</li>
+    <li>El método no es absoluto ni definitivo: puedes modificarlo si encuentras algo que mejore el proceso.</li>
+  </ul>
+  <h3>Ingeniería de diseño industrial en Elisava</h3>
+  <p>Del Corral et al. (2016) la describen como una ingeniería que <b>interpreta, proyecta, representa y construye</b>.</p>
+  <h3>Métodos racionales (Nigel Cross)</h3>
+  <p>Cross distingue modelos <b>descriptivos</b> (cómo trabajan de verdad los diseñadores) y <b>prescriptivos</b> (cómo deberían trabajar, con pasos sistemáticos). Algunos métodos racionales:</p>
+  <ul>
+    <li><b>Árbol de objetivos</b>: clarificar objetivos.</li>
+    <li><b>Análisis de funciones</b> (caja negra): establecer qué funciones debe cumplir el producto.</li>
+    <li><b>Especificación de prestaciones</b>: fijar requisitos.</li>
+    <li><b>Matriz morfológica</b>: generar alternativas combinando soluciones parciales.</li>
+    <li><b>Objetivos ponderados</b>: evaluar alternativas con criterios y pesos.</li>
+  </ul>
+  <p class="src">Fuentes: Munari; Del Corral et al. 2016; Cross 2008 (bibliografía del plan docente).</p>
+</section>
+
+<section id="ap-dt">
+  <span class="blocktag">Design thinking y modelos de proceso</span>
+  <h2>Design thinking, doble diamante y críticas</h2>
+  <h3>Tim Brown, «Design Thinking» (2008)</h3>
+  <ul>
+    <li>Proceso en tres espacios que se solapan: <b>inspiración, ideación e implementación</b>.</li>
+    <li>Busca lo <b>deseable</b> para las personas, <b>factible</b> con la tecnología y <b>viable</b> para el negocio.</li>
+    <li>Rasgos del <i>design thinker</i>: <b>empatía, pensamiento integrador, optimismo, experimentalismo y colaboración</b>.</li>
+    <li>Pone de ejemplo a <b>Thomas Edison</b>: no solo inventó la bombilla, diseñó todo el sistema eléctrico a su alrededor.</li>
+  </ul>
+  <h3>IDEO, <i>The Field Guide to Human-Centered Design</i> (2015)</h3>
+  <ul>
+    <li>Tres fases: <b>Inspiration, Ideation, Implementation</b>.</li>
+    <li>Siete mentalidades: <b>confianza creativa, hazlo (make it), aprende del fracaso, empatía, abraza la ambigüedad, optimismo e itera, itera, itera</b>.</li>
+    <li>El proceso alterna fases <b>divergentes</b> (abrir opciones) y <b>convergentes</b> (decidir).</li>
+  </ul>
+  <h3>Doble diamante y Dan Nessler</h3>
+  <p>El Design Council (2005) propone cuatro fases: <b>Descubrir, Definir, Desarrollar y Entregar</b>. Cada diamante es una divergencia seguida de una convergencia. Nessler (2018) lo revisa: el primer diamante es el <b>espacio del problema</b> («hacer lo correcto») y el segundo el <b>espacio de la solución</b> («hacer las cosas bien»). Entre los dos se formula la pregunta <b>«¿Cómo podríamos…?»</b> (<i>How might we</i>).</p>
+  <h3>Delft Design Guide</h3>
+  <p>El <b>ciclo básico de diseño</b> (Roozenburg y Eekels): <b>análisis → síntesis → simulación → evaluación → decisión</b>, repetido en iteraciones.</p>
+  <h3>Lucas Verweij, Dezeen (2015)</h3>
+  <p>«Prescribed design processes are for bad designers»: critica vender procesos de diseño como recetas paso a paso. Los buenos diseñadores no siguen un proceso fijo; adaptan su manera de trabajar a cada proyecto.</p>
+  <p class="src">Fuentes: lecturas obligatorias del IM.</p>
+</section>
+
+<section id="ap-crea">
+  <span class="blocktag">Creatividad</span>
+  <h2>Técnicas de creatividad</h2>
+  <ul>
+    <li><b>Pensamiento divergente</b>: generar muchas opciones. <b>Convergente</b>: seleccionar y decidir.</li>
+    <li><b>Brainstorming</b> (Osborn): no criticar durante la sesión, buscar cantidad, aceptar ideas locas y construir sobre las de los demás.</li>
+    <li><b>Brainwriting 6-3-5</b>: 6 personas escriben 3 ideas cada 5 minutos y pasan la hoja; en 6 rondas salen hasta 108 ideas.</li>
+    <li><b>Seis sombreros</b> (De Bono): blanco datos, rojo emociones, negro riesgos, amarillo beneficios, verde creatividad, azul control del proceso.</li>
+    <li><b>SCAMPER</b>: Sustituir, Combinar, Adaptar, Modificar, Poner otros usos, Eliminar, Reordenar.</li>
+    <li><b>Mapa mental</b>: ramificar asociaciones desde un concepto central.</li>
+    <li><b>Inspiración análoga</b>: buscar en otro contexto una situación parecida y aprender de ella.</li>
+    <li><b>Matriz morfológica</b>: dividir el producto en funciones y combinar soluciones para cada una.</li>
+  </ul>
+  <p class="src">Fuentes: plan docente (técnicas de creatividad); Delft Design Guide; IDEO.</p>
+</section>
+
+<section id="ap-inv">
+  <span class="blocktag">Investigación e información</span>
+  <h2>Método científico y uso de la información</h2>
+  <div class="steps"><span><b>1</b>Observación</span><span><b>2</b>Pregunta</span><span><b>3</b>Hipótesis</span><span><b>4</b>Experimentación</span><span><b>5</b>Análisis</span><span><b>6</b>Conclusión</span></div>
+  <ul>
+    <li><b>Hipótesis</b>: respuesta provisional que se puede comprobar.</li>
+    <li><b>Fuente primaria</b>: datos que obtienes tú (tu entrevista, tu experimento). <b>Secundaria</b>: lo que otros ya han elaborado (un libro, una revisión).</li>
+    <li><b>Cualitativa</b>: entiende el porqué (entrevistas, observación). <b>Cuantitativa</b>: mide y cuenta (encuestas, mediciones).</li>
+    <li><b>Revisión por pares</b>: expertos evalúan un artículo antes de publicarlo.</li>
+    <li><b>Triangulación</b>: contrastar un hallazgo con varias fuentes o métodos.</li>
+    <li><b>Estilo Chicago</b> (el que pide el IM): en autor-fecha, la cita en el texto es (Brown 2008, 86); la bibliografía va en orden alfabético por apellido.</li>
+    <li><b>Plagio</b>: usar textos o ideas de otros sin citarlos, también al parafrasear. En esta asignatura, el uso no declarado de IA es motivo de suspenso.</li>
+  </ul>
+  <p class="src">Fuentes: plan de trabajo (semana 6); plan docente (bloques I y IV); enunciado del IM.</p>
+</section>
+
+<section id="ap-user">
+  <span class="blocktag">User research</span>
+  <h2>Investigación con personas usuarias</h2>
+  <ul>
+    <li><b>Entrevista semiestructurada</b>: guion de preguntas abiertas, con libertad para profundizar. Evita preguntas cerradas o que sugieren la respuesta.</li>
+    <li><b>Observación etnográfica</b>: ver a la persona en su contexto real. <b>Shadowing</b>: acompañarla mientras hace la actividad.</li>
+    <li><b>Diario de usuario</b>: la persona anota su experiencia durante un periodo.</li>
+    <li><b>Encuesta</b>: muchas personas, datos cuantitativos.</li>
+    <li><b>Test de usabilidad</b>: observar a alguien usando un prototipo para hacer tareas concretas.</li>
+    <li><b>Card sorting</b>: las personas agrupan tarjetas; sirve para organizar información.</li>
+    <li><b>Persona</b>: personaje arquetípico basado en datos reales de investigación.</li>
+    <li><b>User journey map</b>: pasos, acciones, emociones y puntos de contacto a lo largo de una experiencia.</li>
+    <li><b>Mapa de empatía</b>: qué piensa y siente, qué ve, qué oye, qué dice y hace.</li>
+    <li><b>Insight</b>: hallazgo no evidente sobre necesidades o motivaciones que abre una oportunidad de diseño.</li>
+    <li><b>Propuesta de valor</b> (Osterwalder): el perfil del cliente (trabajos, frustraciones y alegrías) encaja con el mapa de valor (productos y servicios, aliviadores de frustraciones y creadores de alegrías).</li>
+    <li><b>Consentimiento informado</b>: la persona acepta participar sabiendo qué se hará con sus datos. Con menores de edad firma también el tutor legal.</li>
+  </ul>
+  <p class="src">Fuentes: plan de trabajo (semana 7); enunciado del Brief; IDEO Field Guide.</p>
+</section>
+
+<section id="ap-incl">
+  <span class="blocktag">Diseño inclusivo</span>
+  <h2>Diseñar para la inclusión y la diversidad</h2>
+  <ul>
+    <li><b>Quetelet</b> (desde 1824) mide a muchas personas y define el <b>hombre medio</b> (<i>homme moyen</i>) en el centro de la distribución normal. Su muestra eran sobre todo hombres del norte de Europa: si cuentas a todos los que quedan fuera, la mayoría deja de estar dentro.</li>
+    <li>Enfoque tradicional: la discapacidad es una característica de la persona fuera de la normalidad. Enfoque inclusivo (Kat Holmes, <i>Mismatch</i>): la discapacidad es una <b>discordancia entre el diseño y las interacciones humanas</b>. El foco pasa al diseño.</li>
+    <li><b>Dimensiones</b>: motriz, visual, auditiva, oral, cognitiva, económica, social, étnica, de género y de edad.</li>
+    <li><b>Temporalidad</b>: <b>permanente</b> (siempre), <b>temporal</b> (un tiempo, como un brazo escayolado) y <b>circunstancial</b> (en una situación, como llevar un bebé en brazos o estar en un sitio con ruido). Lo muestra el <b>Persona Spectrum</b> de Microsoft Inclusive Design.</li>
+    <li>Cuando las personas que imaginas no coinciden con las reales, aparecen <b>barreras de uso</b>.</li>
+    <li>Pautas del cierre: incluye a las personas usuarias en el equipo y en todo el proceso, aprende de la diversidad, cada proyecto es un aprendizaje nuevo, piensa en varias dimensiones, evalúa cómo usan el diseño y asume que no hay soluciones perfectas.</li>
+    <li><b>Diseño universal</b> (Ron Mace), 7 principios: uso equitativo, flexibilidad, uso simple e intuitivo, información perceptible, tolerancia al error, poco esfuerzo físico, y tamaño y espacio para el acceso y el uso.</li>
+  </ul>
+  <p class="src">Fuentes: diapositivas «Diseñar para la inclusión y diversidad» (Moodle, 23 sep); enunciado del Brief.</p>
+</section>
+
+<section id="ap-ergo">
+  <span class="blocktag">Ergonomía</span>
+  <h2>Ergonomía y antropometría</h2>
+  <ul>
+    <li><b>Ergonomía</b>: adaptar productos y entornos a las personas, no al revés. Tipos: <b>física</b>, <b>cognitiva</b> (percepción, carga mental, decisiones) y <b>organizacional</b>.</li>
+    <li><b>Antropometría</b>: medidas del cuerpo. <b>Estática</b> (estructural, en posturas fijas) y <b>dinámica</b> (funcional, en movimiento).</li>
+    <li>Se diseña normalmente para el rango <b>P5–P95</b>: el 90 % central de la población.</li>
+    <li><b>Alcance</b> (llegar a un botón): diseña para el <b>P5</b>, las personas más pequeñas. <b>Holgura</b> (alto de una puerta): para el <b>P95</b>. <b>Regulable</b> (asiento): del P5 al P95.</li>
+    <li>El <b>P50</b> no describe a nadie en todas sus medidas: diseñar para el promedio deja fuera a mucha gente.</li>
+    <li>Usa datos de la población a la que diseñas: las medidas cambian con la edad, el sexo y el origen.</li>
+  </ul>
+  <p class="src">Fuentes: plan de trabajo (semana 8, sin diapositivas en Moodle); plan docente, bloque III.</p>
+</section>
+
+<section id="ap-exp">
+  <span class="blocktag">Diseño experimental</span>
+  <h2>Diseño experimental científico</h2>
+  <p class="src">Diapositivas de clase: Aula 06, Ainoa Abella.</p>
+  <div class="def">La RAE da dos acepciones de <b>experimentación</b>. La 1.ª, «acción de experimentar», corresponde a la <b>thinking hand</b> o al diseño <b>especulativo</b>. La 2.ª, «método científico de investigación, basado en la provocación y estudio de fenómenos», es el <b>diseño experimental</b>.</div>
+  <h3>Pregunta de investigación</h3>
+  <ul>
+    <li>Es el <b>punto de inicio</b> de una investigación y la <b>expresión formalizada</b> de las inquietudes o problemas que se quieren abordar.</li>
+    <li>Tiene que ser <b>clara y concisa</b>. Hay una pregunta <b>general</b> y varias <b>específicas</b>, y todas pasan por un proceso de <b>refinamiento</b>.</li>
+  </ul>
+  <h3>Proceso en tres fases</h3>
+  <div class="steps"><span><b>1</b>Recolección · 50 % estadística / 50 % diseño</span><span><b>2</b>Análisis · 80 % estadística / 20 % diseño</span><span><b>3</b>Comunicación · 20 % estadística / 80 % diseño</span></div>
+  <h4>1. Recolección</h4>
+  <ul>
+    <li><b>Contexto</b>: el espacio y el tiempo.</li>
+    <li><b>Muestra</b>: el número de participantes, cómo se seleccionan y qué función tienen.</li>
+    <li><b>Diseño experimental</b>, en cuatro pasos:
+      <ul>
+        <li><b>Creación</b>: plantear las acciones, ajustar el tiempo y hacer la planificación horaria; anotar un identificador de cada participante en la planificación interna (por protección de datos); detectar las herramientas necesarias; escribir el <b>protocolo experimental</b> paso a paso, «como si fuera una receta de cocina»; preparar recursos para anotar los datos.</li>
+        <li><b>Revisión</b>: revisar cómo se aplicará la estadística y si hay <b>grupo de control</b>, afinar la planificación, imprimir y preparar los recursos, y familiarizarse con las herramientas.</li>
+        <li><b>Prueba piloto</b>: probar con un <b>grupo pequeño</b> siguiendo el protocolo, controlar el tiempo, anotar observaciones, dudas y feedback, y <b>ajustar</b> el diseño experimental con las mejoras detectadas.</li>
+        <li><b>Realización</b>: hacer el experimento. Ejemplo: el <i>Perception Evaluation Kit</i> (Abella et al. 2019).</li>
+      </ul></li>
+  </ul>
+  <h4>2. Análisis</h4>
+  <ul>
+    <li><b>Preprocesado</b>: filtrados, calibraciones, eliminación de ruido y transformaciones.</li>
+    <li><b>Análisis</b>: técnicas gráficas de análisis exploratorio, contraste de hipótesis, modelos de regresión y otras técnicas.</li>
+  </ul>
+  <h4>3. Comunicación</h4>
+  <p>Selección de resultados, clusterización o agrupaciones, inspiración, representación gráfica, tendencias, y gráficos y representaciones visuales.</p>
+  <h3>Caso: oficinas de Tous en Manresa (Araya y Abella 2022)</h3>
+  <ul>
+    <li><b>Recolección</b>: una ficha de variables ambientales medidas por la mañana y por la tarde en varios puntos: luz (lux), velocidad del aire, temperatura, humedad relativa, CO₂, ruido (dB) y temperatura de los materiales.</li>
+    <li><b>Análisis</b>: un plano con círculos que comparan cada punto con los valores recomendados: <b>200–700 lux</b>, <b>19–21 °C</b>, <b>HR 30–70 %</b>, <b>CO₂ 1000 ppm</b> y <b>ruido 80 dB</b>.</li>
+    <li><b>Comunicación</b>: renders de la remodelación que aplican las estrategias de bienestar.</li>
+  </ul>
+  <h3>Conceptos básicos que conviene saber</h3>
+  <ul>
+    <li><b>Variable independiente</b>: la que cambias tú. <b>Dependiente</b>: la que mides. <b>Controladas</b>: las que mantienes constantes.</li>
+    <li><b>Grupo de control</b>: no recibe el cambio y sirve para comparar.</li>
+  </ul>
+  <p class="src">Referencias de las diapositivas: Abella Garcia, A. 2021. <i>Ingeniería kansei en el campo del diseño</i> (tesis doctoral, UPC). Araya León, M. J. y A. Abella Garcia. 2022. «Strategies for well-being in new work spaces». <i>Temes de Disseny</i> 38.</p>
+</section>
+
+<section id="ap-iter">
+  <span class="blocktag">Iteración</span>
+  <h2>Iteración: aprender y transformar a través del proceso</h2>
+  <p class="src">Diapositivas de clase: Aula Iteración, Adrià Arnaste.</p>
+  <div class="def"><b>Iterar</b> es volver sobre las decisiones de un proyecto a partir de lo que hemos aprendido al probar, observar o evaluar.</div>
+  <ul>
+    <li><b>Alcance</b>: la revisión puede afectar a la propuesta, pero también al método de trabajo, a los criterios de evaluación o a la formulación del problema.</li>
+    <li><b>Repetición y aprendizaje</b>: etimológicamente, iterar es «volver a hacer». Lo que se repite es el <b>ciclo</b> de exploración y evaluación, no la solución.</li>
+    <li><b>Iteración y mejora</b>: una propuesta puede mejorar sin iterar, por ejemplo con un cambio intuitivo. Solo hay iteración si el cambio se basa en información obtenida durante el proceso.</li>
+  </ul>
+  <h3>Repetir, ajustar, replantear</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tipo</th><th>Qué es</th></tr></thead>
+    <tbody>
+      <tr><td><b>Repetir</b> · no es iteración</td><td>Volver a hacer lo mismo sin información nueva: no hay aprendizaje ni decisión distinta.</td></tr>
+      <tr><td><b>Ajustar</b> · alcance limitado</td><td>Una observación cambia una decisión concreta y el planteamiento general se mantiene. Corregir un error entendiendo su causa es un ajuste.</td></tr>
+      <tr><td><b>Replantear</b> · alcance amplio</td><td>Lo aprendido obliga a revisar el planteamiento: el concepto, el uso previsto o la formulación del problema.</td></tr>
+    </tbody></table></div>
+  <p>Para distinguirlos: ¿el cambio responde a información obtenida en el proceso? ¿Afecta a una decisión concreta o al planteamiento?</p>
+  <h3>Retroalimentación entre fases</h3>
+  <div class="steps"><span>Investigar</span><span>Sintetizar</span><span>Definir</span><span>Idear</span><span>Desarrollar</span><span>Experimentar</span><span>Evaluar</span></div>
+  <ul>
+    <li><b>Retorno a la investigación</b>: falta información sobre las personas, el contexto o la tecnología para decidir.</li>
+    <li><b>Retorno a la definición</b>: la evaluación revela que el problema estaba mal formulado.</li>
+    <li><b>Retorno a la ideación</b>: el concepto no responde al problema planteado.</li>
+  </ul>
+  <h3>El ciclo de iteración (Sharp y Macklin 2019)</h3>
+  <div class="steps"><span><b>1</b>Conceptualizar</span><span><b>2</b>Prototipar</span><span><b>3</b>Probar</span><span><b>4</b>Evaluar</span></div>
+  <p>Conceptualizar: formular una propuesta o hipótesis. Prototipar: darle forma tangible (modelo, maqueta, simulación). Probar: someterla a un uso real, un ensayo técnico o una comparación. Evaluar: interpretar lo observado con criterios y decidir cómo seguir.</p>
+  <h3>De la observación a la decisión</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Paso</th><th>Qué es</th><th>Pregunta</th></tr></thead>
+    <tbody>
+      <tr><td><b>Observación</b></td><td>Lo que ocurre, descrito sin explicarlo.</td><td>¿Qué ha pasado?</td></tr>
+      <tr><td><b>Interpretación</b></td><td>Una explicación de por qué. Es una hipótesis y puede ser errónea.</td><td>¿Por qué ha pasado?</td></tr>
+      <tr><td><b>Aprendizaje</b></td><td>Lo que podemos afirmar a partir de la interpretación.</td><td>¿Qué sabemos ahora que antes no sabíamos?</td></tr>
+      <tr><td><b>Decisión</b></td><td>El cambio y cómo comprobar en una nueva prueba si la interpretación era correcta.</td><td>¿Qué hacemos ahora y cómo sabremos si acertamos?</td></tr>
+    </tbody></table></div>
+  <h3>Qué puede modificar una iteración</h3>
+  <ul>
+    <li><b>Intención</b> (lo que el proyecto quiere conseguir): se revisa si el problema estaba mal planteado o era más amplio.</li>
+    <li><b>Proceso</b> (cómo se explora y se prueba): se revisa si el método no da la información necesaria para decidir.</li>
+    <li><b>Resultado</b> (la propuesta): se revisa si no responde a lo aprendido. El cambio puede ser un <b>ajuste</b>, un <b>cambio estructural</b> o un <b>cambio de concepto</b>.</li>
+    <li><b>Evaluación</b> (los criterios): se revisa si los criterios iniciales no bastan para juzgar.</li>
+  </ul>
+  <p>Las cuatro no siguen un orden fijo y se influyen entre sí.</p>
+  <h3>Criterios de evaluación</h3>
+  <p>Evaluar es valorar con <b>criterios explícitos</b>, no con preferencias personales.</p>
+  <ul>
+    <li><b>Criterio</b>: qué debe cumplir la propuesta, formulado como condición («que sea estable durante el uso»).</li>
+    <li><b>Indicador</b>: qué se observa o se mide. Debe poder registrarse de forma <b>comparable entre versiones</b>.</li>
+    <li><b>Método</b>: cómo se obtiene el dato (prueba de uso, ensayo técnico, medición, comparación de prototipos).</li>
+    <li>Ejemplos: estética (¿cómo se percibe?), ergonomía (¿cómo se relaciona con el cuerpo?), uso (¿se entiende?), fabricación (¿se puede producir?), durabilidad (¿resiste?), sostenibilidad (¿qué impacto tiene?).</li>
+  </ul>
+  <h3>Tipos de fallo</h3>
+  <ul>
+    <li><b>Error de ejecución</b>: el prototipo no reproduce bien la idea (fabricación, montaje, medida). Se corrige la ejecución.</li>
+    <li><b>Fallo de la solución</b>: la idea está bien hecha, pero no resuelve lo esperado. Se revisa la solución.</li>
+    <li><b>Fallo de la pregunta</b>: la solución responde a un problema mal planteado o incompleto. Se revisa el problema.</li>
+  </ul>
+  <h3>Caso: botella reutilizable que se abre con una mano</h3>
+  <ul>
+    <li><b>Iteración 1</b>: tapa abatible con el pulgar, maqueta impresa en 3D, prueba con tres personas caminando. Todas la abren, pero dos derraman agua. El problema era más amplio: también hay que <b>beber caminando</b>.</li>
+    <li>Dos hipótesis: <b>A</b>, la boquilla obliga a inclinar demasiado; <b>B</b>, el agua se balancea y sale por la abertura.</li>
+    <li><b>Intención revisada</b>: abrir, sujetar y beber con una mano mientras se camina. <b>Proceso revisado</b>: un <b>ensayo controlado</b> que compara boquillas en igualdad de condiciones y después una prueba real.</li>
+    <li><b>Nuevo criterio</b>: no derramar. <b>Indicador</b>: cantidad de agua perdida. <b>Método</b>: medirla en un recorrido caminando con cada versión.</li>
+    <li>Tres alcances de cambio: <b>ajuste</b> (reducir la abertura), <b>estructural</b> (recolocar bisagra y boquilla) y <b>de concepto</b> (una válvula).</li>
+    <li><b>Iteración 2</b>: la válvula evita el derrame, pero obliga a succionar con fuerza y acumula restos difíciles de limpiar. Aparecen dos criterios que nadie evaluaba: <b>esfuerzo al beber</b> e <b>higiene</b>.</li>
+  </ul>
+  <h3>Conclusiones</h3>
+  <ol>
+    <li>Iterar no es repetir, sino decidir a partir de lo aprendido.</li>
+    <li>Una sola observación puede modificar las cuatro dimensiones.</li>
+    <li>Resolver un problema puede revelar otro.</li>
+    <li>El fallo es información si se analiza su causa.</li>
+  </ol>
+  <div class="tip"><b>Síntesis</b>La iteración no es una fase del proceso de diseño, sino el <b>mecanismo</b> con el que el proceso aprende, se cuestiona y se transforma. Sharp y Macklin proponen «aprender a fallar mejor». Referencia: Sharp, J. y C. Macklin. 2019. <i>Iterate: Ten Lessons in Design and Failure</i>. MIT Press.</div>
+</section>
+
+<section id="ap-proto">
+  <span class="blocktag">Prototipado</span>
+  <h2>Roles del prototipado</h2>
+  <p>Houde y Hill (1997), «What do prototypes prototype?»: un prototipo explora una o varias de estas dimensiones:</p>
+  <ul>
+    <li><b>Rol</b>: qué papel tiene el producto en la vida de la persona.</li>
+    <li><b>Apariencia</b> (<i>look and feel</i>): cómo se ve, se toca y suena.</li>
+    <li><b>Implementación</b>: cómo funciona técnicamente.</li>
+    <li>Un prototipo de <b>integración</b> reúne las tres.</li>
+  </ul>
+  <ul>
+    <li><b>Baja fidelidad</b> (papel, cartón): rápida y barata, para explorar. <b>Alta fidelidad</b>: cercana al producto final, para validar detalles.</li>
+    <li><b>Maqueta</b>: representa la forma, pero no funciona. <b>Prototipo funcional</b>: funciona.</li>
+    <li><b>Storyboard</b>: viñetas que cuentan el uso paso a paso. <b>Role play</b>: representar la interacción con personas.</li>
+    <li><b>Mago de Oz</b>: una persona simula a escondidas lo que el sistema aún no hace.</li>
+  </ul>
+  <p class="src">Fuentes: plan de trabajo (semana 11, sin diapositivas en Moodle); plan docente, bloque IV.</p>
+</section>
+
+<section id="ap-fut">
+  <span class="blocktag">ODS y diseño especulativo</span>
+  <h2>ODS y metodologías prospectivas</h2>
+  <ul>
+    <li><b>Agenda 2030</b> de la ONU (2015): <b>17 Objetivos de Desarrollo Sostenible</b>. El plan de trabajo cita el <b>4.7</b> (educación para el desarrollo sostenible y la ciudadanía) y el <b>16.7</b> (decisiones inclusivas, participativas y representativas).</li>
+    <li>Otros: ODS 10, reducción de las desigualdades; ODS 12, producción y consumo responsables.</li>
+    <li><b>Diseño especulativo</b> (Dunne y Raby): usa el diseño para plantear preguntas sobre futuros posibles, más que para resolver un problema de mercado.</li>
+    <li><b>Cono de futuros</b>: probable (lo que pasará si nada cambia), plausible, posible y <b>preferible</b> (el que queremos).</li>
+  </ul>
+  <p class="src">Fuentes: plan de trabajo (semana 2); plan docente, bloque II.</p>
+</section>
+
+    </article>
+  </div>
+</section>
+
+<!-- ============ TEST POR TEMAS ============ -->
+<section class="view" id="v-test">
+  <div class="quiz">
+    <h2>Test por temas</h2>
+    <p class="lead">Elige los temas y responde. Verás si aciertas y por qué al momento. Las que falles se guardan en <a href="#falladas">Falladas</a>.</p>
+    <div class="topicbar" id="topics" role="group" aria-label="Temas"></div>
+    <div class="row small muted" id="pool-info"></div>
+    <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+    <div id="practice"></div>
+  </div>
+</section>
+
+<!-- ============ SIMULACRO ============ -->
+<section class="view" id="v-simulacro">
+  <div class="quiz">
+    <h2>Simulacro de examen</h2>
+    <p class="lead">25 preguntas al azar de todos los temas, sin corrección hasta el final. El tiempo de 30 minutos es orientativo: el campus no indica la duración real.</p>
+    <div id="sim"></div>
+  </div>
+</section>
+
+<!-- ============ FALLADAS ============ -->
+<section class="view" id="v-falladas">
+  <div class="quiz">
+    <h2>Preguntas falladas</h2>
+    <p class="lead">Cada pregunta que fallas aparece aquí hasta que la aciertas dos veces seguidas.</p>
+    <div id="fails"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Preguntas elaboradas con IA (Claude, de Anthropic) a partir del plan de trabajo, el plan docente, las diapositivas de clase (diseño inclusivo, diseño experimental e iteración) y las lecturas obligatorias del IM. No son preguntas oficiales del profesorado. Tu progreso se guarda solo en este navegador.
+  </div>
+</footer>
+
+<script>
+const EXAM = "2026-12-02";
+const TOPICS = {
+  intro:{n:"Proceso y método"}, dt:{n:"Design thinking y modelos"}, crea:{n:"Creatividad"},
+  inv:{n:"Investigación e información"}, user:{n:"User research"}, incl:{n:"Diseño inclusivo"},
+  ergo:{n:"Ergonomía"}, exp:{n:"Diseño experimental"}, iter:{n:"Iteración"}, proto:{n:"Prototipado"}, fut:{n:"ODS y especulativo"}
+};
+// q: pregunta · o: opciones (la primera es la correcta; se barajan al mostrar) · e: explicación · s: fuente
+const Q = [
+// ---- Proceso y método
+{t:"intro",q:"Según Bruno Munari, ¿cuál es el primer paso del método proyectual?",o:["El problema","La creatividad","La recopilación de datos","La idea"],e:"El método empieza por el problema (P) y sigue con su definición, sus componentes, la recopilación y el análisis de datos, la creatividad… hasta la solución.",s:"Munari"},
+{t:"intro",q:"En el método de Munari, ¿qué ocupa el lugar de la «idea» genial?",o:["La creatividad, que trabaja dentro de los límites del problema","La intuición del diseñador","La verificación","Los dibujos constructivos"],e:"Munari sustituye la idea por la creatividad, que actúa después de analizar los datos y se mantiene dentro de los límites del problema.",s:"Munari"},
+{t:"intro",q:"¿Qué paso del método de Munari va justo después del análisis de datos?",o:["Creatividad","Experimentación","Modelos","Componentes del problema"],e:"El orden es: … recopilación de datos → análisis de datos → creatividad → materiales y tecnologías → experimentación…",s:"Munari"},
+{t:"intro",q:"En el método de Munari, ¿qué paso va justo antes de la solución?",o:["Dibujos constructivos","Verificación","Modelos","Creatividad"],e:"Los últimos pasos son: modelos → verificación → dibujos constructivos → solución.",s:"Munari"},
+{t:"intro",q:"¿Qué quiere mostrar Munari con la receta del arroz verde?",o:["Que el método proyectual sirve para cualquier problema, incluso cocinar","Que el diseño industrial nace de la gastronomía","Que la creatividad no necesita método","Que el color es lo primero que hay que decidir"],e:"Munari usa la receta del arroz verde para enseñar que seguir un método ordenado sirve en cualquier problema, no solo en el diseño de objetos.",s:"Munari"},
+{t:"intro",q:"Según Munari, el método proyectual…",o:["Se puede modificar si se encuentra algo que mejore el proceso","Es fijo y no se puede cambiar","Solo sirve para objetos industriales","Empieza siempre por la forma"],e:"Munari aclara que el método no es absoluto ni definitivo: se puede cambiar si se encuentran valores objetivos que lo mejoren.",s:"Munari"},
+{t:"intro",q:"¿Qué diferencia hay entre un método y una técnica?",o:["El método es la secuencia ordenada de pasos; la técnica es un procedimiento concreto dentro de un paso","Son sinónimos","La técnica es más general que el método","El método es un software y la técnica, un papel"],e:"El método es el camino completo hacia un objetivo; la técnica es una forma concreta de hacer una parte de ese camino.",s:"Plan docente, bloque I"},
+{t:"intro",q:"Un canvas, una plantilla o un programa informático son ejemplos de…",o:["Herramientas","Metodologías","Métodos","Hipótesis"],e:"La herramienta es el instrumento o soporte con el que aplicas una técnica.",s:"Plan docente, bloque I"},
+{t:"intro",q:"Según Del Corral et al. (2016), la ingeniería de diseño industrial de Elisava es una ingeniería que…",o:["Interpreta, proyecta, representa y construye","Calcula, fabrica, vende y recicla","Investiga, patenta, produce y distribuye","Dibuja, modela, imprime y prueba"],e:"El título del artículo lo resume: «una ingeniería que interpreta, proyecta, representa y construye».",s:"Del Corral et al. 2016"},
+{t:"intro",q:"Para Nigel Cross, ¿qué es un modelo prescriptivo del proceso de diseño?",o:["Uno que propone cómo debería trabajarse, con pasos sistemáticos","Uno que describe cómo trabajan de verdad los diseñadores","Uno que solo sirve para documentar","Uno basado únicamente en la intuición"],e:"Los modelos descriptivos explican cómo se diseña en la práctica; los prescriptivos proponen cómo se debería diseñar.",s:"Cross 2008"},
+{t:"intro",q:"¿Para qué sirve un árbol de objetivos?",o:["Para clarificar y ordenar los objetivos del diseño","Para generar formas","Para evaluar costes de fabricación","Para elegir colores"],e:"En los métodos de Cross, el árbol de objetivos ordena los objetivos generales y los descompone en subobjetivos.",s:"Cross 2008"},
+{t:"intro",q:"El análisis de funciones con una «caja negra» sirve para…",o:["Definir qué debe hacer el producto (entradas y salidas) sin decidir aún cómo","Dibujar el producto acabado","Calcular el precio de venta","Elegir el material"],e:"La caja negra representa la función global: qué entra y qué sale. Después se descompone en subfunciones.",s:"Cross 2008"},
+{t:"intro",q:"¿Qué método se usa para evaluar alternativas puntuándolas con criterios que tienen distinto peso?",o:["Objetivos ponderados","Matriz morfológica","Brainstorming","Mapa de empatía"],e:"Los objetivos ponderados (weighted objectives) puntúan cada alternativa según criterios con pesos.",s:"Cross 2008"},
+// ---- Design thinking y modelos
+{t:"dt",q:"Según Tim Brown (2008), ¿cuáles son los tres espacios del design thinking?",o:["Inspiración, ideación e implementación","Descubrir, definir y entregar","Análisis, síntesis y evaluación","Empatizar, idear y vender"],e:"Brown habla de tres espacios que se solapan: inspiración, ideación e implementación.",s:"Brown 2008"},
+{t:"dt",q:"¿Cuál de estos rasgos NO aparece en el perfil del design thinker de Brown?",o:["Perfeccionismo","Empatía","Pensamiento integrador","Experimentalismo"],e:"Brown cita empatía, pensamiento integrador, optimismo, experimentalismo y colaboración.",s:"Brown 2008"},
+{t:"dt",q:"¿A qué personaje pone Brown como ejemplo de design thinker?",o:["Thomas Edison","Leonardo da Vinci","Steve Jobs","Henry Ford"],e:"Edison no solo inventó la bombilla: pensó en todo el sistema que la hacía útil, como la red eléctrica.",s:"Brown 2008"},
+{t:"dt",q:"Una buena solución de design thinking es a la vez deseable, factible y…",o:["Viable para el negocio","Barata","Patentable","Estética"],e:"Deseable para las personas, factible con la tecnología y viable como negocio.",s:"Brown 2008"},
+{t:"dt",q:"¿Cuáles son las tres fases del Field Guide to Human-Centered Design de IDEO?",o:["Inspiration, Ideation, Implementation","Discover, Define, Deliver","Research, Prototype, Sell","Observe, Build, Test"],e:"IDEO organiza el diseño centrado en las personas en Inspiración, Ideación e Implementación.",s:"IDEO 2015"},
+{t:"dt",q:"¿Cuál NO es una de las mentalidades del Field Guide de IDEO?",o:["Evitar el error a toda costa","Aprende del fracaso","Abraza la ambigüedad","Itera, itera, itera"],e:"IDEO pide aprender del fracaso, no evitarlo. Las mentalidades son: confianza creativa, hazlo, aprende del fracaso, empatía, abraza la ambigüedad, optimismo e itera.",s:"IDEO 2015"},
+{t:"dt",q:"En IDEO, «abrazar la ambigüedad» significa…",o:["Aceptar no saber la respuesta al principio y mantener abiertas las posibilidades","Hacer enunciados confusos a propósito","No definir nunca el problema","Dejar que decida el cliente"],e:"Al principio no sabes la respuesta; la ambigüedad deja espacio a soluciones inesperadas.",s:"IDEO 2015"},
+{t:"dt",q:"¿Cuáles son las cuatro fases del doble diamante del Design Council?",o:["Descubrir, Definir, Desarrollar, Entregar","Investigar, Diseñar, Fabricar, Vender","Empatizar, Definir, Idear, Testear","Problema, Datos, Creatividad, Solución"],e:"Discover, Define, Develop, Deliver: dos diamantes de divergencia y convergencia.",s:"Nessler 2018"},
+{t:"dt",q:"¿Qué representa la forma de cada diamante?",o:["Una fase divergente (abrir) seguida de una convergente (cerrar)","El precio del proyecto","El número de personas del equipo","Dos productos distintos"],e:"Primero se abren opciones y después se reducen hasta decidir.",s:"Nessler 2018"},
+{t:"dt",q:"En la revisión de Dan Nessler, el primer diamante es el espacio…",o:["Del problema: hacer lo correcto","De la solución: hacer las cosas bien","De la fabricación","De la comunicación"],e:"Primer diamante: espacio del problema (doing the right thing). Segundo: espacio de la solución (doing things right).",s:"Nessler 2018"},
+{t:"dt",q:"¿En qué momento se formula la pregunta «¿Cómo podríamos…?» (How might we)?",o:["Entre los dos diamantes, al convertir lo investigado en una oportunidad","Al principio, antes de investigar","Al final, para presentar el producto","Nunca: es una técnica de venta"],e:"Cierra la definición del problema y abre la ideación.",s:"Nessler 2018"},
+{t:"dt",q:"¿Qué defiende Lucas Verweij en «Prescribed design processes are for bad designers» (Dezeen, 2015)?",o:["Que los buenos diseñadores no siguen recetas de proceso paso a paso","Que todo diseñador debe seguir el doble diamante","Que el design thinking es imprescindible en la industria","Que los procesos deben patentarse"],e:"Verweij critica vender el diseño como un proceso prescrito y fijo; el buen diseñador adapta su manera de trabajar.",s:"Verweij 2015"},
+{t:"dt",q:"¿Cuál es el orden del ciclo básico de diseño de la Delft Design Guide?",o:["Análisis, síntesis, simulación, evaluación, decisión","Síntesis, análisis, decisión, evaluación, simulación","Decisión, análisis, síntesis, evaluación, simulación","Evaluación, síntesis, análisis, simulación, decisión"],e:"El ciclo de Roozenburg y Eekels: análisis → síntesis → simulación → evaluación → decisión, en iteraciones.",s:"Delft Design Guide"},
+{t:"dt",q:"Decir que el proceso de diseño es iterativo significa que…",o:["Se repiten ciclos y se vuelve a fases anteriores cuando aprendes algo nuevo","Se hace en un solo paso","Cada fase se hace una sola vez y en orden","Solo se itera en la fase de fabricación"],e:"Los modelos de proceso no son lineales: lo que aprendes al probar te devuelve a fases anteriores.",s:"Brown 2008; IDEO 2015"},
+// ---- Creatividad
+{t:"crea",q:"¿Cuál de estas NO es una regla del brainstorming de Osborn?",o:["Criticar las ideas en el momento para filtrarlas","Buscar cantidad","Aceptar ideas locas","Combinar y mejorar ideas de otros"],e:"Durante el brainstorming no se juzga: se busca cantidad y se construye sobre las ideas de los demás.",s:"Técnicas de creatividad"},
+{t:"crea",q:"¿Qué es el pensamiento divergente?",o:["Generar muchas opciones distintas","Elegir la mejor opción","Ordenar ideas por coste","Repetir una idea"],e:"Divergir es abrir opciones; converger es seleccionar y decidir.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En el brainwriting 6-3-5, ¿qué significan los números?",o:["6 personas, 3 ideas cada una, 5 minutos por ronda","6 ideas, 3 personas, 5 rondas","6 minutos, 3 rondas, 5 personas","6 criterios, 3 bocetos, 5 prototipos"],e:"Seis personas escriben tres ideas cada cinco minutos y pasan la hoja al siguiente.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En un brainwriting 6-3-5 completo de 6 rondas, ¿cuántas ideas pueden salir como máximo?",o:["108","18","30","90"],e:"6 personas × 3 ideas × 6 rondas = 108 ideas.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En los seis sombreros de De Bono, el sombrero negro representa…",o:["Los riesgos y el juicio crítico","Las emociones","La creatividad","El control del proceso"],e:"Negro: cautela y riesgos. Rojo: emociones. Verde: creatividad. Azul: control del proceso.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En los seis sombreros, ¿qué sombrero se ocupa de generar alternativas nuevas?",o:["Verde","Blanco","Amarillo","Rojo"],e:"El verde es la creatividad; el blanco, los datos; el amarillo, los beneficios; el rojo, las emociones.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En los seis sombreros, el sombrero azul…",o:["Organiza y controla el proceso de pensamiento","Aporta datos objetivos","Expresa intuiciones","Busca beneficios"],e:"El azul hace de moderador: decide qué sombrero toca y resume.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En SCAMPER, ¿qué significa la C?",o:["Combinar","Cambiar","Comprar","Calcular"],e:"Sustituir, Combinar, Adaptar, Modificar, Poner otros usos, Eliminar, Reordenar.",s:"Técnicas de creatividad"},
+{t:"crea",q:"En SCAMPER, ¿qué significa la E?",o:["Eliminar","Evaluar","Experimentar","Escalar"],e:"La E propone quitar partes o funciones para ver qué pasa.",s:"Técnicas de creatividad"},
+{t:"crea",q:"¿Cómo funciona una matriz morfológica?",o:["Divides el producto en funciones y combinas una solución de cada fila","Puntúas alternativas con pesos","Dibujas un mapa de emociones","Ordenas ideas de forma aleatoria"],e:"Cada fila es una función con sus posibles soluciones; cada combinación forma un concepto distinto.",s:"Delft Design Guide; Cross"},
+{t:"crea",q:"Un mapa mental sirve para…",o:["Explorar asociaciones a partir de un concepto central","Medir el cuerpo humano","Calcular costes","Planificar la producción"],e:"Desde el centro se ramifican ideas relacionadas.",s:"Delft Design Guide"},
+{t:"crea",q:"Buscar cómo resuelven un problema parecido en otro contexto (por ejemplo, los boxes de Fórmula 1 para un quirófano) es…",o:["Inspiración análoga","Benchmarking de precios","Test A/B","Card sorting"],e:"La inspiración análoga busca situaciones parecidas en otros ámbitos para aprender de ellas.",s:"IDEO 2015"},
+{t:"crea",q:"En una sesión de brainstorming, ¿qué se prioriza?",o:["La cantidad de ideas","La calidad de cada idea","La viabilidad económica","La idea del jefe del grupo"],e:"La cantidad lleva a la calidad: se filtra después, en la fase convergente.",s:"Técnicas de creatividad"},
+// ---- Investigación e información
+{t:"inv",q:"¿Cuál es el orden habitual del método científico?",o:["Observación, pregunta, hipótesis, experimentación, análisis, conclusión","Hipótesis, conclusión, observación, experimentación","Experimentación, observación, pregunta, hipótesis","Conclusión, análisis, hipótesis, pregunta"],e:"Se observa, se pregunta, se propone una hipótesis, se experimenta, se analiza y se concluye.",s:"Plan docente, bloque I"},
+{t:"inv",q:"¿Qué es una hipótesis?",o:["Una respuesta provisional que se puede comprobar","Una conclusión definitiva","Una opinión personal sin comprobar","Un resumen de la bibliografía"],e:"La hipótesis es una suposición que el experimento confirma o descarta.",s:"Plan docente, bloque I"},
+{t:"inv",q:"¿Cuál de estas es una fuente primaria?",o:["La entrevista que haces tú a una persona usuaria","Un libro de texto que resume estudios","Una noticia sobre un estudio","Una entrada de Wikipedia"],e:"La fuente primaria es información de primera mano que obtienes tú o el autor original.",s:"Sesión de uso de la información"},
+{t:"inv",q:"¿Cuál de estas es una fuente secundaria?",o:["Un artículo que revisa y resume otros estudios","Las notas de tu observación","Los datos de tu experimento","Las fotos que tomas en el trabajo de campo"],e:"Las secundarias elaboran o resumen información que otros ya han producido.",s:"Sesión de uso de la información"},
+{t:"inv",q:"¿Qué método es cualitativo?",o:["Una entrevista en profundidad","Una encuesta de 500 personas con escala del 1 al 5","Medir la fuerza de agarre","Contar clics en una web"],e:"Lo cualitativo busca entender el porqué; lo cuantitativo mide y cuenta.",s:"Plan docente, bloque I"},
+{t:"inv",q:"¿Qué significa que un artículo está revisado por pares?",o:["Que otros expertos lo evaluaron antes de publicarlo","Que lo escribieron dos autores","Que se publicó dos veces","Que es gratuito"],e:"La revisión por pares es el filtro de calidad de la literatura científica.",s:"Plan docente, bloque I"},
+{t:"inv",q:"Contrastar un mismo hallazgo con entrevistas, observación y datos publicados se llama…",o:["Triangulación","Iteración","Plagio","Prototipado"],e:"La triangulación hace más fiables las conclusiones al combinar varias fuentes o métodos.",s:"Plan docente, bloque I"},
+{t:"inv",q:"¿Qué estilo de citación pide el IM?",o:["Chicago","APA","IEEE","Vancouver"],e:"El enunciado del IM pide la normativa de citación del estilo Chicago.",s:"Enunciado del IM"},
+{t:"inv",q:"En el sistema autor-fecha de Chicago, ¿cómo se cita en el texto la página 86 de Brown (2008)?",o:["(Brown 2008, 86)","[1]","Brown, T., 86","(86, 2008 Brown)"],e:"Apellido, año y página entre paréntesis.",s:"Estilo Chicago"},
+{t:"inv",q:"¿En qué orden va la bibliografía en estilo Chicago?",o:["Alfabético por apellido del autor","Por orden de aparición en el texto","Por año, del más antiguo al más nuevo","Por número de páginas"],e:"La bibliografía final se ordena alfabéticamente por el apellido del primer autor.",s:"Estilo Chicago"},
+{t:"inv",q:"Si parafraseas con tus palabras una idea de un autor, ¿hay que citarlo?",o:["Sí, la idea sigue siendo suya","No, porque ya no es copia literal","Solo si es un libro","Solo si cambias menos de diez palabras"],e:"Usar ideas ajenas sin citarlas es plagio, también al parafrasear.",s:"Plan docente"},
+{t:"inv",q:"Según el plan docente, ¿qué pasa si usas IA en una actividad sin declararlo?",o:["Se considera plagio y supone el suspenso","Nada, si el resultado es bueno","Se resta un punto","Solo se avisa"],e:"El plan docente equipara el uso indebido o no declarado de IA al plagio: suspenso automático y posibles medidas disciplinarias.",s:"Plan docente"},
+// ---- User research
+{t:"user",q:"¿Qué es una entrevista semiestructurada?",o:["Un guion de preguntas abiertas con libertad para profundizar","Un cuestionario cerrado con respuestas fijas","Una conversación sin ningún guion ni objetivo","Una encuesta online"],e:"Combina un guion con la flexibilidad de seguir lo que la persona cuenta.",s:"User research"},
+{t:"user",q:"¿Qué pregunta es mejor para una entrevista con usuarios?",o:["«Cuéntame la última vez que usaste…»","«¿Verdad que te gustaría un producto más bonito?»","«¿Usarías nuestro producto, sí o no?»","«¿No crees que esto es incómodo?»"],e:"Las preguntas abiertas sobre experiencias reales dan más información; las cerradas o inductoras sesgan la respuesta.",s:"User research"},
+{t:"user",q:"Observar a las personas en su contexto real mientras hacen su actividad es…",o:["Observación etnográfica","Card sorting","Test A/B","Benchmarking"],e:"La etnografía estudia a las personas en su entorno real. El Brief pide hacer un estudio etnográfico.",s:"Enunciado del Brief"},
+{t:"user",q:"Acompañar a una persona durante su jornada para ver qué hace se llama…",o:["Shadowing","Brainstorming","Storyboard","Persona"],e:"En el shadowing el investigador sigue a la persona como una sombra.",s:"User research"},
+{t:"user",q:"¿En qué consiste un diario de usuario?",o:["La persona anota su experiencia durante un periodo de tiempo","El diseñador escribe sus ideas","Un calendario de entregas","Un registro de ventas"],e:"Permite ver la rutina real durante días sin estar presente.",s:"User research"},
+{t:"user",q:"Una «persona» (herramienta de diseño) es…",o:["Un personaje arquetípico basado en datos reales de investigación","Un usuario real con su nombre","El cliente que paga el proyecto","Un actor contratado"],e:"Sintetiza patrones de varias personas reales en un perfil representativo.",s:"User research"},
+{t:"user",q:"¿Qué representa un user journey map?",o:["Los pasos, acciones, emociones y puntos de contacto de una experiencia","El mapa de la ciudad del usuario","La estructura de costes","El árbol de funciones del producto"],e:"Ordena la experiencia en el tiempo y marca dónde aparecen problemas y oportunidades.",s:"Enunciado del Brief"},
+{t:"user",q:"¿Qué cuadrantes tiene un mapa de empatía?",o:["Qué piensa y siente, qué ve, qué oye, qué dice y hace","Precio, plaza, producto y promoción","Fortalezas, debilidades, oportunidades y amenazas","Problema, datos, creatividad y solución"],e:"Ayuda a ponerse en el lugar de la persona usuaria.",s:"User research"},
+{t:"user",q:"¿Qué es un insight?",o:["Un hallazgo no evidente sobre necesidades o motivaciones que abre una oportunidad","Un dato numérico de ventas","Un boceto final","Una cita bibliográfica"],e:"El insight interpreta lo observado y apunta a una oportunidad de diseño.",s:"Enunciado del Brief"},
+{t:"user",q:"En el lienzo de propuesta de valor, ¿qué forma el perfil del cliente?",o:["Trabajos, frustraciones y alegrías","Productos, aliviadores y creadores de alegrías","Costes, ingresos y socios","Problema, solución y precio"],e:"El perfil del cliente describe sus trabajos, frustraciones (pains) y alegrías (gains).",s:"Propuesta de valor"},
+{t:"user",q:"En el lienzo de propuesta de valor, los «aliviadores de frustraciones» forman parte de…",o:["El mapa de valor","El perfil del cliente","El modelo de costes","El journey map"],e:"El mapa de valor tiene productos y servicios, aliviadores de frustraciones y creadores de alegrías.",s:"Propuesta de valor"},
+{t:"user",q:"¿Para qué sirve el consentimiento informado?",o:["Para que la persona acepte participar sabiendo qué se hará con sus datos e imágenes","Para registrar la patente","Para fijar el precio","Para entregar el trabajo"],e:"El Brief exige consentimiento informado antes de documentar a la persona usuaria; con menores firma también el tutor legal.",s:"Enunciado del Brief"},
+{t:"user",q:"Observar a usuarios que intentan hacer tareas concretas con un prototipo es…",o:["Un test de usabilidad","Una encuesta","Un mapa mental","Un análisis de funciones"],e:"El test de usabilidad detecta dónde se equivoca o duda la persona.",s:"User research"},
+{t:"user",q:"¿Qué método da datos cuantitativos de muchas personas?",o:["La encuesta","La entrevista en profundidad","El shadowing","El diario de una sola persona"],e:"La encuesta llega a mucha gente y permite contar y comparar respuestas.",s:"User research"},
+{t:"user",q:"Pedir a las personas que agrupen tarjetas con contenidos sirve para…",o:["Organizar la información según cómo la entienden ellas (card sorting)","Medir su altura","Comprobar la resistencia de un material","Elegir el precio"],e:"El card sorting ayuda a diseñar la arquitectura de la información.",s:"User research"},
+// ---- Diseño inclusivo
+{t:"incl",q:"Según el enfoque de diseño inclusivo de las diapositivas, la discapacidad es…",o:["Una discordancia entre el diseño y las interacciones humanas","Una característica de la persona fuera de la normalidad","Un problema exclusivamente médico","Algo que solo afecta a personas mayores"],e:"Con Kat Holmes (Mismatch), el foco pasa de la persona al diseño.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Qué definió Adolphe Quetelet con sus mediciones?",o:["El hombre medio (homme moyen) en el centro de la distribución normal","El diseño universal","El Persona Spectrum","Los percentiles P5 y P95"],e:"Quetelet, desde 1824, recogió datos y llamó hombre medio a la persona del centro de la distribución.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Por qué falla diseñar solo para el «rango de normalidad» de Quetelet?",o:["Su muestra era sobre todo del norte de Europa: con toda la diversidad, la mayoría queda fuera","Porque sus cálculos eran erróneos","Porque solo medía niños","Porque usaba percentiles"],e:"Si se cuenta a todos los que quedaban fuera del análisis, la mayoría deja de estar dentro: aparece la diversidad.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"Una persona con un brazo escayolado durante un mes tiene una condición…",o:["Temporal","Permanente","Circunstancial","Económica"],e:"Temporal: le afecta durante un tiempo determinado.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"Llevar un bebé en brazos mientras intentas abrir una puerta es una condición…",o:["Circunstancial (situacional)","Permanente","Temporal","Cognitiva"],e:"Circunstancial: depende de la situación o el contexto.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿De quién es el Persona Spectrum (permanente, temporal, situacional)?",o:["Microsoft Inclusive Design","IDEO","Design Council","Bruno Munari"],e:"Las diapositivas lo citan como herramienta de Microsoft Inclusive Design.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Cuál NO es una de las dimensiones del diseño inclusivo de las diapositivas?",o:["Estética","Cognitiva","Económica","Edad"],e:"Las dimensiones son motriz, visual, auditiva, oral, cognitiva, económica, social, étnica, de género y de edad.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"«No puedo comprar la muleta que me ayudaría a andar mejor» corresponde a la dimensión…",o:["Económica","Motriz","Social","Cognitiva"],e:"Es un ejemplo de las diapositivas para la dimensión económica.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"«Acabo de llegar a este país y estoy desorientado» corresponde a la dimensión…",o:["Social","Étnica","Cognitiva","Oral"],e:"Las diapositivas lo ponen como ejemplo de condiciones de acceso por razones sociales.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"«No puedo oír bien porque hay ruido alrededor» es una condición auditiva…",o:["Circunstancial","Permanente","Temporal","Económica"],e:"Depende del contexto: sin el ruido, oirías bien.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"«Creo que no soy bienvenido aquí» corresponde a la dimensión…",o:["Étnica","Económica","Motriz","Oral"],e:"La dimensión étnica incluye razones de comunidad cultural, lingüística, religiosa, raza o apariencia.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Qué aparece cuando las personas imaginadas en un diseño no coinciden con las reales?",o:["Barreras de uso","Insights","Patentes","Prototipos"],e:"Así cierra la diapositiva del ejemplo: esa diferencia genera barreras de uso.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Cuál NO es una de las pautas finales de las diapositivas de diseño inclusivo?",o:["Diseña para el usuario medio","Incluye a los usuarios en el equipo","Piensa en múltiples dimensiones","No hay soluciones perfectas"],e:"Diseñar para el usuario medio es justo lo que el enfoque inclusivo critica.",s:"Diapositivas de inclusión"},
+{t:"incl",q:"¿Cuál de estos es un principio del diseño universal de Ron Mace?",o:["Tolerancia al error","Personalización estética","Bajo coste","Producción en serie"],e:"Los 7 principios: uso equitativo, flexibilidad, simple e intuitivo, información perceptible, tolerancia al error, poco esfuerzo físico, tamaño y espacio adecuados.",s:"Diseño universal"},
+{t:"incl",q:"Según las pautas de las diapositivas, ¿cuándo hay que incluir a las personas usuarias?",o:["En el equipo y a lo largo de todo el proceso","Solo al final, para validar","Solo al principio, en la entrevista","Nunca: basta con datos estadísticos"],e:"«Incluye a los usuarios en el equipo y a lo largo de todo el proceso.»",s:"Diapositivas de inclusión"},
+// ---- Ergonomía
+{t:"ergo",q:"¿Cuál es el objetivo de la ergonomía?",o:["Adaptar productos y entornos a las personas","Adaptar las personas a los productos","Reducir el coste de fabricación","Mejorar solo la estética"],e:"La ergonomía ajusta el diseño a las capacidades y límites de quien lo usa.",s:"Ergonomía"},
+{t:"ergo",q:"¿Qué estudia la antropometría?",o:["Las medidas del cuerpo humano","Las emociones de los usuarios","La resistencia de los materiales","El comportamiento del mercado"],e:"Proporciona los datos de tamaño y alcance para dimensionar productos.",s:"Ergonomía"},
+{t:"ergo",q:"¿Qué diferencia la antropometría estática de la dinámica?",o:["La estática mide en posturas fijas; la dinámica, durante el movimiento","La estática mide adultos y la dinámica niños","La estática usa percentiles y la dinámica no","Son lo mismo"],e:"Estática o estructural: cuerpo quieto. Dinámica o funcional: alcances y movimientos al hacer una tarea.",s:"Ergonomía"},
+{t:"ergo",q:"¿Qué rango de población se suele cubrir al diseñar?",o:["Del percentil 5 al 95 (el 90 % central)","Del percentil 50 al 100","Solo el percentil 50","Del percentil 0 al 100"],e:"P5–P95 cubre a la mayoría sin disparar el coste por los extremos.",s:"Ergonomía"},
+{t:"ergo",q:"Para la altura de un botón que todos deben alcanzar, ¿qué percentil usas?",o:["P5 (personas más bajas)","P95 (personas más altas)","P50","P100"],e:"En los alcances manda la persona pequeña: si llega el P5, llegan casi todos.",s:"Ergonomía"},
+{t:"ergo",q:"Para la altura libre de una puerta, ¿qué percentil usas?",o:["P95 (personas más altas)","P5 (personas más bajas)","P50","P25"],e:"En las holguras manda la persona grande: si pasa el P95, pasan casi todos.",s:"Ergonomía"},
+{t:"ergo",q:"Un asiento de altura regulable debe cubrir…",o:["Del P5 al P95","Solo el P50","Solo el P95","Solo el P5"],e:"Lo regulable se ajusta a todo el rango de diseño.",s:"Ergonomía"},
+{t:"ergo",q:"¿Por qué diseñar para el percentil 50 es un error frecuente?",o:["Nadie es P50 en todas sus medidas, así que deja fuera a mucha gente","Porque es el percentil más caro","Porque no existe en las tablas","Porque solo sirve para niños"],e:"Es la falacia del hombre medio, que también critica el diseño inclusivo.",s:"Ergonomía; diapositivas de inclusión"},
+{t:"ergo",q:"La ergonomía que estudia la percepción, la carga mental y la toma de decisiones es la…",o:["Cognitiva","Física","Organizacional","Ambiental"],e:"Los tres ámbitos clásicos son física, cognitiva y organizacional.",s:"Ergonomía"},
+{t:"ergo",q:"¿Por qué hay que usar datos antropométricos de tu población de usuarios?",o:["Las medidas cambian con la edad, el sexo y el origen","Porque las tablas generales están prohibidas","Porque así el producto es más barato","No importa: las medidas son iguales en todo el mundo"],e:"Un producto para niños o para otra población necesita sus propias tablas.",s:"Ergonomía"},
+// ---- Diseño experimental
+{t:"exp",q:"En un experimento, la variable independiente es…",o:["La que cambias tú a propósito","La que mides","La que mantienes constante","El resultado final"],e:"Independiente: la que manipulas. Dependiente: la que mides.",s:"Diseño experimental"},
+{t:"exp",q:"Pruebas tres grosores de funda y mides cuánta agua entra. ¿Cuál es la variable dependiente?",o:["La cantidad de agua que entra","El grosor de la funda","El material","El número de pruebas"],e:"Lo que mides como resultado es la variable dependiente.",s:"Diseño experimental"},
+{t:"exp",q:"Si cambias a la vez el material y la forma de un prototipo y mejora, ¿qué problema tienes?",o:["No sabes cuál de los dos cambios causó la mejora","Ninguno","Que el experimento es demasiado barato","Que no puedes repetirlo"],e:"Para atribuir el efecto hay que cambiar una variable cada vez.",s:"Diseño experimental"},
+{t:"exp",q:"Según las diapositivas, la 2.ª acepción de «experimentación» de la RAE («método científico de investigación, basado en la provocación y estudio de fenómenos») corresponde a…",o:["El diseño experimental", "La thinking hand o el diseño especulativo", "El brainstorming", "El prototipado rápido"],e:"La 1.ª acepción («acción de experimentar») se asocia a la thinking hand o al diseño especulativo; la 2.ª, al diseño experimental científico.",s:"Aula 06, Abella"},
+{t:"exp",q:"La 1.ª acepción de «experimentación» de la RAE («acción de experimentar») se asocia en clase a…",o:["La thinking hand o el diseño especulativo", "El diseño experimental científico", "El contraste de hipótesis", "La prueba piloto"],e:"La acción de experimentar con las manos y especular se separa del método científico.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué es la pregunta de investigación?",o:["El punto de inicio de la investigación y la expresión formalizada de lo que se quiere abordar", "La conclusión final del experimento", "La lista de participantes", "El último paso del análisis"],e:"Debe ser clara y concisa, hay una general y varias específicas, y se va refinando.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué afirmación sobre las preguntas de investigación es correcta?",o:["Hay una general y varias específicas, y pasan por un proceso de refinamiento", "Solo puede haber una y no se modifica", "Se formulan al terminar el análisis", "Deben ser largas para no dejar nada fuera"],e:"Las diapositivas piden preguntas claras y concisas, que se refinan.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Cuáles son las tres fases del proceso de diseño experimental de Abella?",o:["Recolección, análisis y comunicación", "Hipótesis, experimento y conclusión", "Inspiración, ideación e implementación", "Contexto, muestra y prototipo"],e:"Cada fase mezcla estadística y diseño en distinta proporción.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué fase del proceso es «80 % estadística, 20 % diseño»?",o:["El análisis", "La recolección", "La comunicación", "La prueba piloto"],e:"Recolección 50/50, análisis 80/20 y comunicación 20/80 (estadística/diseño).",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué fase del proceso es «20 % estadística, 80 % diseño»?",o:["La comunicación", "El análisis", "La recolección", "El preprocesado"],e:"Comunicar resultados (gráficos, agrupaciones, tendencias) es sobre todo trabajo de diseño.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué proporción tiene la fase de recolección?",o:["50 % estadística y 50 % diseño", "80 % estadística y 20 % diseño", "20 % estadística y 80 % diseño", "100 % diseño"],e:"Recolectar datos exige tanto criterio estadístico como de diseño.",s:"Aula 06, Abella"},
+{t:"exp",q:"Dentro de la recolección, el «contexto» del experimento incluye…",o:["El espacio y el tiempo", "El número de participantes", "Los modelos de regresión", "La representación gráfica"],e:"Contexto: espacio y tiempo. Muestra: número, selección y función de los participantes.",s:"Aula 06, Abella"},
+{t:"exp",q:"Dentro de la recolección, ¿qué hay que decidir sobre la muestra?",o:["El número de participantes, cómo se seleccionan y qué función tienen", "El espacio y el tiempo", "Los filtrados y calibraciones", "La tipografía de los gráficos"],e:"La muestra son las personas que participan.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿En qué orden van los pasos del diseño experimental?",o:["Creación, revisión, prueba piloto y realización", "Prueba piloto, creación, realización y revisión", "Realización, revisión, creación y prueba piloto", "Revisión, creación, realización y prueba piloto"],e:"Primero se crea el protocolo, se revisa, se prueba en pequeño y después se realiza.",s:"Aula 06, Abella"},
+{t:"exp",q:"Escribir el protocolo experimental «como si fuera una receta de cocina» forma parte de…",o:["La creación", "La revisión", "La prueba piloto", "La comunicación"],e:"En la creación se plantean las acciones, la planificación, las herramientas y el protocolo paso a paso.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Por qué se anota solo un elemento identificador de cada participante en la planificación interna?",o:["Por la normativa de protección de datos personales", "Para ahorrar papel", "Porque el nombre no importa", "Para hacer el contraste de hipótesis"],e:"Así se protegen los datos personales de los participantes.",s:"Aula 06, Abella"},
+{t:"exp",q:"Revisar si hay un grupo de control y cómo se aplicará la estadística se hace en…",o:["La revisión", "La creación", "La realización", "La comunicación"],e:"La revisión también afina la planificación y prepara los recursos.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Qué se hace en la prueba piloto?",o:["Probar el protocolo con un grupo pequeño, anotar dudas y feedback y ajustar el diseño", "Hacer el experimento definitivo con toda la muestra", "Presentar los resultados finales", "Elegir el tema de la investigación"],e:"La prueba piloto detecta problemas antes de la realización.",s:"Aula 06, Abella"},
+{t:"exp",q:"Filtrados, calibraciones, eliminación de ruido y transformaciones son…",o:["Procesos de preprocesado del análisis", "Técnicas de comunicación", "Pasos de la creación", "Tipos de muestra"],e:"Antes de analizar, los datos se preparan.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Cuál de estas técnicas pertenece al análisis según las diapositivas?",o:["El contraste de hipótesis", "La prueba piloto", "La planificación horaria", "La selección de participantes"],e:"Análisis: técnicas gráficas exploratorias, contraste de hipótesis, modelos de regresión y otras.",s:"Aula 06, Abella"},
+{t:"exp",q:"Clusterización, tendencias y representación gráfica forman parte de…",o:["La comunicación", "La recolección", "El preprocesado", "La creación"],e:"La comunicación también incluye selección de resultados, inspiración y gráficos.",s:"Aula 06, Abella"},
+{t:"exp",q:"En el caso de las oficinas de Tous, ¿qué se hizo en la recolección?",o:["Una ficha para medir variables ambientales (luz, temperatura, humedad, CO₂, ruido…)", "Renders de las oficinas reformadas", "Un plano con círculos de colores", "Entrevistas a los clientes de la tienda"],e:"La ficha recoge mediciones de mañana y tarde en varios puntos.",s:"Aula 06, Abella"},
+{t:"exp",q:"En el caso Tous, ¿qué rango de iluminación recomendado aparece?",o:["200–700 lux", "19–21 lux", "30–70 lux", "1000 lux"],e:"Valores recomendados: 200–700 lux, 19–21 °C, HR 30–70 %, CO₂ 1000 ppm y ruido 80 dB.",s:"Aula 06, Abella"},
+{t:"exp",q:"En el caso Tous, ¿qué temperatura recomendada aparece?",o:["19–21 °C", "15–17 °C", "24–26 °C", "30–70 °C"],e:"30–70 % es la humedad relativa recomendada, no la temperatura.",s:"Aula 06, Abella"},
+{t:"exp",q:"En el caso Tous, los renders de la remodelación de las oficinas corresponden a la fase de…",o:["Comunicación", "Recolección", "Análisis", "Prueba piloto"],e:"Muestran cómo se aplican las estrategias de bienestar.",s:"Aula 06, Abella"},
+{t:"exp",q:"¿Sobre qué trata la tesis de Ainoa Abella (2021) citada en clase?",o:["Ingeniería kansei: estadística aplicada a la percepción de los materiales", "La historia del doble diamante", "El diseño universal", "Los ODS en el diseño"],e:"La ingeniería kansei estudia cómo percibimos los productos y materiales.",s:"Aula 06, Abella"},
+{t:"iter",q:"Según las diapositivas, iterar en diseño es…",o:["Volver sobre las decisiones del proyecto a partir de lo aprendido al probar, observar o evaluar", "Repetir el mismo prototipo varias veces", "Hacer cambios intuitivos hasta que guste", "Pasar a la siguiente fase sin mirar atrás"],e:"La clave es que el cambio responda a lo aprendido.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Cuando iteramos, ¿qué se repite?",o:["El ciclo de exploración y evaluación, no la solución", "La solución exacta", "Solo la fase de investigación", "La presentación final"],e:"Cada nuevo ciclo incorpora lo aprendido en el anterior.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Mejoras una propuesta con un cambio intuitivo, sin haber probado nada. ¿Es una iteración?",o:["No: solo hay iteración si el cambio se basa en información obtenida en el proceso", "Sí: todo cambio es una iteración", "Sí, si el cambio es grande", "Solo si lo decide el cliente"],e:"Una propuesta puede mejorar sin iteración.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Volver a hacer lo mismo sin incorporar información nueva es…",o:["Repetir (no es iteración)", "Ajustar", "Replantear", "Un cambio de concepto"],e:"No hay aprendizaje ni decisión distinta.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Una observación cambia una decisión concreta y el planteamiento general se mantiene. Es…",o:["Ajustar (iteración de alcance limitado)", "Replantear (alcance amplio)", "Repetir", "Un fallo de la pregunta"],e:"Corregir un error entendiendo su causa también es un ajuste.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Lo aprendido obliga a revisar el concepto, el uso previsto o la formulación del problema. Es…",o:["Replantear (iteración de alcance amplio)", "Ajustar", "Repetir", "Un error de ejecución"],e:"Replantear afecta al planteamiento del proyecto.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Corregir un error comprendiendo su causa es una forma de…",o:["Ajuste", "Repetición", "Replanteamiento", "Comunicación"],e:"Así lo dice la diapositiva «Repetición, ajuste y replanteamiento».",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La evaluación revela que el problema estaba mal formulado. ¿A qué fase hay que volver?",o:["A la definición", "A la investigación", "A la ideación", "A la comunicación"],e:"Retornos: a la investigación si falta información; a la definición si el problema estaba mal formulado; a la ideación si el concepto no responde.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Falta información sobre las personas usuarias, el contexto o la tecnología para decidir. ¿A qué fase se vuelve?",o:["A la investigación", "A la definición", "A la evaluación", "Al desarrollo"],e:"Sin información suficiente no se puede decidir.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La evaluación muestra que el concepto no responde al problema planteado. ¿A qué fase se vuelve?",o:["A la ideación", "A la investigación", "A la síntesis", "A la experimentación"],e:"El problema está bien, pero hay que buscar otro concepto.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Según Sharp y Macklin (2019), el ciclo de iteración es…",o:["Conceptualizar, prototipar, probar y evaluar", "Investigar, definir, idear y entregar", "Observar, preguntar, experimentar y concluir", "Diseñar, fabricar, vender y reciclar"],e:"Un proyecto encadena muchos ciclos de duración y alcance variables.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿En qué orden se pasa de una prueba a una decisión?",o:["Observación, interpretación, aprendizaje y decisión", "Decisión, observación, aprendizaje e interpretación", "Interpretación, observación, decisión y aprendizaje", "Aprendizaje, decisión, observación e interpretación"],e:"No basta con describir lo ocurrido: hay que interpretarlo y traducirlo en una decisión.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Por qué la interpretación puede ser errónea?",o:["Porque es una hipótesis sobre por qué ha ocurrido algo", "Porque se hace antes de la prueba", "Porque la hace el usuario", "No puede ser errónea"],e:"Por eso la decisión incluye cómo comprobar en otra prueba si la interpretación era correcta.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué paso responde a «¿Qué sabemos ahora que antes no sabíamos?»?",o:["El aprendizaje", "La observación", "La interpretación", "La decisión"],e:"Observación: ¿qué ha pasado? Interpretación: ¿por qué? Decisión: ¿qué hacemos y cómo sabremos si acertamos?",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Cuáles son las cuatro dimensiones que puede modificar una iteración (Sharp y Macklin)?",o:["Intención, proceso, resultado y evaluación", "Forma, función, color y material", "Problema, datos, creatividad y solución", "Recolección, análisis, comunicación y prueba"],e:"No siguen un orden fijo y se influyen entre sí.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La dimensión «proceso» se revisa cuando…",o:["El método no permite obtener la información necesaria para decidir", "El problema estaba mal planteado", "Los criterios no bastan para juzgar", "La propuesta no responde a lo aprendido"],e:"Las otras opciones corresponden a intención, evaluación y resultado.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La dimensión «intención» se revisa cuando…",o:["Una prueba muestra que el problema estaba mal planteado o era más amplio", "El prototipo tiene un defecto de montaje", "El indicador no se puede medir", "Cambia el color del producto"],e:"La intención es lo que el proyecto pretende conseguir o averiguar.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué tres alcances puede tener un cambio en el resultado?",o:["Ajuste, cambio estructural y cambio de concepto", "Repetir, ajustar y replantear", "Bajo, medio y alto", "Estético, ergonómico y técnico"],e:"En la botella: reducir la abertura, recolocar la bisagra o poner una válvula.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué diferencia hay entre criterio e indicador?",o:["El criterio es lo que debe cumplir la propuesta; el indicador, lo que se observa o mide para saber si se cumple", "Son lo mismo", "El indicador es una preferencia personal", "El criterio es el método para obtener el dato"],e:"El método es cómo se obtiene el dato.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué condición debe cumplir un indicador?",o:["Poder registrarse de forma comparable entre versiones", "Ser una opinión del diseñador", "Medirse solo una vez", "Ser siempre estético"],e:"Si no es comparable, no sabrás si una versión es mejor que otra.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Evaluar consiste en valorar lo que ocurre a partir de…",o:["Criterios explícitos", "Preferencias personales", "El gusto del cliente", "La primera impresión"],e:"Una iteración también puede revisar esos criterios.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"En los ejemplos de criterios, la ergonomía responde a la pregunta…",o:["¿Cómo se relaciona con el cuerpo?", "¿Cómo se percibe?", "¿Se puede producir?", "¿Qué impacto ambiental tiene?"],e:"Estética: cómo se percibe. Fabricación: si se puede producir. Sostenibilidad: impacto ambiental.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"El prototipo no reproduce bien la idea por un defecto de montaje. Es…",o:["Un error de ejecución: se corrige la ejecución", "Un fallo de la solución", "Un fallo de la pregunta", "Un replanteamiento"],e:"La idea puede ser buena, pero está mal construida.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La idea está bien ejecutada pero no resuelve lo que se esperaba. Es…",o:["Un fallo de la solución: se revisa la solución", "Un error de ejecución", "Un fallo de la pregunta", "Una repetición"],e:"Hay que buscar otra solución.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"La solución responde a un problema mal planteado o incompleto. Es…",o:["Un fallo de la pregunta: se revisa el problema", "Un error de ejecución", "Un fallo de la solución", "Un ajuste"],e:"Sharp y Macklin: un fallo solo enseña si se analiza su causa.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"En el caso de la botella, ¿qué mostró la primera prueba?",o:["La tapa se abría con una mano, pero dos de tres personas derramaban agua al beber caminando", "Nadie conseguía abrir la tapa", "La botella se rompía", "Todas bebían sin problemas"],e:"El problema era más amplio de lo previsto: también hay que beber caminando.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"En el caso de la botella, ¿cuáles eran las dos hipótesis del derrame?",o:["A: la boquilla obliga a inclinar demasiado; B: el agua se balancea y sale por la abertura", "A: el material es poroso; B: la tapa es pesada", "A: los usuarios eran torpes; B: hacía viento", "A: la botella era grande; B: el agua estaba fría"],e:"Una nueva prueba permite saber cuál era la correcta.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Por qué se cambió el proceso de prueba de la botella?",o:["Cada persona camina y bebe distinto: las pruebas no comparaban boquillas en igualdad de condiciones", "Porque era demasiado caro", "Porque los usuarios no querían participar", "Porque ya estaba resuelto"],e:"Se pasó a un ensayo controlado y después a una prueba real de uso.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"En la botella, el nuevo criterio «no derramar» se mide con el indicador…",o:["Cantidad de agua perdida", "Número de personas felices", "Color de la tapa", "Precio de la botella"],e:"Método: medirla en un recorrido caminando con cada versión.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Sustituir la boquilla abierta por una válvula es un…",o:["Cambio de concepto", "Ajuste", "Cambio estructural", "Error de ejecución"],e:"Reducir la abertura sería un ajuste; recolocar bisagra y boquilla, un cambio estructural.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Recolocar la bisagra y la boquilla para beber con menos inclinación es un…",o:["Cambio estructural", "Ajuste", "Cambio de concepto", "Replanteamiento de la intención"],e:"Cambia la estructura, pero no el concepto de boquilla abierta.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué reveló la segunda iteración de la botella?",o:["La válvula evita el derrame, pero exige succionar con fuerza y es difícil de limpiar", "Que la tapa no se abría", "Que la primera boquilla era perfecta", "Que el problema no existía"],e:"Resolver un problema puede revelar otro: aparecen el esfuerzo y la higiene como criterios.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"Según la síntesis de la clase, la iteración es…",o:["El mecanismo con el que el proceso aprende, se cuestiona y se transforma, no una fase", "La última fase del proceso de diseño", "Una técnica de creatividad", "Un tipo de prototipo"],e:"La iteración actúa sobre el conjunto del proceso.",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Qué proponen Sharp y Macklin sobre el fracaso?",o:["Aprender a fallar mejor: el fracaso es parte del proceso creativo", "Evitar el error a toda costa", "Que el fracaso indica un mal diseñador", "Ocultar los fallos al cliente"],e:"Su libro es Iterate: Ten Lessons in Design and Failure (MIT Press, 2019).",s:"Aula Iteración, Arnaste"},
+{t:"iter",q:"¿Cuál NO es una de las conclusiones del caso de la botella?",o:["Cada iteración debe cambiar solo una dimensión", "Iterar no es repetir, sino decidir a partir de lo aprendido", "Resolver un problema puede revelar otro", "El fallo es información si se analiza su causa"],e:"Al contrario: una sola observación puede modificar las cuatro dimensiones.",s:"Aula Iteración, Arnaste"},
+{t:"dt",q:"Según Verweij (Dezeen, 2015), ¿cuáles son las cinco fases del proceso de diseño arquetípico que critica?",o:["Analítica, síntesis, creativa, ejecutiva y de prueba", "Descubrir, definir, desarrollar, entregar y aprender", "Empatizar, definir, idear, prototipar y testear", "Problema, datos, creatividad, modelos y solución"],e:"Verweij describe ese modelo de cinco fases y dice que casi no cambia entre disciplinas.",s:"Verweij 2015"},
+{t:"dt",q:"Según Verweij, ¿cuáles son los dos problemas de presentar el diseño como un proceso prescrito?",o:["Encierra la creatividad en una fase corta y supone que el proceso se repite igual, cuando solo se puede describir después", "Es demasiado caro y lento", "Obliga a trabajar en equipo y a usar software", "Deja fuera a los clientes y a los usuarios"],e:"Para un buen diseñador la creatividad está en todo el proceso, y cada proceso es distinto.",s:"Verweij 2015"},
+{t:"dt",q:"Según Verweij, ¿quiénes son los «verdaderos culpables» de presentar el diseño como un proceso transparente e intercambiable?",o:["Los que venden el proceso: design managers, design thinkers y escritores de diseño", "Los clientes", "Los estudiantes de diseño", "Los fabricantes"],e:"Los diseñadores también usan los esquemas para tranquilizar al cliente, pero Verweij culpa sobre todo a quienes venden el proceso.",s:"Verweij 2015"},
+{t:"dt",q:"¿Con qué compara Verweij la creatividad?",o:["Con el amor: se puede observar, pero no repetir a demanda ni predecir", "Con una receta de cocina", "Con una máquina", "Con un experimento de laboratorio repetible"],e:"«Creativity can't be duplicated in laboratory conditions.»",s:"Verweij 2015"},
+{t:"dt",q:"Según Verweij, ¿por qué los diseñadores usan a veces descripciones del proceso?",o:["Para tranquilizar al cliente y dividir el trabajo en partes facturables", "Porque así son más creativos", "Porque lo exige la ley", "Para patentar su método"],e:"Gestionar expectativas beneficia a todos, pero no refleja cómo se diseña de verdad.",s:"Verweij 2015"},
+{t:"dt",q:"En el Field Guide de IDEO, la mentalidad «Make it» defiende que…",o:["Hacer tangible una idea es la mejor forma de pensarla y reduce el riesgo", "Hay que fabricar en serie cuanto antes", "Solo los expertos deben construir prototipos", "Hay que esperar a tener la idea perfecta"],e:"«You're taking risk out of the process by making something simple first.»",s:"IDEO 2015"},
+{t:"dt",q:"Para IDEO, la confianza creativa es…",o:["Creer que todos somos creativos y que podemos actuar sobre nuestras ideas", "Saber dibujar muy bien", "Confiar solo en la opinión del cliente", "No dudar nunca de la primera idea"],e:"La creatividad es una forma de abordar el mundo, no la capacidad de dibujar o esculpir.",s:"IDEO 2015"},
+{t:"dt",q:"¿Cuántos métodos de diseño incluye el Field Guide to Human-Centered Design de IDEO.org?",o:["57", "7", "12", "108"],e:"Junto con las mentalidades y los casos de estudio.",s:"IDEO 2015"},
+// ---- Prototipado
+{t:"proto",q:"Según Houde y Hill (1997), ¿qué tres dimensiones puede explorar un prototipo?",o:["Rol, apariencia (look and feel) e implementación","Precio, plaza y promoción","Forma, color y textura","Problema, datos y solución"],e:"«What do prototypes prototype?» propone rol, look and feel e implementación.",s:"Roles del prototipado"},
+{t:"proto",q:"Un prototipo de «rol» responde a…",o:["Qué papel tiene el producto en la vida de la persona","Cómo funciona por dentro","De qué color es","Cuánto cuesta fabricarlo"],e:"Explora para qué sirve y cómo encaja en la vida del usuario.",s:"Roles del prototipado"},
+{t:"proto",q:"Un prototipo de «look and feel» explora…",o:["Cómo se ve, se toca y suena el producto","Su circuito electrónico","Su modelo de negocio","Su cadena de suministro"],e:"Se centra en la experiencia sensorial.",s:"Roles del prototipado"},
+{t:"proto",q:"Un prototipo de «implementación» explora…",o:["Cómo funciona técnicamente","Qué emociones provoca","Qué público lo comprará","Su nombre comercial"],e:"Prueba la tecnología, aunque el aspecto no sea el final.",s:"Roles del prototipado"},
+{t:"proto",q:"¿Cómo se llama el prototipo que reúne rol, apariencia e implementación?",o:["Prototipo de integración","Maqueta","Storyboard","Mago de Oz"],e:"Integra las tres dimensiones y se parece mucho al producto final.",s:"Roles del prototipado"},
+{t:"proto",q:"¿Cuándo usas un prototipo de baja fidelidad?",o:["Al principio, para explorar ideas rápido y barato","Solo para la entrega final","Para certificar el producto","Nunca en diseño industrial"],e:"Papel, cartón o espuma permiten probar muchas ideas sin invertir mucho.",s:"Prototipado"},
+{t:"proto",q:"¿Qué diferencia una maqueta de un prototipo funcional?",o:["La maqueta representa la forma pero no funciona","La maqueta siempre es más grande","El prototipo funcional nunca se enseña a usuarios","No hay diferencia"],e:"La maqueta comunica forma y volumen; el prototipo funcional permite probar el uso.",s:"Prototipado"},
+{t:"proto",q:"Contar en viñetas cómo una persona usa el producto paso a paso es…",o:["Un storyboard","Un mapa mental","Un test A/B","Una matriz morfológica"],e:"El Brief pide un storyboard para el vídeo final.",s:"Enunciado del Brief"},
+{t:"proto",q:"En un prototipo «Mago de Oz»…",o:["Una persona simula a escondidas una función que aún no existe","El prototipo funciona solo","Se usan materiales mágicos","Se prueba con niños"],e:"Permite probar la experiencia antes de desarrollar la tecnología.",s:"Prototipado"},
+{t:"proto",q:"Representar con compañeros la interacción entre usuario y producto para probarla es…",o:["Role play","Card sorting","Encuesta","Análisis de funciones"],e:"El Brief incluye un roleplay en la semana 11 para mejorar el prototipo.",s:"Enunciado del Brief"},
+{t:"proto",q:"El bloque IV del plan docente habla de prototipar para…",o:["Comunicar una idea, un proceso y un uso","Fabricar en serie","Calcular estructuras","Registrar una patente"],e:"«Metodologías de prototipado para la comunicación de una idea, proceso y uso.»",s:"Plan docente, bloque IV"},
+{t:"proto",q:"¿Por qué conviene prototipar pronto?",o:["Reduce el riesgo y el coste de cambiar cosas más adelante","Porque el prototipo es el producto final","Para no tener que investigar","Para evitar a los usuarios"],e:"Cuanto antes pruebas, más barato es corregir.",s:"Prototipado"},
+// ---- ODS y especulativo
+{t:"fut",q:"¿Cuántos Objetivos de Desarrollo Sostenible tiene la Agenda 2030?",o:["17","10","12","20"],e:"La ONU aprobó en 2015 la Agenda 2030 con 17 ODS.",s:"ODS"},
+{t:"fut",q:"El plan de trabajo cita el ODS 4.7. ¿De qué trata el ODS 4?",o:["Educación de calidad","Agua limpia","Igualdad de género","Acción por el clima"],e:"La meta 4.7 es la educación para el desarrollo sostenible y la ciudadanía.",s:"Plan de trabajo"},
+{t:"fut",q:"El plan de trabajo cita el ODS 16.7. ¿Qué pide esa meta?",o:["Decisiones inclusivas, participativas y representativas","Reducir los residuos","Energía asequible","Ciudades sostenibles"],e:"El ODS 16 es paz, justicia e instituciones sólidas.",s:"Plan de trabajo"},
+{t:"fut",q:"¿Qué ODS se relaciona más directamente con el diseño inclusivo?",o:["ODS 10: reducción de las desigualdades","ODS 14: vida submarina","ODS 7: energía asequible","ODS 2: hambre cero"],e:"Diseñar para que nadie quede fuera reduce desigualdades.",s:"ODS"},
+{t:"fut",q:"¿Qué es el diseño especulativo (Dunne y Raby)?",o:["Usar el diseño para plantear preguntas sobre futuros posibles","Diseñar productos para la bolsa","Copiar tendencias de mercado","Diseñar sin investigar"],e:"Más que resolver un problema de mercado, abre debate sobre cómo podríamos vivir.",s:"Plan docente, bloque II"},
+{t:"fut",q:"En el cono de futuros, ¿cuál es el futuro que deseamos?",o:["Preferible","Probable","Plausible","Posible"],e:"Probable: si nada cambia. Plausible y posible: cada vez más abiertos. Preferible: el que queremos.",s:"Plan docente, bloque II"},
+{t:"fut",q:"En el cono de futuros, el futuro «probable» es…",o:["Lo que pasará si las cosas siguen como ahora","El que deseamos","Cualquier futuro imaginable","Uno imposible"],e:"Es la continuación de las tendencias actuales.",s:"Plan docente, bloque II"}
+];
+Q.forEach((x,i)=>x.id=x.t+"-"+i);
+
+// ---------- estado
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("met-"+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("met-"+k,JSON.stringify(v)); }catch(e){} }
+};
+let stats = store.get("stats",{});   // id -> {ok,ko,streak}
+let selTopics = store.get("topics",Object.keys(TOPICS));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+function record(q,ok){
+  const s = stats[q.id] || {ok:0,ko:0,streak:0};
+  if(ok){ s.ok++; s.streak++; } else { s.ko++; s.streak=0; }
+  stats[q.id]=s; store.set("stats",stats); updateFailCount();
+}
+const isFailed = q => { const s=stats[q.id]; return s && s.ko>0 && s.streak<2; };
+function updateFailCount(){ const n=Q.filter(isFailed).length; $("nfail").textContent = n? n : ""; }
+
+// ---------- render de una pregunta
+function renderQuestion(q, opts, {onAnswer, sim, picked, reveal}){
+  const div = document.createElement("div"); div.className="q";
+  const order = opts || shuffle(q.o.map((t,i)=>({t,ok:i===0})));
+  div.innerHTML = `<div class="meta"><span class="eyebrow">${esc(TOPICS[q.t].n)}</span><span class="src">${esc(q.s)}</span></div>
+    <p class="stem">${esc(q.q)}</p><div class="opts"></div><div class="expl" hidden></div>`;
+  const box = div.querySelector(".opts"), ex = div.querySelector(".expl");
+  order.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button";
+    b.innerHTML=`<span class="k">${"abcd"[i]})</span><span>${esc(o.t)}</span>`;
+    if(sim && picked===i) b.classList.add("picked");
+    b.onclick=()=>onAnswer(i,o.ok,b,box,ex,order);
+    box.append(b);
+  });
+  if(reveal) showResult(q,order,reveal.picked,box,ex);
+  return div;
+}
+function showResult(q,order,pickedIdx,box,ex){
+  [...box.children].forEach((b,i)=>{ b.disabled=true; b.classList.remove("picked");
+    if(order[i].ok) b.classList.add("right"); else if(i===pickedIdx) b.classList.add("wrong"); });
+  const ok = pickedIdx!=null && order[pickedIdx].ok;
+  ex.hidden=false;
+  ex.innerHTML=`<span class="verdict ${ok?"ok":"ko"}">${pickedIdx==null?"Sin responder.":ok?"Correcto.":"Incorrecto."}</span> ${esc(q.e)}`;
+  return ok;
+}
+
+// ---------- test por temas
+let pQueue=[], pIdx=0, pOk=0, pDone=0;
+function renderTopics(){
+  const bar=$("topics"); bar.innerHTML="";
+  const all=document.createElement("button"); all.className="chip"; all.type="button"; all.textContent="Todos";
+  all.setAttribute("aria-pressed", selTopics.length===Object.keys(TOPICS).length);
+  all.onclick=()=>{ selTopics = selTopics.length===Object.keys(TOPICS).length?[]:Object.keys(TOPICS); store.set("topics",selTopics); renderTopics(); startPractice(); };
+  bar.append(all);
+  for(const [k,v] of Object.entries(TOPICS)){
+    const b=document.createElement("button"); b.className="chip"; b.type="button"; b.id="topic-"+k;
+    const n=Q.filter(q=>q.t===k).length;
+    b.textContent=`${v.n} · ${n}`; b.setAttribute("aria-pressed", selTopics.includes(k));
+    b.onclick=()=>{ selTopics = selTopics.includes(k)? selTopics.filter(x=>x!==k) : selTopics.concat(k); store.set("topics",selTopics); renderTopics(); startPractice(); };
+    bar.append(b);
+  }
+}
+function startPractice(){
+  pQueue = shuffle(Q.filter(q=>selTopics.includes(q.t))); pIdx=0; pOk=0; pDone=0;
+  nextPractice();
+}
+function nextPractice(){
+  const host=$("practice"); host.innerHTML="";
+  $("prog").style.transform = "scaleX("+(pQueue.length? pDone/pQueue.length : 0)+")";
+  $("pool-info").textContent = pQueue.length? `Pregunta ${Math.min(pIdx+1,pQueue.length)} de ${pQueue.length} · aciertos ${pOk}/${pDone}` : "";
+  if(!pQueue.length){ host.innerHTML=`<div class="card empty">Elige al menos un tema para empezar.</div>`; return; }
+  if(pIdx>=pQueue.length){
+    const pct=Math.round(pOk/pDone*100);
+    host.innerHTML=`<div class="card"><div class="scorebar"><span class="big">${pOk}/${pDone}</span><span class="muted">${pct} % de aciertos</span></div>
+      <p>${pct>=80?"Muy bien. Pasa al simulacro para comprobarlo con preguntas mezcladas.":pct>=50?"Vas por buen camino. Repasa los apuntes de lo que has fallado y vuelve a intentarlo.":"Repasa los apuntes de estos temas antes de seguir."}</p>
+      <div class="row"><button class="primary" type="button" id="again">Volver a empezar</button><a href="#falladas"><button type="button">Ver falladas</button></a></div></div>`;
+    $("again").onclick=startPractice; return;
+  }
+  const q=pQueue[pIdx];
+  host.append(renderQuestion(q,null,{onAnswer:(i,ok,b,box,ex,order)=>{
+    showResult(q,order,i,box,ex); record(q,ok); pDone++; if(ok) pOk++;
+    const nb=document.createElement("button"); nb.className="primary"; nb.type="button"; nb.style.marginTop="12px";
+    nb.textContent = pIdx+1<pQueue.length? "Siguiente pregunta" : "Ver resultado";
+    nb.onclick=()=>{ pIdx++; nextPractice(); };
+    ex.append(document.createElement("br"), nb); nb.focus();
+    $("prog").style.transform="scaleX("+(pDone/pQueue.length)+")";
+    $("pool-info").textContent=`Pregunta ${pIdx+1} de ${pQueue.length} · aciertos ${pOk}/${pDone}`;
+  }}));
+}
+
+// ---------- simulacro
+let sim=null, simTimer=null;
+function simIntro(){
+  clearInterval(simTimer);
+  $("sim").innerHTML=`<div class="card"><p>Responde las 25 preguntas y pulsa <b>Corregir</b>. Puedes cambiar una respuesta mientras no corrijas.</p>
+    <div class="row"><button class="primary" type="button" id="sim-start">Empezar simulacro</button></div></div>`;
+  $("sim-start").onclick=simStart;
+}
+function simStart(){
+  const qs = shuffle(Q).slice(0,25);
+  sim = {qs, orders: qs.map(q=>shuffle(q.o.map((t,i)=>({t,ok:i===0})))), picks: Array(25).fill(null), end: Date.now()+30*60*1000, done:false};
+  simRender();
+  clearInterval(simTimer); simTimer=setInterval(simTick,1000); simTick();
+}
+function simTick(){
+  if(!sim||sim.done) return;
+  const left=Math.max(0,Math.round((sim.end-Date.now())/1000)), t=$("sim-timer");
+  if(t){ t.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`; t.classList.toggle("low",left<300); }
+  if(left===0) simGrade();
+}
+function simRender(){
+  const host=$("sim"); host.innerHTML="";
+  const head=document.createElement("div"); head.className="card"; head.style.marginBottom="14px";
+  const answered=sim.picks.filter(p=>p!=null).length;
+  head.innerHTML = sim.done ? simSummary() :
+    `<div class="row" style="justify-content:space-between"><span>Respondidas <b>${answered}</b> de 25</span><span class="timer" id="sim-timer">30:00</span></div>`;
+  host.append(head);
+  sim.qs.forEach((q,n)=>{
+    const wrap=document.createElement("div"); wrap.className="sim-q";
+    const node=renderQuestion(q,sim.orders[n],{sim:true,picked:sim.picks[n],reveal:sim.done?{picked:sim.picks[n]}:null,
+      onAnswer:(i)=>{ if(sim.done) return; sim.picks[n]=i; const y=window.scrollY; simRender(); window.scrollTo(0,y); }});
+    node.querySelector(".eyebrow").textContent=`${n+1} · ${TOPICS[q.t].n}`;
+    wrap.append(node); host.append(wrap);
+  });
+  const foot=document.createElement("div"); foot.className="row";
+  if(!sim.done){ const b=document.createElement("button"); b.className="primary"; b.type="button"; b.textContent="Corregir"; b.onclick=simGrade; foot.append(b); }
+  else { const b=document.createElement("button"); b.className="primary"; b.type="button"; b.textContent="Nuevo simulacro"; b.onclick=simStart; foot.append(b); }
+  host.append(foot);
+  if(!sim.done) simTick();
+}
+function simGrade(){
+  if(!sim||sim.done) return;
+  sim.done=true; clearInterval(simTimer);
+  sim.qs.forEach((q,n)=>{ const p=sim.picks[n]; record(q, p!=null && sim.orders[n][p].ok); });
+  simRender(); window.scrollTo(0,0); renderHome();
+}
+function simSummary(){
+  const ok=sim.qs.filter((q,n)=>sim.picks[n]!=null&&sim.orders[n][sim.picks[n]].ok).length;
+  const nota=(ok/25*10).toFixed(1).replace(".",",");
+  const byT={}; sim.qs.forEach((q,n)=>{ byT[q.t]=byT[q.t]||[0,0]; byT[q.t][1]++; if(sim.picks[n]!=null&&sim.orders[n][sim.picks[n]].ok) byT[q.t][0]++; });
+  const weak=Object.entries(byT).filter(([k,v])=>v[0]/v[1]<.6).map(([k])=>TOPICS[k].n);
+  return `<div class="scorebar"><span class="big">${nota}</span><span class="muted">${ok} de 25 correctas, sin restar fallos</span></div>
+    <p class="small">${weak.length?"Repasa: <b>"+esc(weak.join(", "))+"</b>.":"Ningún tema por debajo del 60 %."} Debajo tienes cada pregunta corregida.</p>`;
+}
+
+// ---------- falladas
+function renderFails(){
+  const host=$("fails"); host.innerHTML="";
+  const list=Q.filter(isFailed);
+  if(!list.length){ host.innerHTML=`<div class="card empty">No tienes preguntas falladas pendientes. Haz un <a href="#test">test por temas</a> o un <a href="#simulacro">simulacro</a>.</div>`; return; }
+  const head=document.createElement("div"); head.className="row"; head.style.marginBottom="14px";
+  head.innerHTML=`<span class="muted">${list.length} pendientes</span>`;
+  host.append(head);
+  const q=shuffle(list)[0];
+  host.append(renderQuestion(q,null,{onAnswer:(i,ok,b,box,ex,order)=>{
+    showResult(q,order,i,box,ex); record(q,ok);
+    const s=stats[q.id];
+    const note=document.createElement("p"); note.className="small muted";
+    note.textContent = ok ? (s.streak>=2?"Superada: sale de la lista.":"Acierta una vez más para sacarla de la lista.") : "Sigue en la lista.";
+    const nb=document.createElement("button"); nb.className="primary"; nb.type="button"; nb.textContent="Siguiente";
+    nb.onclick=renderFails; ex.append(note,nb); nb.focus();
+  }}));
+}
+
+// ---------- inicio
+function renderHome(){
+  const d0=new Date(); d0.setHours(0,0,0,0);
+  const days=Math.round((new Date(EXAM+"T00:00:00")-d0)/86400000);
+  $("days").textContent = days>0? days : days===0? "Hoy" : "–";
+  $("days-label").textContent = days>1? "días para el examen" : days===1? "día para el examen" : days===0? "" : "examen pasado";
+  const rows=Object.entries(TOPICS).map(([k,v])=>{
+    const qs=Q.filter(q=>q.t===k); let ok=0, tot=0;
+    qs.forEach(q=>{ const s=stats[q.id]; if(s){ ok+=s.ok; tot+=s.ok+s.ko; } });
+    const pct= tot? Math.round(ok/tot*100) : null;
+    return `<div class="stat-row"><span>${esc(v.n)}</span><span class="meter"><span style="width:${pct||0}%"></span></span><span class="small" style="text-align:right">${pct==null?"–":pct+" %"}</span></div>`;
+  }).join("");
+  const answered=Object.values(stats).reduce((a,s)=>a+s.ok+s.ko,0);
+  $("nq").textContent = Q.length;
+  $("home-stats").innerHTML = (answered? `<p class="small muted" style="margin-top:0">${answered} respuestas · ${Q.length} preguntas en el banco</p>` : `<p class="small muted" style="margin-top:0">Aún no has respondido. El banco tiene ${Q.length} preguntas.</p>`) + rows;
+}
+
+// ---------- apuntes: índice
+function renderToc(){
+  const toc=$("toc"); toc.innerHTML='<div class="eyebrow" style="margin-bottom:6px">Temas</div>';
+  document.querySelectorAll("article.doc>section").forEach(s=>{
+    const a=document.createElement("a"); a.href="#apuntes"; a.textContent=s.querySelector(".blocktag").textContent;
+    a.onclick=e=>{ e.preventDefault(); s.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
+    toc.append(a);
+  });
+}
+
+// ---------- rutas
+const VIEWS=["inicio","temario","apuntes","test","simulacro","falladas"];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1))? location.hash.slice(1) : "inicio";
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+v?"page":"false"));
+  if(v==="falladas") renderFails();
+  if(v==="inicio") renderHome();
+  if(v==="simulacro" && !sim) simIntro();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+renderToc(); renderTopics(); startPractice(); updateFailCount(); route();
+</script>
+
