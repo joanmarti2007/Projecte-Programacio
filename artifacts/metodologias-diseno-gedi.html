@@ -52,6 +52,15 @@ nav.tabs a[aria-current="page"]{color:var(--inv-ink)}
 nav.tabs a[aria-current="page"]::after{transform:scaleX(1);background:var(--accent)}
 nav.tabs a .n{font-family:var(--f-mono);font-size:.72rem;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:0 6px;margin-left:6px}
 nav.tabs a .n:empty{display:none}
+nav.tabs a .s{display:none}
+@media (max-width:600px){
+  nav.tabs a{padding:13px 6px 12px;font-size:.84rem}
+  nav.tabs a::after{left:6px;right:6px}
+  nav.tabs a .l{display:none} nav.tabs a .s{display:inline}
+  nav.tabs a .n{margin-left:3px;padding:0 5px}
+  nav.tabs .wrap{gap:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+  nav.tabs .wrap.end{-webkit-mask-image:none;mask-image:none}
+}
 main{padding-block:28px 64px}
 section.view{display:none}
 section.view.on{display:block}
@@ -65,13 +74,13 @@ section.view.on{display:block}
 .hero .count{border-left:1px solid var(--inv-line);padding-left:clamp(0px,3vw,40px)}
 .hero .count .big{font-size:clamp(4rem,11vw,8rem);font-weight:400;letter-spacing:-.05em}
 .hero .count .muted{color:var(--inv-muted)}
-.hero button:not(.primary){background:transparent;color:var(--inv-ink);border-color:var(--inv-line)}
-.hero button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero button:not(.primary),.hero a.btn:not(.primary){background:transparent;color:var(--inv-ink);border-color:var(--inv-line)}
+.hero button.primary,.hero a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 [data-enter] .ln,[data-enter] .e{opacity:0;transform:translateY(14px);animation:enter .7s var(--ease-enter) forwards}
 [data-enter] .ln:nth-child(2){animation-delay:.12s}
 [data-enter] .e1{animation-delay:.3s} [data-enter] .e2{animation-delay:.42s} [data-enter] .e3{animation-delay:.5s}
 @keyframes enter{to{opacity:1;transform:none}}
-@media (max-width:600px){.brand .sub,.code-tag{display:none}.hero .row>a{flex:1 1 100%}.hero .row button{width:100%}}
+@media (max-width:600px){.brand .sub,.code-tag{display:none}.hero .row>.btn{flex:1 1 100%}}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.hero .count{border-left:0;border-top:1px solid var(--inv-line);padding:18px 0 0}}
 .lead{font-size:1.05rem;color:var(--muted);max-width:68ch}
 .grid{display:grid;gap:16px}
@@ -100,18 +109,29 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill.yes{background:var(--good-soft);border-color:transparent;color:var(--good)}
 .pill.mid{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
 .pill.no{background:transparent;border-style:dashed;color:var(--muted)}
-button{font:500 .94rem var(--f-body);border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;
+button,a.btn{font:500 .94rem var(--f-body);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;
   transition:transform var(--m-out) var(--ease),background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease),color var(--m-out) var(--ease)}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 @media (hover:hover) and (pointer:fine){
-  button:not(:disabled):hover{transform:translateY(-1px);border-color:var(--muted);background:color-mix(in srgb,var(--sheet) 86%,var(--ink));transition-duration:var(--m-in)}
-  button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink));border-color:color-mix(in srgb,var(--accent) 86%,var(--ink))}
-  .hero button:not(.primary):hover{background:rgba(255,255,255,.06);border-color:var(--inv-muted)}
+  button:not(:disabled):hover,a.btn:hover{transform:translateY(-1px);border-color:var(--muted);background:color-mix(in srgb,var(--sheet) 86%,var(--ink));transition-duration:var(--m-in)}
+  button.primary:not(:disabled):hover,a.btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink));border-color:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+  .hero button:not(.primary):hover,.hero a.btn:not(.primary):hover{background:rgba(255,255,255,.06);border-color:var(--inv-muted)}
   .opts button:not(:disabled):hover{transform:none;border-color:var(--ink);background:var(--sheet)}
 }
-button:not(:disabled):active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+button:not(:disabled):active,a.btn:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
 button.chip{font-size:.85rem;padding:6px 13px;min-height:36px;border-radius:999px}
-button.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+button.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+button.chip.all{font-weight:600}
+button.chip.all[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.countbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.countbar .lbl{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.sim-head{position:sticky;top:calc(var(--nav-h,50px) + env(safe-area-inset-top,0px) + 8px);z-index:5;box-shadow:0 6px 18px rgba(11,12,14,.06)}
+.opts button.right .k,.opts button.wrong .k{font-weight:700;color:inherit}
+.keyhint{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (hover:none){.keyhint{display:none}}
+.toc summary{list-style:none;cursor:default;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc summary::-webkit-details-marker{display:none}
+@media (max-width:860px){.toc summary{cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:space-between;margin:0}.toc summary::after{content:"+";font-size:1.1rem}.toc details[open] summary::after{content:"−"}.toc details[open] summary{margin-bottom:6px}}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 .opts button:disabled{opacity:1;color:var(--muted)}
@@ -120,10 +140,10 @@ button:disabled{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* apuntes */
 .notes{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
-.toc{position:sticky;top:64px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.88rem}
+.toc{position:sticky;top:calc(var(--nav-h,50px) + env(safe-area-inset-top,0px) + 14px);background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.88rem}
 .toc a{display:block;text-decoration:none;color:var(--ink);padding:3px 0}
 article.doc{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(18px,4vw,40px) 30px;min-width:0}
-article.doc>section{border-bottom:1px solid var(--line);padding-block:18px 24px}
+article.doc>section{scroll-margin-top:calc(var(--nav-h,50px) + env(safe-area-inset-top,0px) + 12px);border-bottom:1px solid var(--line);padding-block:18px 24px}
 article.doc>section:last-child{border-bottom:0}
 article.doc p,article.doc li{max-width:72ch}
 article.doc h3{margin-top:1.1em}
@@ -142,7 +162,7 @@ article.doc h3{margin-top:1.1em}
 .q .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .q .stem{font-family:var(--f-display);font-size:clamp(1.2rem,2.4vw,1.45rem);font-weight:400;letter-spacing:-.02em;line-height:1.3;margin:0 0 16px}
 .opts{display:grid;gap:8px}
-.opts button{text-align:left;font-weight:400;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;line-height:1.45}
+.opts button{display:grid;justify-content:stretch;text-align:left;font-weight:400;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;line-height:1.45}
 .opts button .k{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
 .opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
@@ -176,9 +196,9 @@ footer .wrap{padding-block:18px 26px;font-size:.84rem;color:var(--muted)}
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap">
     <a href="#inicio">Inicio</a>
-    <a href="#temario">Qué entra</a>
+    <a href="#temario"><span class="l">Qué entra</span><span class="s">Temario</span></a>
     <a href="#apuntes">Apuntes</a>
-    <a href="#test">Test por temas</a>
+    <a href="#test"><span class="l">Test por temas</span><span class="s">Test</span></a>
     <a href="#simulacro">Simulacro</a>
     <a href="#falladas">Falladas<span class="n" id="nfail"></span></a>
   </div>
@@ -194,8 +214,8 @@ footer .wrap{padding-block:18px 26px;font-size:.84rem;color:var(--muted)}
       <h1><span class="ln">Parcial de Metodologías</span><span class="ln">del Diseño</span><span class="ln dim">2 de diciembre</span></h1>
       <p class="e e2">Vale el 20 % de la nota y se puede recuperar. Aquí tienes <span id="nq">todas las</span> preguntas con su explicación, simulacros de 25 y un repaso de las que fallas.</p>
       <div class="row e e3">
-        <a href="#test"><button class="primary" type="button">Practicar por temas</button></a>
-        <a href="#simulacro"><button type="button">Hacer un simulacro</button></a>
+        <a class="btn primary" href="#test">Practicar por temas</a>
+        <a class="btn" href="#simulacro">Hacer un simulacro</a>
       </div>
     </div>
     <div class="count e e3">
@@ -647,9 +667,11 @@ footer .wrap{padding-block:18px 26px;font-size:.84rem;color:var(--muted)}
     <h2>Test por temas</h2>
     <p class="lead">Elige los temas y responde. Verás si aciertas y por qué al momento. Las que falles se guardan en <a href="#falladas">Falladas</a>.</p>
     <div class="topicbar" id="topics" role="group" aria-label="Temas"></div>
+    <div class="countbar" id="counts" role="group" aria-label="Preguntas por tanda"></div>
     <div class="row small muted" id="pool-info"></div>
     <div class="progress" aria-hidden="true"><span id="prog"></span></div>
     <div id="practice"></div>
+    <p class="keyhint">Atajo: pulsa 1–4 para responder e Intro para pasar a la siguiente.</p>
   </div>
 </section>
 
@@ -888,6 +910,7 @@ const store = {
 };
 let stats = store.get("stats",{});   // id -> {ok,ko,streak}
 let selTopics = store.get("topics",Object.keys(TOPICS));
+let selCount = store.get("count",20);
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $ = id => document.getElementById(id);
@@ -904,7 +927,7 @@ function renderQuestion(q, opts, {onAnswer, sim, picked, reveal}){
   const div = document.createElement("div"); div.className="q";
   const order = opts || shuffle(q.o.map((t,i)=>({t,ok:i===0})));
   div.innerHTML = `<div class="meta"><span class="eyebrow">${esc(TOPICS[q.t].n)}</span><span class="src">${esc(q.s)}</span></div>
-    <p class="stem">${esc(q.q)}</p><div class="opts"></div><div class="expl" hidden></div>`;
+    <p class="stem">${esc(q.q)}</p><div class="opts"></div><div class="expl" hidden aria-live="polite"></div>`;
   const box = div.querySelector(".opts"), ex = div.querySelector(".expl");
   order.forEach((o,i)=>{
     const b=document.createElement("button"); b.type="button";
@@ -918,7 +941,7 @@ function renderQuestion(q, opts, {onAnswer, sim, picked, reveal}){
 }
 function showResult(q,order,pickedIdx,box,ex){
   [...box.children].forEach((b,i)=>{ b.disabled=true; b.classList.remove("picked");
-    if(order[i].ok) b.classList.add("right"); else if(i===pickedIdx) b.classList.add("wrong"); });
+    if(order[i].ok){ b.classList.add("right"); b.querySelector(".k").textContent="✓"; } else if(i===pickedIdx){ b.classList.add("wrong"); b.querySelector(".k").textContent="✗"; } });
   const ok = pickedIdx!=null && order[pickedIdx].ok;
   ex.hidden=false;
   ex.innerHTML=`<span class="verdict ${ok?"ok":"ko"}">${pickedIdx==null?"Sin responder.":ok?"Correcto.":"Incorrecto."}</span> ${esc(q.e)}`;
@@ -929,7 +952,7 @@ function showResult(q,order,pickedIdx,box,ex){
 let pQueue=[], pIdx=0, pOk=0, pDone=0;
 function renderTopics(){
   const bar=$("topics"); bar.innerHTML="";
-  const all=document.createElement("button"); all.className="chip"; all.type="button"; all.textContent="Todos";
+  const all=document.createElement("button"); all.className="chip all"; all.type="button"; all.textContent="Todos";
   all.setAttribute("aria-pressed", selTopics.length===Object.keys(TOPICS).length);
   all.onclick=()=>{ selTopics = selTopics.length===Object.keys(TOPICS).length?[]:Object.keys(TOPICS); store.set("topics",selTopics); renderTopics(); startPractice(); };
   bar.append(all);
@@ -941,8 +964,17 @@ function renderTopics(){
     bar.append(b);
   }
 }
+function renderCounts(){
+  const bar=$("counts"); bar.innerHTML='<span class="lbl">Tanda</span>';
+  [[10,"10"],[20,"20"],[0,"Todas"]].forEach(([n,t])=>{
+    const b=document.createElement("button"); b.className="chip"; b.type="button"; b.textContent=t;
+    b.setAttribute("aria-pressed", selCount===n);
+    b.onclick=()=>{ selCount=n; store.set("count",n); renderCounts(); startPractice(); };
+    bar.append(b);
+  });
+}
 function startPractice(){
-  pQueue = shuffle(Q.filter(q=>selTopics.includes(q.t))); pIdx=0; pOk=0; pDone=0;
+  pQueue = shuffle(Q.filter(q=>selTopics.includes(q.t))); if(selCount) pQueue=pQueue.slice(0,selCount); pIdx=0; pOk=0; pDone=0;
   nextPractice();
 }
 function nextPractice(){
@@ -954,7 +986,7 @@ function nextPractice(){
     const pct=Math.round(pOk/pDone*100);
     host.innerHTML=`<div class="card"><div class="scorebar"><span class="big">${pOk}/${pDone}</span><span class="muted">${pct} % de aciertos</span></div>
       <p>${pct>=80?"Muy bien. Pasa al simulacro para comprobarlo con preguntas mezcladas.":pct>=50?"Vas por buen camino. Repasa los apuntes de lo que has fallado y vuelve a intentarlo.":"Repasa los apuntes de estos temas antes de seguir."}</p>
-      <div class="row"><button class="primary" type="button" id="again">Volver a empezar</button><a href="#falladas"><button type="button">Ver falladas</button></a></div></div>`;
+      <div class="row"><button class="primary" type="button" id="again">Volver a empezar</button><a class="btn" href="#falladas">Ver falladas</a></div></div>`;
     $("again").onclick=startPractice; return;
   }
   const q=pQueue[pIdx];
@@ -991,7 +1023,7 @@ function simTick(){
 }
 function simRender(){
   const host=$("sim"); host.innerHTML="";
-  const head=document.createElement("div"); head.className="card"; head.style.marginBottom="14px";
+  const head=document.createElement("div"); head.className="card"+(sim.done?"":" sim-head"); head.style.marginBottom="14px";
   const answered=sim.picks.filter(p=>p!=null).length;
   head.innerHTML = sim.done ? simSummary() :
     `<div class="row" style="justify-content:space-between"><span>Respondidas <b>${answered}</b> de 25</span><span class="timer" id="sim-timer">30:00</span></div>`;
@@ -1057,16 +1089,19 @@ function renderHome(){
   }).join("");
   const answered=Object.values(stats).reduce((a,s)=>a+s.ok+s.ko,0);
   $("nq").textContent = Q.length;
-  $("home-stats").innerHTML = (answered? `<p class="small muted" style="margin-top:0">${answered} respuestas · ${Q.length} preguntas en el banco</p>` : `<p class="small muted" style="margin-top:0">Aún no has respondido. El banco tiene ${Q.length} preguntas.</p>`) + rows;
+  $("home-stats").innerHTML = answered? `<p class="small muted" style="margin-top:0">${answered} respuestas · ${Q.length} preguntas en el banco</p>` + rows : `<p class="small muted" style="margin:0">Aún no has respondido. Cuando practiques, aquí verás tu porcentaje de aciertos en cada uno de los ${Object.keys(TOPICS).length} temas.</p>`;
 }
 
 // ---------- apuntes: índice
 function renderToc(){
-  const toc=$("toc"); toc.innerHTML='<div class="eyebrow" style="margin-bottom:6px">Temas</div>';
+  const toc=$("toc"); toc.innerHTML='<details open><summary>Temas</summary></details>';
+  const det=toc.firstChild, mq=matchMedia("(max-width:860px)");
+  const sync=()=>{ det.open=!mq.matches; }; sync(); mq.addEventListener("change",sync);
+  det.querySelector("summary").addEventListener("click",e=>{ if(!mq.matches) e.preventDefault(); });
   document.querySelectorAll("article.doc>section").forEach(s=>{
     const a=document.createElement("a"); a.href="#apuntes"; a.textContent=s.querySelector(".blocktag").textContent;
-    a.onclick=e=>{ e.preventDefault(); s.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
-    toc.append(a);
+    a.onclick=e=>{ e.preventDefault(); if(mq.matches) det.open=false; s.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); };
+    det.append(a);
   });
 }
 
@@ -1076,12 +1111,28 @@ function route(){
   const v = VIEWS.includes(location.hash.slice(1))? location.hash.slice(1) : "inicio";
   VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+v?"page":"false"));
+  const cur=document.querySelector('nav.tabs a[aria-current="page"]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:"nearest",inline:"nearest"});
   if(v==="falladas") renderFails();
   if(v==="inicio") renderHome();
   if(v==="simulacro" && !sim) simIntro();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
-renderToc(); renderTopics(); startPractice(); updateFailCount(); route();
+// teclas 1-4 / a-d para responder en el test y en falladas
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const v=location.hash.slice(1); const host= v==="test"? $("practice") : v==="falladas"? $("fails") : null;
+  if(!host) return;
+  const i="1234".indexOf(e.key)>=0? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+  if(i<0||e.key.length!==1) return;
+  const b=host.querySelectorAll(".opts button")[i];
+  if(b && !b.disabled){ e.preventDefault(); b.click(); }
+});
+// altura de la barra de pestañas para los elementos fijos
+const navEl=document.querySelector("nav.tabs"), tabsWrap=navEl.querySelector(".wrap");
+const setNavH=()=>document.documentElement.style.setProperty("--nav-h",navEl.offsetHeight+"px");
+const setEnd=()=>tabsWrap.classList.toggle("end",tabsWrap.scrollLeft+tabsWrap.clientWidth>=tabsWrap.scrollWidth-2);
+setNavH(); setEnd(); addEventListener("resize",()=>{setNavH();setEnd();}); tabsWrap.addEventListener("scroll",setEnd,{passive:true});
+renderToc(); renderTopics(); renderCounts(); startPractice(); updateFailCount(); route();
 </script>
 
