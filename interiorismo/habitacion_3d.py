@@ -8,6 +8,7 @@ Ejes: X recorre la pared de la ventana (0 = pared del escritorio), Y va desde la
 ventana (0) hasta la pared del armario PAX. Unidades en metros.
 """
 import math
+import os
 import sys
 
 import bpy
@@ -121,6 +122,42 @@ def camara(nombre, loc, mirar, lente=18):
     o.rotation_euler = direc.to_track_quat("-Z", "Y").to_euler()
     bpy.context.collection.objects.link(o)
     return o
+
+
+POSTERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posters", "camel")
+
+
+def posters(centro_y, z0, alto, hueco):
+    """Pósters plafonados en la pared x=0, con la imagen como textura."""
+    if not os.path.isdir(POSTERS_DIR):
+        print("Sin carpeta de pósters:", POSTERS_DIR)
+        return
+    archivos = sorted(f for f in os.listdir(POSTERS_DIR) if f.lower().endswith((".jpg", ".png")))
+    imgs = [bpy.data.images.load(os.path.join(POSTERS_DIR, f)) for f in archivos]
+    anchos = [alto * im.size[0] / im.size[1] for im in imgs]
+    y = centro_y - (sum(anchos) + hueco * (len(imgs) - 1)) / 2
+    tablero = bpy.data.materials.get("Lacado blanco")
+    for im, w in zip(imgs, anchos):
+        caja(f"Tablero {im.name}", 0.005, w, alto, 0, y, z0, tablero, 0.001)
+        m = bpy.data.materials.new(f"Póster {im.name}")
+        m.use_nodes = True
+        nt = m.node_tree
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = im
+        p = nt.nodes["Principled BSDF"]
+        p.inputs["Roughness"].default_value = 0.55
+        nt.links.new(tex.outputs["Color"], p.inputs["Base Color"])
+        malla = bpy.data.meshes.new(f"Póster {im.name}")
+        x = 0.0055
+        verts = [(x, y, z0), (x, y + w, z0), (x, y + w, z0 + alto), (x, y, z0 + alto)]
+        malla.from_pydata(verts, [], [(0, 1, 2, 3)])
+        uv = malla.uv_layers.new(name="UV")
+        for loop, (u, v) in zip(uv.data, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+            loop.uv = (u, v)
+        malla.materials.append(m)
+        o = bpy.data.objects.new(f"Póster {im.name}", malla)
+        bpy.context.collection.objects.link(o)
+        y += w + hueco
 
 
 # ----------------------------------------------------------------- ESCENA
@@ -260,28 +297,28 @@ def construir():
     bpy.context.active_object.data.materials.append(M["manta"])
     luz_punto("Luz flexo", 18, (1, 0.78, 0.55), (0.28, e["y0"] + 0.14, e["alto"] + 0.33), 0.03)
 
-    # 2 baldas BERGSHULT greige 120x20 + RAMSHULT negro + MITTLED
-    for i, z in enumerate([1.25, 1.62]):
-        caja(f"BERGSHULT {i}", 0.20, 1.20, 0.025, 0, e["y0"] + 0.15, z, M["greige"], 0.003)
-        for yy in [e["y0"] + 0.30, e["y0"] + 1.15]:
-            caja("RAMSHULT", 0.18, 0.02, 0.012, 0, yy, z - 0.012, M["negro"], 0.002)
-            caja("RAMSHULT v", 0.012, 0.02, 0.20, 0, yy, z - 0.20, M["negro"], 0.002)
-        caja(f"MITTLED {i}", 0.012, 1.10, 0.006, 0.10, e["y0"] + 0.20, z - 0.008, M["led"], 0)
-        luz_area(f"Luz MITTLED {i}", 14, (1, 0.72, 0.45), 0.05, (0.10, e["y0"] + 0.75, z - 0.02),
-                 tam_y=1.10)
-    # objetos sobre baldas
+    # 4 pósters Camel plafonados (≈30x40 cm, tablero 5 mm) sobre el escritorio
+    posters(e["y0"] + e["ancho"] / 2, z0=1.24, alto=0.40, hueco=0.035)
+
+    # 1 balda BERGSHULT greige 120x20 por encima de los pósters; su LED los ilumina
+    z = 1.90
+    caja("BERGSHULT", 0.20, 1.20, 0.025, 0, e["y0"] + 0.15, z, M["greige"], 0.003)
+    for yy in [e["y0"] + 0.30, e["y0"] + 1.15]:
+        caja("RAMSHULT", 0.18, 0.02, 0.012, 0, yy, z - 0.012, M["negro"], 0.002)
+        caja("RAMSHULT v", 0.012, 0.02, 0.20, 0, yy, z - 0.20, M["negro"], 0.002)
+    caja("MITTLED", 0.012, 1.10, 0.006, 0.10, e["y0"] + 0.20, z - 0.008, M["led"], 0)
+    luz_area("Luz MITTLED", 14, (1, 0.72, 0.45), 0.05, (0.10, e["y0"] + 0.75, z - 0.02), tam_y=1.10)
+    # objetos sobre la balda
     for j in range(7):
-        caja(f"Libro {j}", 0.16, 0.025, 0.20 + (j % 3) * 0.02, 0.02, e["y0"] + 0.25 + j * 0.03, 1.275, M["libro"], 0.002)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=0.20, location=(0.10, e["y0"] + 0.95, 1.375))
+        caja(f"Libro {j}", 0.16, 0.025, 0.20 + (j % 3) * 0.02, 0.02, e["y0"] + 0.25 + j * 0.03, z + 0.025, M["libro"], 0.002)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=0.10, location=(0.10, e["y0"] + 0.85, z + 0.075))
     bpy.context.active_object.data.materials.append(M["ceramica"])
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=0.10, location=(0.10, e["y0"] + 0.70, 1.695))
-    bpy.context.active_object.data.materials.append(M["ceramica"])
-    bpy.ops.mesh.primitive_ico_sphere_add(radius=0.11, subdivisions=2, location=(0.10, e["y0"] + 0.70, 1.84))
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=0.11, subdivisions=2, location=(0.10, e["y0"] + 0.85, z + 0.22))
     planta = bpy.context.active_object
     planta.scale = (1, 1, 0.8)
     planta.data.materials.append(M["verde"])
-    caja("Marquito", 0.02, 0.22, 0.28, 0.04, e["y0"] + 1.00, 1.645, M["negro"], 0.003)
-    caja("Foto", 0.004, 0.17, 0.22, 0.061, e["y0"] + 1.025, 1.675, M["lamina1"], 0)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=0.18, location=(0.10, e["y0"] + 1.15, z + 0.115))
+    bpy.context.active_object.data.materials.append(M["ceramica"])
 
     # Espejo colgado entre escritorio y PAX
     ey = e["y0"] + e["ancho"] + 0.03
