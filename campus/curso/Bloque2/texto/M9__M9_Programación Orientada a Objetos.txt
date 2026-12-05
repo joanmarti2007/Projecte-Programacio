@@ -1,0 +1,218 @@
+Fundamentos de Programación
+1er Semestre
+
+Bloque 2. Algorítimica
+Tema 9. Programación Orientada a Objetos
+
+                                      David Berga
+                                    Anna del Corral
+                                      Pau Benazet
+Contenido del documento                           ELISAVA GEDI
+
+
+
+
+Programación Orientada a Objetos
+    Introducción
+     Conceptos básicos
+     Notación
+     Clases
+     Datos
+     Constructores
+                                   Bucles y datos estructurados - 2
+Contenido del documento                           ELISAVA GEDI
+
+
+
+
+Programación Orientada a Objetos
+    Funciones publicas
+     Funciones privadas
+     Declarando un objeto
+     Inicializando un objeto
+     Usando un objeto
+
+                                   Bucles y datos estructurados - 3
+  Programación Orientada a Objetos                   ELISAVA GEDI
+
+
+
+
+Escritura de código basada en el procesamiento de tipos de
+datos conceptuales.
+
+Los datos conceptuales permiten diseñar el código a un nivel
+de abstracción que podemos considerar “alto”.
+    Programación Orientada a Objetos                      ELISAVA GEDI
+
+
+
+
+Ejemplo:
+
+Deseamos hacer un programa que muestre tres coches moviéndose
+por la pantalla.
+
+Podemos pensar que nuestro tipo de datos conceptual es el coche y
+declaramos tres instancias de dicho tipo de datos.
+    Programación Orientada a Objetos               ELISAVA GEDI
+
+
+
+
+Podemos ver que cada uno de los coches es rojo, se mueve
+por una línea horizontal a una determinada velocidad.
+
+Características del coche:
+➢ Color
+➢ Posición en X
+➢ Posición en Y
+➢ Velocidad
+    Programación Orientada a Objetos                ELISAVA GEDI
+
+
+
+
+Podemos ver que cada uno de los coches es rojo, se mueve
+por una línea horizontal a una determinada velocidad.
+
+Características del coche:    Acciones sobre el coche:
+➢ Color                        Crearlo
+➢ Posición en X                Desplazarlo
+➢ Posición en Y                Dibujarlo
+➢ Velocidad
+    Programación Orientada a Objetos       ELISAVA GEDI
+
+
+
+
+Características del coche:
+➢ Color
+➢ Posición en X
+➢ Posición en Y
+➢ Velocidad
+
+Características del coche en Processing:
+ color cColor;
+ float xpos;
+ float ypos;
+ float speed;
+   Programación Orientada a Objetos   ELISAVA GEDI
+
+
+
+
+Acciones sobre el coche:
+ Crearlo
+ Desplazarlo
+ Dibujarlo
+
+
+
+Car() {
+  cColor = color(255, 0, 0);
+  xpos = 0;
+  ypos = random(20, height-20);
+  speed = random(1, 3);
+}
+   Programación Orientada a Objetos   ELISAVA GEDI
+
+
+
+
+Acciones sobre el coche:
+ Crearlo
+ Desplazarlo
+ Dibujarlo
+
+
+
+void drive() {
+   xpos += speed;
+   if ( xpos > width) xpos = 0;
+ }
+   Programación Orientada a Objetos   ELISAVA GEDI
+
+
+
+
+Acciones sobre el coche:
+ Crearlo
+ Desplazarlo
+ Dibujarlo
+
+
+
+void display() {
+   rectMode(CENTER);
+   fill(cColor);
+   rect (xpos, ypos, 20, 10);
+ }
+    Programación Orientada a Objetos                                     ELISAVA GEDI
+
+
+
+
+La notación para crear este nuevo tipo de datos coche es:
+ class Car {
+  color cColor;
+  float xpos;                           void display() {
+  float ypos;                             rectMode(CENTER);
+  float speed;                            fill(cColor);
+                                          rect (xpos, ypos, 20, 10);
+  Car() { //Función constructora        }
+    cColor = color(255, 0, 0);
+    xpos = 0;                           void drive() {
+    ypos = random(20, height-20);         xpos += speed;
+    speed = random(1, 3);                 if ( xpos > width) xpos = 0;
+  }                                     }
+                                    }
+       Programación Orientada a Objetos                          ELISAVA GEDI
+
+
+
+
+De esta manera setup() y draw() simplemente tienen que hacer:
+
+void setup() {
+ size(300,150);
+
+    myCar1 = new Car(); // Crear coches llamando a la función constructora
+    myCar2 = new Car();
+    myCar3 = new Car();
+}
+   Programación Orientada a Objetos               ELISAVA GEDI
+
+
+
+
+Con la declaración de las siguientes variables:
+
+Car myCar1, myCar2, myCar3 ;
+    Programación Orientada a Objetos                ELISAVA GEDI
+
+
+
+
+De esta manera setup() y draw() simplemente tienen que hacer:
+
+void draw() {
+  background(255);
+  myCar1.drive();   //Desplazar coche
+  myCar1.display(); // Dibujar coche
+  myCar2.drive();
+  myCar2.display();
+  myCar3.drive();
+  myCar3.display();
+}
+ELISAVA Grados
+
+
+
+
+                 Gracias
+
+                               David Berga – dberga@elisava.net
+                           Anna del Corral - adcorral@elisava.net
+                             Pau Benazet – pbenazet@elisava.net
+

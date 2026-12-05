@@ -1,0 +1,818 @@
+<title>Programación Parcial 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE everyday: una mesa de estudio para un examen concreto
+   IDEA el editor de Processing (PDE): pestañas como las de un sketch, botón ▶, consola y sus colores de sintaxis
+   PICTURE el sketch de los coches (Car[] del Tema 7 PLUS) corriendo en una ventana del PDE junto a su código
+   COLOUR lienzo crema #f7f7f4, tinta cálida #26251e, naranja #f54e00 solo para acciones (DESIGN.md de Cursor); un tono por tema
+   TYPE Geist 400 con tracking negativo + JetBrains Mono para todo el código
+   LAYOUT portátil: título y cuenta atrás a la izquierda, la ventana del PDE a la derecha; móvil: título, ventana, botones */
+:root{color-scheme:light;
+  --bg:#f7f7f4;--bg2:#fafaf7;--card:#ffffff;--ink:#26251e;--body:#5a5852;--muted:#807d72;--line:#e6e5e0;--line2:#efeee8;--line3:#cfcdc4;
+  --acc:#f54e00;--acc2:#d04200;--on-acc:#ffffff;--acc-soft:#fde9df;
+  --ok:#1f8a65;--ok-soft:#dff1e8;--bad:#cf2d56;--bad-soft:#fbe4ea;--warn:#9a6400;--warn-soft:#f8efd9;
+  --ed:#ffffff;--ed-gut:#f3f2ed;--ed-ln:#a8a59b;--tk-type:#e2661a;--tk-kw:#33997e;--tk-fn:#006699;--tk-var:#d94a7a;--tk-str:#5f7a50;--tk-com:#7b796f;--tk-num:#26251e;
+  --con:#26251e;--con-ink:#ecebe4;
+  --t-fun:#dfa88f;--t-ret:#e3c46a;--t-est:#9fbbe0;--t-fic:#9fc9a2;--t-poo:#c08532;--t-bus:#b9b5a8;--t-vec:#e9b8a6;
+  --f-d:"Geist",system-ui,"Helvetica Neue",Arial,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-d);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--acc)}
+code,kbd{font-family:var(--f-m);font-size:.88em}
+p code,li code,td code,.box code,.q-stem code,.f-nota code{background:var(--line2);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;padding-block:2px}
+.brand .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 .78rem var(--f-m)}
+.brand span.sub{color:var(--muted);font-weight:400}
+.sync{margin-left:auto;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--line3)}
+.sync.on i{background:var(--ok)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin-top:4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;position:relative;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;padding:10px 12px 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:8px 8px 0 0;transition:color .15s,background-color .15s}
+nav.tabs a:hover{color:var(--ink);background:var(--line2)}
+nav.tabs a[aria-current="page"]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--card)}
+nav.tabs a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;background:var(--acc);border-radius:2px}
+nav.tabs .n{font:500 .7rem var(--f-m);background:var(--bad);color:var(--card);border-radius:999px;padding:0 6px}
+nav.tabs .n:empty{display:none}
+main{padding-block:28px 72px}
+section.view{display:none}
+section.view.on{display:block}
+/* botones */
+button,.btn{font:500 .94rem var(--f-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line3);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,background-color .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:active,.btn:active{transform:translateY(1px)}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button.pri:hover,.btn.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+button.chip{min-height:36px;padding:6px 12px;border-radius:999px;font-size:.86rem}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.lbl{font-size:.82rem;color:var(--muted);font-weight:500}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.ttag{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--tc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 70%,var(--card));border-radius:999px;padding:2px 10px}
+.ttag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.t-fun{--tc:var(--t-fun)}.t-ret{--tc:var(--t-ret)}.t-est{--tc:var(--t-est)}.t-fic{--tc:var(--t-fic)}.t-poo{--tc:var(--t-poo)}.t-bus{--tc:var(--t-bus)}.t-vec{--tc:var(--t-vec)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px;align-items:stretch}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.035em;line-height:1.04;margin:6px 0 14px}
+.hero .lead{color:var(--body);font-size:1.05rem;max-width:44ch;margin:0 0 22px}
+.count{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.count .big{font-size:clamp(4rem,10vw,6.2rem);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.count .when{color:var(--body)}
+.count .when b{display:block;color:var(--ink);font-weight:500}
+.date-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--muted)}
+input[type=date]{font:500 16px var(--f-m);color:var(--ink);background:var(--card);border:1px solid var(--line3);border-radius:8px;padding:6px 8px;min-height:40px}
+/* ventana del PDE */
+.pde{background:var(--ed);border:1px solid var(--line3);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.pde-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#26251e;color:#f7f7f4}
+.pde-bar .cb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;border:1.5px solid #807d72}
+.pde-bar .cb.run{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pde-bar .ttl{font:500 .85rem var(--f-m);opacity:.85;margin-left:4px}
+.pde-bar .ver{margin-left:auto;font:400 .75rem var(--f-m);opacity:.6}
+.pde-tabs{display:flex;gap:2px;padding:0 12px;background:var(--ed-gut);border-bottom:1px solid var(--line)}
+.pde-tabs span{font:500 .8rem var(--f-m);padding:8px 12px;color:var(--muted)}
+.pde-tabs span.on{color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom-color:var(--ed);border-radius:8px 8px 0 0;margin-bottom:-1px}
+.pde-body{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.pde-body .code{order:2;border:0;border-top:1px solid var(--line);border-radius:0;max-height:210px;overflow:auto;font-size:.76rem}
+.pde-cv{order:1;display:grid;place-items:center;background:var(--bg2);padding:14px;position:relative;min-height:200px}
+.pde-cv canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.pde-cv .still{position:absolute;inset:14px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+/* editor de código */
+.ed{margin:16px 0;background:var(--ed);border:1px solid var(--line3);border-radius:var(--r);overflow:hidden}
+.ed-h{background:var(--ed-gut);border-bottom:1px solid var(--line);padding:0 10px;display:flex}
+.ed-tab{font:500 .78rem var(--f-m);color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;padding:6px 11px;margin-top:6px;margin-bottom:-1px}
+pre.code{margin:0;padding:12px 0;overflow-x:auto;font:400 .82rem/1.6 var(--f-m);color:var(--tk-num);background:var(--ed);counter-reset:ln}
+pre.code code{font-size:inherit;display:block;min-width:max-content}
+pre.code .l{display:block;padding:0 16px 0 0;white-space:pre}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;padding-right:1em;margin-right:4px;text-align:right;color:var(--ed-ln);background:var(--ed-gut);user-select:none}
+.tk-type{color:var(--tk-type)}.tk-kw{color:var(--tk-kw)}.tk-fn{color:var(--tk-fn)}.tk-var{color:var(--tk-var)}.tk-str{color:var(--tk-str)}.tk-com{color:var(--tk-com);font-style:italic}
+.ed .run-btn{margin:0 12px 12px;min-height:40px;padding:8px 14px;background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ed-out{border-top:1px solid var(--line);background:var(--con);color:var(--con-ink);padding:8px 14px 10px}
+.ed-out span{font:500 .72rem var(--f-m);opacity:.6;display:block;margin-bottom:2px}
+.ed-out pre{margin:0;font:400 .82rem/1.5 var(--f-m);white-space:pre-wrap}
+.stage{border-top:1px solid var(--line);background:var(--bg2);padding:14px}
+.stage canvas{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px var(--line);touch-action:manipulation}
+.stage .console{margin:10px 0 0;background:var(--con);color:var(--con-ink);border-radius:8px;padding:8px 12px;font:400 .8rem/1.5 var(--f-m);min-height:2.4em;white-space:pre-wrap}
+.stage .console:empty::before{content:"Consola (vacía)";opacity:.5}
+.stage .note{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.stage .files{display:grid;gap:6px;margin-bottom:10px}
+.stage textarea{font:400 .82rem/1.5 var(--f-m);width:100%;min-height:120px;resize:vertical;border:1px solid var(--line3);border-radius:8px;padding:8px 10px;background:var(--ed);color:var(--ink);tab-size:12}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}
+.two>.ed{margin:12px 0}
+/* cajas */
+.box{border-radius:10px;padding:12px 16px;margin:14px 0}
+.box>b:first-child{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+.box p{margin:.3em 0}
+.box.easy{background:var(--acc-soft)}
+.box.easy>b:first-child{color:var(--acc2)}
+.box.warn{background:var(--warn-soft)}
+.box.warn>b:first-child{color:var(--warn)}
+.box.tip{background:var(--card);border:1px dashed var(--line3)}
+/* tablas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.hit{background:var(--acc-soft);font-weight:600}
+/* apuntes */
+.notes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:130px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--body);font-size:.92rem;padding:7px 10px;border-radius:8px}
+.toc a:hover{background:var(--line2);color:var(--ink)}
+.toc a.cur{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.toc a i{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+article.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(16px,4vw,44px) 36px}
+section.ap{padding-block:26px 30px;border-bottom:1px solid var(--line)}
+section.ap:last-child{border-bottom:0}
+section.ap>h2{margin:12px 0 6px}
+section.ap p,section.ap li{max-width:72ch;color:var(--body)}
+section.ap b{color:var(--ink);font-weight:600}
+.src{font-size:.82rem;color:var(--muted);margin-top:22px}
+.anat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.anat code{display:block;font-size:1rem;overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+.anat .a1{color:var(--tk-type);border-bottom:2px solid var(--tk-type)}.anat .a2{border-bottom:2px solid var(--ink)}.anat .a3{color:var(--tk-fn);border-bottom:2px solid var(--tk-fn)}.anat .a4{color:var(--muted);border-bottom:2px dashed var(--line3)}
+.anat ol{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.steps4{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.steps4 li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.steps4 li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 .78rem var(--f-m);margin-bottom:6px}
+figure.states{margin:16px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
+figure.states svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.st-box{fill:var(--card);stroke:var(--line3)}.st-sq{fill:#e5483a}.st-ci{fill:#3f74d9}.st-t{font:500 22px var(--f-m);fill:var(--ink)}
+.st-ar{fill:none;stroke:currentColor;stroke-width:1.6}.st-l{font:400 13px var(--f-d);fill:var(--body);text-anchor:middle}
+figure.minrun{margin:16px 0}
+figure.minrun figcaption{font-size:.84rem;color:var(--muted)}
+/* formulario */
+.f-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.f-tools input{font:400 16px var(--f-d);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);color:var(--ink);width:min(100%,320px)}
+.f-grid{columns:3 330px;column-gap:16px}
+.f-card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.f-card h3{font-size:1rem;font-weight:500;margin:0;padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.f-card pre.code{font-size:.76rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.f-nota{font-size:.84rem;color:var(--body);padding:8px 14px 12px;margin:0}
+/* test */
+.quiz{max-width:820px;margin:0 auto}
+.qbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.progress span{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,28px)}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.84rem;color:var(--muted)}
+.q-stem{font-size:clamp(1.12rem,2.3vw,1.32rem);letter-spacing:-.01em;line-height:1.35;margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:12px 14px;line-height:1.45}
+.opts button .k{font:500 .82rem var(--f-m);color:var(--muted);padding-top:2px}
+.opts button .tx{white-space:pre-wrap}
+.opts button .tx.mono{font:400 .86rem/1.5 var(--f-m)}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opts button:disabled{opacity:1;cursor:default}
+.expl{margin-top:14px;border-top:1px dashed var(--line3);padding-top:12px;color:var(--body)}
+.expl .v{font-weight:600}
+.expl .v.ok{color:var(--ok)}.expl .v.ko{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.keyhint{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (hover:none){.keyhint{display:none}}
+.stats{margin-top:22px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,160px) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);font-size:.92rem}
+.stat:last-child{border-bottom:0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--tc,var(--acc))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.confirm.on{display:flex}
+/* calendario */
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.day.past{opacity:.6}
+.day.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.exam .dd{color:var(--bg)}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .dd{font-size:1.5rem;letter-spacing:-.03em;line-height:1}
+.day .dw{font-size:.82rem;color:var(--muted)}
+.day.exam .dw{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.day h4{margin:0;font-size:.98rem;font-weight:500}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.task input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.task a{color:inherit}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.dates{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:16px}
+.drow{display:grid;grid-template-columns:minmax(118px,max-content) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line2);align-items:baseline}
+.drow:last-child{border-bottom:0}
+.drow .dt{font:500 1.02rem var(--f-d);letter-spacing:-.01em;white-space:nowrap}
+.drow .dt small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.drow p{margin:0;color:var(--body);font-size:.94rem}
+.drow.key{background:var(--acc-soft)}
+.pill{display:inline-block;font-size:.74rem;font-weight:500;border-radius:999px;padding:1px 8px;border:1px solid var(--line3);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* exámenes */
+.sim-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.sim-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:stretch;min-height:0;font-weight:400}
+.sim-card:hover{border-color:var(--ink)}
+.sim-card h3{margin:0;font-size:1.12rem}
+.sim-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--body)}
+.sim-head{position:sticky;top:118px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:10px 0 16px}
+.timer{font:500 1.3rem var(--f-m);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px clamp(16px,3vw,26px);margin-bottom:16px}
+.ex h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ex .pts{font:500 .86rem var(--f-m);color:var(--muted)}
+.ex p,.ex li{color:var(--body);max-width:76ch}
+.ex textarea.ans{width:100%;min-height:220px;font:400 .86rem/1.55 var(--f-m);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;background:var(--ed);color:var(--ink);resize:vertical;tab-size:2}
+.sol{border-top:1px dashed var(--line3);margin-top:14px;padding-top:6px}
+.crit{display:grid;gap:6px;margin:10px 0}
+.crit label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.crit input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.crit .p{margin-left:auto;font:500 .82rem var(--f-m);color:var(--muted);white-space:nowrap}
+.score{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.score .big{font-size:2.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding-block:22px 32px;font-size:.84rem;color:var(--muted)}
+footer ul{margin:6px 0;padding-left:18px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.pde{min-height:0}}
+@media (max-width:860px){.notes{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
+@media (max-width:640px){.brand span.sub{display:none}.sync span{display:none}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .stat{grid-template-columns:minmax(0,1fr) 70px max-content}.drow{grid-template-columns:1fr;gap:2px}.sim-head{top:112px}
+  table{font-size:13px}th,td{padding:7px 6px}.hero .row>.btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="mk" aria-hidden="true">P2</span>Fundamentos de Programación <span class="sub">· Parcial 2 · GEDI 1.º</span></div>
+    <div class="sync" id="sync" title="Dónde se guarda tu progreso"><i></i><span id="sync-t">Guardado en este navegador</span></div>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#apuntes">Apuntes</a>
+      <a href="#formulario">Formulario</a>
+      <a href="#test">Autoevaluación <span class="n" id="nfail"></span></a>
+      <a href="#examenes">Exámenes de prueba</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div>
+      <span class="lbl">Fundamentos de Programación · Bloque 2: Algorítmica</span>
+      <h1>Segundo parcial de Programación</h1>
+      <p class="lead">Funciones con parámetros y con retorno, cambio de estado, lectura de ficheros, objetos y búsquedas. Apuntes, formulario, 70 preguntas comprobadas en Processing y tres exámenes de prueba con solución.</p>
+      <div class="row">
+        <a class="btn pri" href="#calendario" id="cta-plan">Ver el plan de hoy</a>
+        <a class="btn" href="#examenes">Hacer un examen de prueba</a>
+      </div>
+      <div class="count" aria-live="polite">
+        <div class="big" id="cd-n">–</div>
+        <div class="when"><span id="cd-l">días para el parcial</span><b id="cd-d"></b></div>
+      </div>
+      <div class="date-edit"><label for="exam-date">Fecha del examen</label><input type="date" id="exam-date"><span id="date-note">Probable: el plan de trabajo lo pone en la sesión 14 y el lunes 14 es la última clase de lunes antes de Navidad. Confírmalo en clase.</span></div>
+    </div>
+    <div class="pde" aria-label="Sketch de ejemplo: un array de objetos Car">
+      <div class="pde-bar"><span class="cb run" aria-hidden="true">▶</span><span class="cb" aria-hidden="true">■</span><span class="ttl">coches</span><span class="ver">Processing · Java</span></div>
+      <div class="pde-tabs"><span class="on">coches</span><span>Car</span></div>
+      <div class="pde-body">
+        <pre class="code" id="hero-code"><code></code></pre>
+        <div class="pde-cv"><canvas id="hero-cv" width="640" height="330" aria-label="Seis coches moviéndose por la pantalla"></canvas><div class="still" id="hero-still">Cargando Processing.js…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card">
+      <span class="lbl">Qué entra</span>
+      <p class="small muted" style="margin:6px 0 10px">Bloque 2 del plan de trabajo (sesiones 7 a 10) y del plan docente.</p>
+      <div class="row" id="topics"></div>
+    </div>
+    <div class="card">
+      <span class="lbl">Cómo puede ser el examen</span>
+      <p style="margin:6px 0 0">El parcial 1 tuvo 4 ejercicios escritos (1,5 + 2,5 + 2,5 + 3,5 puntos): escribir código y decir qué sale. Los exámenes de prueba siguen ese formato con el Bloque 2: <b>funciones</b> (2), <b>estados</b> (2,5), <b>ficheros</b> (2,5) y <b>objetos</b> (3).</p>
+      <p class="small muted" style="margin:8px 0 0">El aula virtual no publica el formato del parcial 2: es una suposición a partir del primero.</p>
+    </div>
+    <div class="card">
+      <span class="lbl">Tu progreso</span>
+      <div id="home-prog" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="lbl">Lo que cuenta (plan docente)</span>
+    <div class="grid g3" style="margin-top:10px;gap:10px 24px">
+      <p style="margin:0"><b>Examen parcial: 20 %</b>, no recuperable. El plan docente habla de un único «examen parcial»; pregunta cómo reparten ese 20 % entre el parcial 1 y el 2.</p>
+      <p style="margin:0"><b>Mínimo un 4</b> en la media de los exámenes (parcial y final) para que se calcule la nota final.</p>
+      <p style="margin:0">Examen final 20 % y proyecto final 30 %, recuperables. El uso <b>no declarado</b> de IA en una actividad se considera plagio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDARIO ============ -->
+<section class="view" id="v-calendario">
+  <h2>Plan de estudio hasta el examen</h2>
+  <p class="muted" style="max-width:70ch">Un bloque por día desde hoy hasta la víspera del examen. Si cambia la fecha del parcial, ajústala en <a href="#inicio">Inicio</a> y el plan se reparte de nuevo. Marca cada tarea al acabarla.</p>
+  <div class="plan" id="plan"></div>
+  <h2 style="margin-top:40px">Fechas del curso</h2>
+  <div class="dates" id="dates"></div>
+  <p class="src">Fuentes: plan de trabajo de la asignatura (V2) y calendario académico de grados 2026-27 (campus.elisava.net). Las clases de Programación son los lunes; el plan solo numera las sesiones, así que las fechas de sesión son una deducción.</p>
+</section>
+
+<!-- ============ APUNTES ============ -->
+<section class="view" id="v-apuntes">
+  <div class="notes">
+    <nav class="toc" aria-label="Índice de los apuntes" id="toc">__TOC__</nav>
+    <article class="doc">__APUNTES__</article>
+  </div>
+</section>
+
+<!-- ============ FORMULARIO ============ -->
+<section class="view" id="v-formulario">
+  <h2>Formulario</h2>
+  <p class="muted" style="max-width:70ch">Las plantillas que hay que saber escribir de memoria. Filtra por tema o busca una palabra (<code>split</code>, <code>new</code>, <code>return</code>…).</p>
+  <div class="f-tools"><input type="search" id="f-q" placeholder="Buscar en el formulario" aria-label="Buscar en el formulario"><div class="row" id="f-chips"></div></div>
+  <div class="f-grid" id="f-grid"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view" id="v-test">
+  <div class="quiz">
+    <h2>Autoevaluación</h2>
+    <p class="muted">Cada respuesta tiene su explicación. Las de «¿qué sale por consola?» están comprobadas ejecutándolas en Processing.</p>
+    <div class="qbar" id="q-topics" role="group" aria-label="Tema"></div>
+    <div class="qbar" id="q-modes" role="group" aria-label="Qué preguntas"></div>
+    <div class="progress" aria-hidden="true"><span id="q-prog"></span></div>
+    <div id="q-box"></div>
+    <div class="card stats">
+      <div class="row" style="justify-content:space-between"><span class="lbl">Aciertos por tema</span><span class="row"><button class="chip" type="button" id="q-reset">Borrar mi progreso</button></span></div>
+      <div class="confirm" id="q-confirm"><span>¿Borrar todas tus respuestas del test?</span><button type="button" class="chip" id="q-yes">Sí, borrar</button><button type="button" class="chip" id="q-no">No</button></div>
+      <div id="q-stats" style="margin-top:6px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXÁMENES ============ -->
+<section class="view" id="v-examenes">
+  <div id="sim-list">
+    <h2>Exámenes de prueba</h2>
+    <p class="muted" style="max-width:72ch">Tres exámenes con la estructura del parcial 1: cuatro ejercicios, 10 puntos. Ponte el cronómetro, escribe en papel o aquí y después abre la solución y puntúate con los criterios. Todas las soluciones se han ejecutado en Processing.</p>
+    <div class="sim-pick" id="sim-pick"></div>
+  </div>
+  <div id="sim-view" hidden></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink);font-weight:500">De dónde sale</b>
+    <ul>
+      <li>Aula virtual de Fundamentos de Programación (aula.elisava.net): M6 Programación Funcional, M7 Programación Funcional Avanzada, M8 Lectura de Ficheros, M9 Programación Orientada a Objetos, colecciones de problemas BII Funciones (con el solucionario PLUS) y BII Objetos, ficheros positions.txt, notes.csv y B5-matrices.txt, enunciado del Proyecto 2 y presentación «Taller 1: vectores».</li>
+      <li>Plan docente y plan de trabajo de la asignatura; calendario académico de grados 2026-27.</li>
+      <li>El código de las respuestas, los apuntes y los exámenes de prueba se ha compilado y ejecutado con la librería de Processing; los ejemplos con ▶ se ejecutan aquí con Processing.js.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const DATA = __DATA__;
+const TN = {fun:'Funciones', ret:'Retorno', est:'Estados y eventos', fic:'Ficheros', poo:'Objetos', bus:'Búsqueda', vec:'PVector'};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- estado y guardado ---------- */
+const KEY = 'fp-parcial2-v1';
+const def = () => ({examDate:'2026-12-14', ans:{}, plan:{}, sims:{}, quick:{}, updated:0});
+let S = def();
+try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+let ref = null, saving = false, again = false, tmr = null;
+function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (ref) { clearTimeout(tmr); tmr = setTimeout(flush, 1200); }
+}
+async function flush() {
+  if (!ref) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  try { await ref.set(JSON.parse(JSON.stringify(S))); syncNote(true); }
+  catch (e) { if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { ref = null; syncNote(false); } }
+  saving = false;
+  if (again) { again = false; flush(); }
+}
+function syncNote(on) { $('#sync').classList.toggle('on', on); $('#sync-t').textContent = on ? 'Guardado en tu cuenta' : 'Guardado en este navegador'; }
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const r = db.doc('data/users/' + id + '/progreso');
+    const snap = await r.get();
+    ref = r; syncNote(true);
+    const d = snap.exists ? snap.data() : null;
+    if (d && (d.updated || 0) > (S.updated || 0)) {
+      S = Object.assign(def(), JSON.parse(JSON.stringify(d)));
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      renderAll();
+    } else if (S.updated && (!d || S.updated > (d.updated || 0))) { flush(); }
+  } catch (e) {}
+})();
+
+/* ---------- resaltado al estilo del editor de Processing ---------- */
+const TYPES = new Set('void int float boolean char String color byte double long PImage PVector BufferedReader PrintWriter IOException'.split(' '));
+const KWS = new Set('if else for while do switch case break default return new class try catch null true false private public static final this extends continue'.split(' '));
+const FNS = new Set('size background fill noFill stroke noStroke strokeWeight ellipse rect circle square line point triangle text textSize textAlign rectMode ellipseMode println print random dist map constrain millis createReader readLine close split loadStrings loadImage image get red green blue str join createWriter flush noLoop loop min max abs sqrt sin cos add sub mult normalize limit mag printStackTrace setup draw mousePressed mouseClicked keyPressed parseInt parseFloat'.split(' '));
+const VARS = new Set('width height mouseX mouseY pmouseX pmouseY key keyCode frameCount TAB CENTER CORNER PI UP DOWN LEFT RIGHT'.split(' '));
+function hl(src) {
+  const out = []; let i = 0; const n = src.length;
+  const push = (cls, t) => out.push(cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t));
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '/') { let j = src.indexOf('\n', i); if (j < 0) j = n; push('tk-com', src.slice(i, j)); i = j; continue; }
+    if (c === '/' && src[i + 1] === '*') { let j = src.indexOf('*/', i + 2); j = j < 0 ? n : j + 2; push('tk-com', src.slice(i, j)); i = j; continue; }
+    if (c === '"' || c === "'") { let j = i + 1; while (j < n && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1; push('tk-str', src.slice(i, j + 1)); i = j + 1; continue; }
+    if (/[A-Za-z_]/.test(c)) {
+      let j = i; while (j < n && /[\w]/.test(src[j])) j++;
+      const w = src.slice(i, j); let k = j; while (k < n && src[k] === ' ') k++;
+      const call = src[k] === '(';
+      if (TYPES.has(w)) push('tk-type', w);
+      else if (KWS.has(w)) push('tk-kw', w);
+      else if (call && FNS.has(w)) push('tk-fn', w);
+      else if (VARS.has(w) || (w === 'mousePressed' && !call)) push('tk-var', w);
+      else push('', w);
+      i = j; continue;
+    }
+    push('', c); i++;
+  }
+  return out.join('').split('\n').map(l => '<span class="l">' + (l || ' ') + '</span>').join('');
+}
+function hlAll(root) { (root || document).querySelectorAll('pre.code code:not([data-hl])').forEach(el => { el.innerHTML = hl(el.textContent); el.dataset.hl = 1; }); }
+
+/* ---------- Processing.js bajo demanda ---------- */
+let pjsP = null;
+function loadPjs() {
+  if (window.Processing) return Promise.resolve();
+  if (!pjsP) pjsP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/processing.js/1.6.6/processing.min.js'; s.onload = res; s.onerror = () => { pjsP = null; rej(); }; document.head.appendChild(s); });
+  return pjsP;
+}
+const live = {};
+window.circle = (x, y, d) => window.__pjs && window.__pjs.ellipse(x, y, d, d);
+window.square = (x, y, s) => window.__pjs && window.__pjs.rect(x, y, s, s);
+function runSketch(name, canvas, src, files, logEl) {
+  if (live[name]) { try { live[name].exit(); } catch (e) {} }
+  const sk = Processing.compile(src);
+  sk.onLoad = p => {
+    window.__pjs = p;
+    p.split = (s, d) => String(s).split(typeof d === 'number' ? String.fromCharCode(d) : String(d));
+    p.loadStrings = f => { const ls = String((files || {})[f] || '').replace(/\r/g, '').split('\n'); if (ls.length && ls[ls.length - 1] === '') ls.pop(); return ls; };
+    p.createReader = f => { const ls = p.loadStrings(f); let k = 0; return {readLine: () => k < ls.length ? ls[k++] : null, close() {}}; };
+  };
+  if (logEl) { logEl.textContent = ''; Processing.logger = {println: (...a) => { logEl.textContent += a.join(' ') + '\n'; }, print: (...a) => { logEl.textContent += a.join(' '); }}; }
+  const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh);
+  live[name] = new Processing(fresh, sk);
+  return fresh;
+}
+function bindRuns() {
+  $$('.run-btn').forEach(b => b.onclick = async () => {
+    const name = b.dataset.run, st = document.querySelector('[data-stage="' + name + '"]');
+    st.hidden = false;
+    const files = DATA.demoFiles[name];
+    let fw = st.querySelector('.files');
+    if (files && !fw) {
+      fw = document.createElement('div'); fw.className = 'files';
+      fw.innerHTML = Object.keys(files).map(f => '<label class="lbl" for="f-' + name + '-' + f.replace(/\W/g, '') + '">data/' + esc(f) + ' (puedes editarlo)</label><textarea spellcheck="false" id="f-' + name + '-' + f.replace(/\W/g, '') + '" data-f="' + esc(f) + '">' + esc(files[f]) + '</textarea>').join('');
+      st.prepend(fw);
+    }
+    if (!st.querySelector('.note')) { const nt = document.createElement('p'); nt.className = 'note'; nt.textContent = 'Se ejecuta con Processing.js: los decimales de la consola pueden salir con más cifras que en Processing.'; st.append(nt); }
+    b.disabled = true; b.textContent = 'Cargando…';
+    try {
+      await loadPjs();
+      const cur = {}; if (fw) fw.querySelectorAll('textarea').forEach(t => cur[t.dataset.f] = t.value);
+      const cv = runSketch(name, st.querySelector('canvas'), DATA.demos[name], cur, st.querySelector('.console'));
+      cv.setAttribute('tabindex', '0'); cv.focus({preventScroll: true});
+      b.innerHTML = '<span aria-hidden="true">▶</span> Volver a ejecutar';
+    } catch (e) { st.querySelector('.console').textContent = 'No se ha podido cargar Processing.js. Copia el código en Processing para probarlo.'; b.innerHTML = '<span aria-hidden="true">▶</span> Ejecutar'; }
+    b.disabled = false;
+  });
+}
+
+/* ---------- fechas ---------- */
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const fmt = d => DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()];
+
+function renderCountdown() {
+  const ex = pd(S.examDate), n = Math.round((ex - today()) / 864e5);
+  $('#exam-date').value = S.examDate;
+  $('#cd-n').textContent = n > 0 ? n : (n === 0 ? 'Hoy' : '✓');
+  $('#cd-l').textContent = n > 1 ? 'días para el parcial' : n === 1 ? 'día para el parcial' : n === 0 ? 'es el parcial' : 'el parcial ya ha pasado';
+  $('#cd-d').textContent = fmt(ex);
+  $('#date-note').hidden = S.examDate !== '2026-12-14';
+}
+
+/* ---------- plan de estudio ---------- */
+const BLOCKS = [
+  {id:'b1', t:'fun', h:'Funciones y parámetros', tasks:[['Apuntes: funciones y parámetros','#apuntes','ap-fun'],['Formulario: tarjetas de funciones','#formulario','fun'],['Autoevaluación: Funciones','#test','fun']]},
+  {id:'b2', t:'ret', h:'Funciones con retorno', tasks:[['Apuntes: retorno','#apuntes','ap-ret'],['Autoevaluación: Retorno','#test','ret'],['Problemas 7–10 del Tema 6 en papel','#apuntes','ap-ret']]},
+  {id:'b3', t:'est', h:'Cambio de estado y eventos', tasks:[['Apuntes y los dos ejemplos ▶','#apuntes','ap-est'],['Autoevaluación: Estados y eventos','#test','est']]},
+  {id:'b4', t:'fic', h:'Lectura de ficheros', tasks:[['Apuntes: BufferedReader y loadStrings','#apuntes','ap-fic'],['Escribir de memoria la plantilla de lectura','#formulario','fic'],['Autoevaluación: Ficheros','#test','fic']]},
+  {id:'b5', t:'poo', h:'Objetos: clase, constructor, new', tasks:[['Apuntes: programación orientada a objetos','#apuntes','ap-poo'],['Autoevaluación: Objetos','#test','poo']]},
+  {id:'b6', t:'bus', h:'Arrays de objetos, getters y búsquedas', tasks:[['Apuntes: getters, setters y búsqueda','#apuntes','ap-bus'],['Autoevaluación: Búsqueda','#test','bus']]},
+  {id:'b7', t:'poo', h:'Examen de prueba 1', tasks:[['Hacerlo en 60 minutos','#examenes','s1'],['Corregirlo con los criterios','#examenes','s1']]},
+  {id:'b8', t:'fic', h:'Examen de prueba 2 y falladas', tasks:[['Hacerlo en 60 minutos y corregirlo','#examenes','s2'],['Repetir las preguntas falladas','#test','falladas']]},
+  {id:'b9', t:'est', h:'Examen de prueba 3', tasks:[['Hacerlo en 60 minutos y corregirlo','#examenes','s3'],['Repasar el formulario entero','#formulario','']]},
+  {id:'b10', t:'fun', h:'Repaso ligero', tasks:[['Test rápido de 20 preguntas','#examenes','quick'],['Solo las falladas y a descansar','#test','falladas']]}
+];
+function renderPlan() {
+  const t0 = today(), ex = pd(S.examDate);
+  const days = []; for (let d = new Date(t0); d < ex; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  const box = $('#plan');
+  if (!days.length) { box.innerHTML = '<div class="day exam"><div class="dh"><span class="dd">' + (ex < t0 ? 'Hecho' : 'Hoy') + '</span><span class="dw">' + esc(fmt(ex)) + '</span></div><h4>Parcial 2</h4></div>'; return; }
+  const per = days.map(() => []);
+  BLOCKS.forEach((b, i) => per[Math.min(days.length - 1, Math.floor(i * days.length / BLOCKS.length))].push(b));
+  let html = days.map((d, k) => {
+    const bs = per[k];
+    const body = bs.length ? bs.map(b => '<h4><span class="ttag t-' + b.t + '">' + esc(TN[b.t]) + '</span> ' + esc(b.h) + '</h4>' + b.tasks.map((t, j) => {
+      const id = b.id + '.' + j, on = !!S.plan[id];
+      return '<label class="task' + (on ? ' done' : '') + '"><input type="checkbox" data-task="' + id + '"' + (on ? ' checked' : '') + '><span><a href="' + t[1] + '" data-go="' + esc(t[2]) + '">' + esc(t[0]) + '</a></span></label>';
+    }).join('')).join('') : '<p class="small muted" style="margin:0">Día libre: repasa lo que más te cueste.</p>';
+    const isT = k === 0;
+    return '<div class="day' + (isT ? ' today' : '') + '"><div class="dh"><span class="dd">' + d.getDate() + ' ' + MES[d.getMonth()].slice(0, 3) + '</span><span class="dw">' + (isT ? 'hoy, ' : '') + DIA[d.getDay()] + '</span></div>' + body + '</div>';
+  }).join('');
+  html += '<div class="day exam"><div class="dh"><span class="dd">' + ex.getDate() + ' ' + MES[ex.getMonth()].slice(0, 3) + '</span><span class="dw">' + DIA[ex.getDay()] + '</span></div><h4>Parcial 2 · Bloque 2</h4><p class="small" style="margin:0;opacity:.8">Lleva el formulario en la cabeza: anatomía de una función, plantilla de estados, lectura con BufferedReader y plantilla de clase.</p></div>';
+  box.innerHTML = html;
+}
+const DATES = [
+  ['7–8 dic', 'lunes y martes', 'Festivos: no hay clase.'],
+  ['14 dic', 'lunes', 'Parcial 2 (probable). Sesión 14 del plan de trabajo: «Examen Parcial Bloque 2» y repaso.', true],
+  ['18 dic', 'viernes', 'Último día de clase antes de Navidad. El 21 y el 22 no hay clase.'],
+  ['23 dic – 6 ene', 'vacaciones', 'Navidad.'],
+  ['7–8 ene', 'jueves y viernes', 'Últimos días de clase. El plan pone la entrega del Proyecto 2 en la sesión 15: confirma el día (el lunes 4 es festivo).'],
+  ['11–20 ene', 'evaluación ordinaria', 'Examen final (sesión 16 del plan): 20 %, recuperable.'],
+  ['21 ene', 'jueves', 'Notas provisionales.'],
+  ['22 ene', 'viernes', 'Revisión de notas.'],
+  ['25–29 ene', 'evaluación complementaria', 'Recuperaciones (hasta el 50 % de la asignatura).']
+];
+function renderDates() {
+  $('#dates').innerHTML = DATES.map(d => '<div class="drow' + (d[3] ? ' key' : '') + '"><div class="dt">' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></div><p>' + esc(d[2]) + '</p></div>').join('');
+}
+
+/* ---------- navegación ---------- */
+const VIEWS = ['inicio', 'calendario', 'apuntes', 'formulario', 'test', 'examenes'];
+let pendingGo = null;
+function route() {
+  const h = (location.hash || '#inicio').slice(1);
+  const v = VIEWS.includes(h) ? h : 'inicio';
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (pendingGo) { const g = pendingGo; pendingGo = null; go(v, g); } else window.scrollTo(0, 0);
+}
+function go(v, g) {
+  if (v === 'apuntes' && g) { const el = document.getElementById(g); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 30); return; }
+  if (v === 'formulario') { fTopic = TN[g] ? g : 'all'; renderForm(); window.scrollTo(0, 0); return; }
+  if (v === 'test') { if (g === 'falladas') { qMode = 'fail'; qTopic = 'all'; } else if (TN[g]) { qTopic = g; qMode = 'all'; } qPos = 0; renderQuiz(); window.scrollTo(0, 0); return; }
+  if (v === 'examenes') { if (g === 'quick') startQuick(); else if (g) openSim(g); return; }
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-go]'); if (!a) return;
+  pendingGo = a.dataset.go;
+  if (location.hash === a.getAttribute('href')) { e.preventDefault(); route(); }
+});
+window.addEventListener('hashchange', route);
+
+/* ---------- apuntes: índice activo ---------- */
+function bindToc() {
+  const links = $$('#toc a');
+  links.forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById(a.dataset.sec); if (el) el.scrollIntoView({block: 'start'}); });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.dataset.sec === en.target.id)); }), {rootMargin: '-35% 0px -60% 0px'});
+  $$('section.ap').forEach(s => io.observe(s));
+}
+
+/* ---------- formulario ---------- */
+let fTopic = 'all';
+function renderForm() {
+  const q = $('#f-q').value.trim().toLowerCase();
+  const ts = ['all', ...new Set(DATA.form.map(x => x.t))];
+  $('#f-chips').innerHTML = ts.map(t => '<button type="button" class="chip" data-ft="' + t + '" aria-pressed="' + (fTopic === t) + '">' + (t === 'all' ? 'Todo' : esc(TN[t])) + '</button>').join('');
+  $$('#f-chips button').forEach(b => b.onclick = () => { fTopic = b.dataset.ft; renderForm(); });
+  const list = DATA.form.filter(x => (fTopic === 'all' || x.t === fTopic) && (!q || (x.titulo + ' ' + x.code + ' ' + x.nota).toLowerCase().includes(q)));
+  $('#f-grid').innerHTML = list.length ? list.map(x => '<div class="f-card"><h3>' + esc(x.titulo) + ' <span class="ttag t-' + x.t + '">' + esc(TN[x.t]) + '</span></h3><pre class="code"><code>' + esc(x.code) + '</code></pre><p class="f-nota">' + x.nota + '</p></div>').join('') : '<p class="empty">No hay ninguna tarjeta con esa palabra.</p>';
+  hlAll($('#f-grid'));
+}
+
+/* ---------- test ---------- */
+const Q = DATA.questions;
+let qTopic = 'all', qMode = 'all', qPos = 0, qOrder = {}, qDone = null;
+function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h = Math.imul(h ^ h >>> 15, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+function orderFor(q) {
+  if (!qOrder[q.id]) { const r = seeded(q.id + (S.ans[q.id] ? S.ans[q.id].n : 0)); const o = q.o.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } qOrder[q.id] = o; }
+  return qOrder[q.id];
+}
+function qList() {
+  return Q.filter(q => (qTopic === 'all' || q.t === qTopic) && (qMode === 'all' || (qMode === 'fail' && S.ans[q.id] && !S.ans[q.id].ok) || (qMode === 'new' && !S.ans[q.id])));
+}
+function renderQuiz() {
+  const tops = ['all', 'fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#q-topics').innerHTML = tops.map(t => '<button type="button" class="chip" data-qt="' + t + '" aria-pressed="' + (qTopic === t) + '">' + (t === 'all' ? 'Todos los temas' : esc(TN[t])) + ' <span class="muted num">' + Q.filter(q => t === 'all' || q.t === t).length + '</span></button>').join('');
+  const nf = Q.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length, nn = Q.filter(q => !S.ans[q.id]).length;
+  $('#q-modes').innerHTML = [['all', 'Todas'], ['new', 'Sin responder · ' + nn], ['fail', 'Falladas · ' + nf]].map(m => '<button type="button" class="chip" data-qm="' + m[0] + '" aria-pressed="' + (qMode === m[0]) + '">' + esc(m[1]) + '</button>').join('');
+  $$('#q-topics button').forEach(b => b.onclick = () => { qTopic = b.dataset.qt; qPos = 0; qDone = null; renderQuiz(); });
+  $$('#q-modes button').forEach(b => b.onclick = () => { qMode = b.dataset.qm; qPos = 0; qDone = null; renderQuiz(); });
+  const L = qList();
+  $('#q-prog').style.width = L.length ? (100 * Math.min(qPos, L.length) / L.length) + '%' : '0';
+  const box = $('#q-box');
+  if (!L.length) { box.innerHTML = '<div class="q empty">' + (qMode === 'fail' ? 'No tienes preguntas falladas aquí. Bien.' : 'No quedan preguntas sin responder en este tema.') + '</div>'; renderStats(); return; }
+  if (qPos >= L.length) {
+    const ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+    box.innerHTML = '<div class="q"><p class="q-stem">Has llegado al final: ' + ok + ' de ' + L.length + ' bien.</p><div class="row"><button type="button" class="pri" id="q-again">Volver a empezar</button>' + (nf ? '<button type="button" id="q-fails">Repetir las falladas</button>' : '') + '</div></div>';
+    $('#q-again').onclick = () => { qPos = 0; qOrder = {}; renderQuiz(); };
+    if ($('#q-fails')) $('#q-fails').onclick = () => { qMode = 'fail'; qPos = 0; qOrder = {}; renderQuiz(); };
+    renderStats(); return;
+  }
+  const q = L[qPos], o = orderFor(q), mono = !!q.code && /sale|escribe|orden|devuelve <code>dimeSi/.test(q.q) && q.o.some(x => x.includes('\n') || /^[-\d. ]+$/.test(x));
+  box.innerHTML = '<div class="q"><div class="q-meta"><span class="ttag t-' + q.t + '">' + esc(TN[q.t]) + '</span><span class="num">' + (qPos + 1) + ' / ' + L.length + '</span></div>' +
+    '<p class="q-stem">' + q.q + '</p>' + (q.code ? '<figure class="ed" style="margin:12px 0"><pre class="code"><code>' + esc(q.code) + '</code></pre></figure>' : '') +
+    '<div class="opts">' + o.map((oi, k) => '<button type="button" data-oi="' + oi + '"><span class="k">' + 'ABCD'[k] + '</span><span class="tx' + (mono || q.o[oi].includes('\n') ? ' mono' : '') + '">' + (q.o[oi].includes('<') ? esc(q.o[oi]) : esc(q.o[oi])) + '</span></button>').join('') + '</div>' +
+    '<div id="q-expl"></div><div class="qnav"><button type="button" id="q-prev"' + (qPos ? '' : ' disabled') + '>Anterior</button><button type="button" class="pri" id="q-next">' + (qDone === q.id ? 'Siguiente' : 'Saltar') + '</button></div><p class="keyhint">Teclas: A–D o 1–4 para responder, → o Intro para seguir.</p></div>';
+  hlAll(box);
+  $$('#q-box .opts button').forEach(b => b.onclick = () => answer(q, +b.dataset.oi));
+  $('#q-prev').onclick = () => { qPos = Math.max(0, qPos - 1); qDone = null; renderQuiz(); };
+  $('#q-next').onclick = () => { qPos++; qDone = null; renderQuiz(); };
+  if (qDone === q.id) showAnswer(q, S.ans[q.id].last);
+  renderStats();
+}
+function answer(q, oi) {
+  if (qDone === q.id) return;
+  const ok = oi === q.a, a = S.ans[q.id] || {n: 0, ok: false};
+  a.n++; a.ok = ok; a.last = oi; S.ans[q.id] = a; qDone = q.id; save();
+  showAnswer(q, oi); renderBadge();
+  $('#q-next').textContent = 'Siguiente';
+}
+function showAnswer(q, oi) {
+  $$('#q-box .opts button').forEach(b => { const k = +b.dataset.oi; b.disabled = true; if (k === q.a) b.classList.add('right'); else if (k === oi) b.classList.add('wrong'); });
+  const ok = oi === q.a;
+  $('#q-expl').innerHTML = '<div class="expl"><span class="v ' + (ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>';
+}
+function renderStats() {
+  const tops = ['fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#q-stats').innerHTML = tops.map(t => { const L = Q.filter(q => q.t === t), ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length; return '<div class="stat t-' + t + '"><span>' + esc(TN[t]) + '</span><div class="meter"><span style="width:' + (100 * ok / L.length) + '%"></span></div><span class="num">' + ok + ' / ' + L.length + '</span></div>'; }).join('');
+}
+function renderBadge() { const nf = Q.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length; $('#nfail').textContent = nf || ''; }
+$('#q-reset').onclick = () => $('#q-confirm').classList.add('on');
+$('#q-no').onclick = () => $('#q-confirm').classList.remove('on');
+$('#q-yes').onclick = () => { S.ans = {}; qOrder = {}; qPos = 0; qDone = null; save(); $('#q-confirm').classList.remove('on'); renderQuiz(); renderBadge(); renderHome(); };
+document.addEventListener('keydown', e => {
+  if (!$('#v-test').classList.contains('on') || e.target.closest('input,textarea')) return;
+  const k = e.key.toUpperCase(), idx = 'ABCD'.indexOf(k) >= 0 ? 'ABCD'.indexOf(k) : '1234'.indexOf(k);
+  const bs = $$('#q-box .opts button');
+  if (idx >= 0 && bs[idx] && !bs[idx].disabled) { bs[idx].click(); e.preventDefault(); }
+  else if ((e.key === 'ArrowRight' || e.key === 'Enter') && $('#q-next')) { $('#q-next').click(); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' && $('#q-prev') && !$('#q-prev').disabled) { $('#q-prev').click(); e.preventDefault(); }
+});
+
+/* ---------- exámenes de prueba ---------- */
+let simTimer = null, simLeft = 0, simRun = false, curSim = null, quick = null;
+function renderSimList() {
+  $('#sim-pick').innerHTML = DATA.sims.map(s => { const st = S.sims[s.id] || {}; const sc = st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '';
+    return '<button type="button" class="sim-card" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + sc + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">60 minutos orientativos</span></button>'; }).join('') +
+    '<button type="button" class="sim-card" data-sim="quick"><h3>Test rápido' + (S.quick.best != null ? '<span class="pill">Mejor: ' + S.quick.best + ' / 20</span>' : '') + '</h3><ul><li>20 preguntas al azar del banco</li><li>20 minutos</li><li>Las falladas van a tu lista</li></ul><span class="small muted">Para el último día</span></button>';
+  $$('#sim-pick .sim-card').forEach(b => b.onclick = () => b.dataset.sim === 'quick' ? startQuick() : openSim(b.dataset.sim));
+}
+function stopTimer() { clearInterval(simTimer); simTimer = null; simRun = false; }
+function tick(onEnd) { simLeft--; drawTimer(); if (simLeft <= 0) { stopTimer(); drawTimer(); if (onEnd) onEnd(); } }
+function drawTimer() { const t = $('#sim-time'); if (!t) return; const m = Math.floor(Math.max(0, simLeft) / 60), s = Math.max(0, simLeft) % 60; t.textContent = m + ':' + String(s).padStart(2, '0'); t.classList.toggle('low', simLeft <= 300); const b = $('#sim-play'); if (b) b.textContent = simRun ? 'Pausa' : (simLeft <= 0 ? 'Tiempo' : 'Empezar'); }
+function headHTML(title) { return '<div class="sim-head"><button type="button" id="sim-back">← Exámenes</button><b>' + esc(title) + '</b><span class="row"><span class="timer" id="sim-time"></span><button type="button" class="pri" id="sim-play">Empezar</button><button type="button" id="sim-reset">Reiniciar</button></span></div>'; }
+function bindHead(secs, onEnd) {
+  stopTimer(); simLeft = secs; drawTimer();
+  $('#sim-back').onclick = () => { stopTimer(); $('#sim-view').hidden = true; $('#sim-list').hidden = false; curSim = null; quick = null; renderSimList(); window.scrollTo(0, 0); };
+  $('#sim-play').onclick = () => { if (simLeft <= 0) return; if (simRun) { stopTimer(); } else { simRun = true; simTimer = setInterval(() => tick(onEnd), 1000); } drawTimer(); };
+  $('#sim-reset').onclick = () => { stopTimer(); simLeft = secs; drawTimer(); };
+}
+function openSim(id) {
+  const s = DATA.sims.find(x => x.id === id); if (!s) return;
+  curSim = s; quick = null;
+  const st = S.sims[id] = S.sims[id] || {text: {}, crit: {}};
+  $('#sim-list').hidden = true; const V = $('#sim-view'); V.hidden = false;
+  V.innerHTML = headHTML(s.titulo) + s.ej.map((e, k) => {
+    const crit = st.crit[e.id] || [];
+    return '<div class="ex" id="ex-' + e.id + '"><h3><span>Ejercicio ' + (k + 1) + ' · ' + esc(e.titulo) + '</span><span class="pts">' + String(e.puntos).replace('.', ',') + ' puntos</span></h3>' + e.enunciado +
+      (e.codigo ? '<figure class="ed"><pre class="code"><code>' + esc(e.codigo) + '</code></pre></figure>' : '') +
+      (e.datos || []).map(d => '<figure class="ed"><div class="ed-h"><span class="ed-tab">data/' + esc(d[0]) + '</span></div><pre class="code"><code>' + esc(d[1].replace(/\n$/, '')) + '</code></pre></figure>').join('') +
+      '<label class="lbl" for="ans-' + e.id + '">Tu respuesta (se guarda sola)</label><textarea class="ans" id="ans-' + e.id + '" data-ex="' + e.id + '" spellcheck="false" placeholder="Escribe aquí tu código o haz el ejercicio en papel.">' + esc(st.text[e.id] || '') + '</textarea>' +
+      '<details class="sol"><summary class="btn" style="margin-top:12px">Ver la solución y puntuarme</summary>' +
+      '<figure class="ed"><div class="ed-h"><span class="ed-tab">solución</span></div><pre class="code"><code>' + esc(e.solucion) + '</code></pre>' + (e.salida ? '<div class="ed-out"><span>Salida al probar la solución en Processing 4</span><pre>' + esc(e.salida) + '</pre></div>' : '') + '</figure>' +
+      '<div class="crit">' + e.criterios.map((c, j) => '<label><input type="checkbox" data-ex="' + e.id + '" data-j="' + j + '"' + (crit[j] ? ' checked' : '') + '><span>' + esc(c[0]) + '</span><span class="p">' + String(c[1]).replace('.', ',') + '</span></label>').join('') + '</div></details></div>';
+  }).join('') + '<div class="ex score" id="sim-score"></div>';
+  hlAll(V);
+  bindHead(3600, null);
+  let tt = null;
+  $$('#sim-view textarea.ans').forEach(t => t.oninput = () => { st.text[t.dataset.ex] = t.value; clearTimeout(tt); tt = setTimeout(save, 600); });
+  $$('#sim-view .crit input').forEach(c => c.onchange = () => { const a = st.crit[c.dataset.ex] = st.crit[c.dataset.ex] || []; a[+c.dataset.j] = c.checked; simScore(); save(); });
+  simScore(); window.scrollTo(0, 0);
+}
+function simScore() {
+  const s = curSim, st = S.sims[s.id]; let tot = 0, any = false;
+  s.ej.forEach(e => (st.crit[e.id] || []).forEach((v, j) => { if (v) { tot += e.criterios[j][1]; any = true; } }));
+  tot = Math.round(tot * 100) / 100;
+  st.score = any ? tot : null;
+  $('#sim-score').innerHTML = '<div><span class="lbl">Tu nota con los criterios</span><div class="big">' + (any ? String(tot).replace('.', ',') : '–') + ' <span class="muted" style="font-size:1rem">/ 10</span></div></div><p class="small muted" style="margin:0;max-width:52ch">Marca en cada solución los criterios que has cumplido. Si tu código es distinto pero hace lo mismo, cuenta.</p>';
+}
+function startQuick() {
+  $('#sim-list').hidden = true; const V = $('#sim-view'); V.hidden = false; curSim = null;
+  const r = seeded('q' + Date.now()), pool = Q.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  quick = {qs: pool.slice(0, 20), pos: 0, ok: 0, done: {}};
+  V.innerHTML = headHTML('Test rápido') + '<div class="quiz" id="qk"></div>';
+  bindHead(1200, endQuick); renderQuick(); window.scrollTo(0, 0);
+}
+function renderQuick() {
+  const box = $('#qk'); if (!box || !quick) return;
+  if (quick.pos >= quick.qs.length) return endQuick();
+  const q = quick.qs[quick.pos], o = orderFor(q);
+  box.innerHTML = '<div class="progress"><span style="width:' + (100 * quick.pos / 20) + '%"></span></div><div class="q"><div class="q-meta"><span class="ttag t-' + q.t + '">' + esc(TN[q.t]) + '</span><span class="num">' + (quick.pos + 1) + ' / 20 · ' + quick.ok + ' bien</span></div><p class="q-stem">' + q.q + '</p>' +
+    (q.code ? '<figure class="ed" style="margin:12px 0"><pre class="code"><code>' + esc(q.code) + '</code></pre></figure>' : '') +
+    '<div class="opts">' + o.map((oi, k) => '<button type="button" data-oi="' + oi + '"><span class="k">' + 'ABCD'[k] + '</span><span class="tx' + (q.o[oi].includes('\n') ? ' mono' : '') + '">' + esc(q.o[oi]) + '</span></button>').join('') + '</div><div id="qk-expl"></div><div class="qnav"><span></span><button type="button" class="pri" id="qk-next" disabled>Siguiente</button></div></div>';
+  hlAll(box);
+  if (!simRun && simLeft > 0) $('#sim-play').click();
+  $$('#qk .opts button').forEach(b => b.onclick = () => {
+    const oi = +b.dataset.oi, ok = oi === q.a, a = S.ans[q.id] || {n: 0, ok: false};
+    a.n++; a.ok = ok; a.last = oi; S.ans[q.id] = a; if (ok) quick.ok++; save(); renderBadge();
+    $$('#qk .opts button').forEach(x => { const k = +x.dataset.oi; x.disabled = true; if (k === q.a) x.classList.add('right'); else if (k === oi) x.classList.add('wrong'); });
+    $('#qk-expl').innerHTML = '<div class="expl"><span class="v ' + (ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>';
+    const n = $('#qk-next'); n.disabled = false; n.focus({preventScroll: true});
+    n.onclick = () => { quick.pos++; renderQuick(); };
+  });
+}
+function endQuick() {
+  if (!quick) return; stopTimer(); drawTimer();
+  const best = S.quick.best == null ? quick.ok : Math.max(S.quick.best, quick.ok); S.quick.best = best; save();
+  const box = $('#qk'); if (box) box.innerHTML = '<div class="q"><p class="q-stem">' + quick.ok + ' de 20 bien' + (simLeft <= 0 ? ' (se acabó el tiempo)' : '') + '.</p><p class="muted">Tu mejor resultado: ' + best + ' / 20. Las que has fallado están en Autoevaluación → Falladas.</p><div class="row"><button type="button" class="pri" id="qk-again">Otro test rápido</button><a class="btn" href="#test" data-go="falladas">Repasar falladas</a></div></div>';
+  if ($('#qk-again')) $('#qk-again').onclick = startQuick;
+}
+
+/* ---------- inicio ---------- */
+function renderHome() {
+  const tops = ['fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#topics').innerHTML = tops.map(t => '<a class="ttag t-' + t + '" style="text-decoration:none" href="#apuntes" data-go="ap-' + t + '">' + esc(TN[t]) + '</a>').join('');
+  const ans = Q.filter(q => S.ans[q.id]).length, ok = Q.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+  const tasks = BLOCKS.reduce((n, b) => n + b.tasks.length, 0), done = Object.values(S.plan).filter(Boolean).length;
+  const sims = DATA.sims.filter(s => S.sims[s.id] && S.sims[s.id].score != null).map(s => s.titulo.replace('Examen de prueba ', 'N.º ') + ': ' + String(S.sims[s.id].score).replace('.', ','));
+  $('#home-prog').innerHTML = '<div class="stat"><span>Test</span><div class="meter"><span style="width:' + (100 * ok / Q.length) + '%"></span></div><span class="num">' + ok + ' / ' + Q.length + '</span></div>' +
+    '<div class="stat"><span>Plan de estudio</span><div class="meter"><span style="width:' + (100 * Math.min(done, tasks) / tasks) + '%"></span></div><span class="num">' + Math.min(done, tasks) + ' / ' + tasks + '</span></div>' +
+    '<p class="small muted" style="margin:8px 0 0">' + (ans ? (ans - ok) + ' falladas por repasar. ' : 'Aún no has respondido ninguna pregunta. ') + (sims.length ? 'Exámenes: ' + esc(sims.join(' · ')) + '.' : 'Aún no has hecho ningún examen de prueba.') + '</p>';
+}
+function renderAll() { renderCountdown(); renderPlan(); renderHome(); renderBadge(); renderQuiz(); renderForm(); renderSimList(); }
+
+/* ---------- arranque ---------- */
+$('#hero-code code').textContent = DATA.heroExcerpt;
+hlAll();
+renderDates(); renderAll(); bindRuns(); bindToc(); route();
+$('#exam-date').onchange = e => { if (e.target.value) { S.examDate = e.target.value; save(); renderCountdown(); renderPlan(); } };
+$('#plan').addEventListener('change', e => { const c = e.target.closest('input[data-task]'); if (!c) return; S.plan[c.dataset.task] = c.checked; c.closest('.task').classList.toggle('done', c.checked); save(); renderHome(); });
+$('#f-q').oninput = renderForm;
+window.addEventListener('load', () => {
+  const still = $('#hero-still');
+  loadPjs().then(() => {
+    const cv = runSketch('hero', $('#hero-cv'), DATA.demos.hero, {}, null);
+    still.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { try { live.hero.noLoop(); } catch (e) {} }, 400);
+  }).catch(() => { still.textContent = 'El ejemplo no se ha podido cargar. El código está a la izquierda.'; });
+});
+}
+</script>

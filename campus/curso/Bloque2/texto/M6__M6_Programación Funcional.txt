@@ -1,0 +1,471 @@
+Fundamentos de Programación
+1er Semestre
+
+Bloque 2. Algorítmica
+Tema 6. Programación Funcional
+
+                                   David Berga
+                                 Anna del Corral
+                                   Pau Benazet
+06   Contenido del documento               ELISAVA GEDI
+
+
+
+
+     Funciones en Processing
+     •   Introducción
+     •   Conceptos básicos
+     •   Notación
+     •   Orden de Ejecución
+     • Paso de parámetros
+     • Ejemplo de función con parámetros
+                                            Funciones - 2
+06. Funciones en
+Processing
+06     Funciones en Processing                                                         ELISAVA GEDI
+
+
+
+
+Introducción
+
+• En Processing usamos funciones que nos ofrece el sistema:
+      setup(), draw(), size(), fill(), background(), circle(), line(), random(), println(), print(),
+      noStroke(), noCursor(), mousePressed(), keyPressed(), y un gran etc.
+ Cada una de ellas realiza una acción con un objetivo cerrado y completo.
+
+• Al programar, si nuestro código tiene “acciones con objetivos cerrados y
+  completos”, podemos decidir escribir nuestras propias funciones.
+
+
+                                                                                         Funciones- 6
+06     Funciones en Processing                                          ELISAVA GEDI
+
+
+
+
+Introducción
+
+
+Veamos un ejemplo.
+En un hipotético programa debemos calcular la media de los elementos de unos
+vectores, cuyos elementos son float y que se generan en el programa de forma
+random.
+
+
+
+
+                                                                          Funciones- 7
+06      Funciones en Processing                                                       ELISAVA GEDI
+
+
+
+
+float [] A = new float[15];
+float media;
+void setup()
+{
+  for (int i = 0; i < A.length; i++)
+  { A[i] = random(10, 23); } //elementos random del vector
+ mediaElementosVector(); // cálculo media                    Llamadas a una
+ //escribimos el primer vector                               función que calcula la
+ println("El primer vector es:");                            media de los elementos
+ println(A);
+                                                             de un vector.
+ println("La media de sus elementos es: ", media);
+ println();
+ for (int i = 0; i < A.length; i++)
+  { A[i] = random(10, 23); } //elementos random del vector
+ mediaElementosVector(); // cálculo media
+ // escribimos el segundo vector
+ println("El segundo vector es:");
+ println(A);
+ println("La suma de sus elementos es: ", media);                                       Funciones- 8
+}
+06     Funciones en Processing                                                               ELISAVA GEDI
+
+
+
+
+float [] A = new float[15];
+float media;
+void setup()
+{
+  for (int i = 0; i < A.length; i++)
+  { A[i] = random(10, 23); } //elementos random del vector
+ mediaElementosVector(); // cálculo media                            Llamadas a una
+ //escribimos el primer vector                                       función que calcula la
+ println("El primer vector es:");                                    media de los elementos
+ println(A);
+                                                                     de un vector.
+ println("La media de sus elementos es: ", media);
+ println();                                           Sería ideal poder tener una función qua calculara la media
+ for (int i = 0; i < A.length; i++)                   del vector A y dejara el resultado en la variable media.
+  { A[i] = random(10, 23); } //elementos random del vector
+ mediaElementosVector(); // cálculo media
+ // escribimos el segundo vector
+ println("El segundo vector es:");
+ println(A);
+ println("La suma de sus elementos es: ", media);                                                   Funciones- 9
+}
+06      Funciones en Processing                                                                        ELISAVA GEDI
+
+
+
+
+float [] A = new float[15];
+float media;
+void setup()
+{
+  for (int i = 0; i < A.length; i++)
+  { A[i] = random(10, 23); } //elementos random del vector   Pues la escribimos, y será:
+ mediaElementosVector(); // cálculo media
+ //escribimos el primer vector                                  void mediaElementosVector ()
+ println("El primer vector es:");                               {
+ println(A);                                                      float sumaVector = 0;
+                                                                  for (int i = 0; i < A.length; i++)
+ println("La media de sus elementos es: ", media);
+                                                                  {
+ println();
+                                                                    sumaVector = sumaVector + A[i];
+ for (int i = 0; i < A.length; i++)                               }
+  { A[i] = random(10, 23); } //elementos random del vector        media = sumaVector / A.length;
+ mediaElementosVector(); // cálculo media                       }
+ // escribimos el segundo vector
+ println("El segundo vector es:");
+ println(A);
+ println("La suma de sus elementos es: ", media);                                                       Funciones- 10
+}
+  06       Funciones en Processing                                        ELISAVA GEDI
+
+
+
+
+  Conceptos básicos: notación
+
+Cabecera de la función,
+en la que se indica el
+nombre de la función, y   void mediaElementosVector ()
+más información.          {
+                            float sumaVector = 0;
+                                                                 Cuerpo de la función,
+                            for (int i = 0; i < A.length; i++)
+                                                                 o código de la función.
+                            {                                     Entre llaves siempre.
+                              sumaVector = sumaVector + A[i];
+                            }
+                            media = sumaVector / A.length;
+                          }
+                                                                           Funciones- 11
+06   Funciones en Processing                                                         ELISAVA GEDI
+
+
+
+
+Conceptos básicos: notación
+                                                Nombre de la función
+     Zona para indicar el tipo del
+                                                (nada de blanco ni símbolos raros)
+     valor que devuelve la función;
+     lo veremos.                                                    Los paréntesis encierran los
+                         void mediaElementosVector ()            parámetros que se le pasan a la
+                                                                            función, lo veremos.
+                         {
+                           float sumaVector = 0;
+                           for (int i = 0; i < A.length; i++)        Cuerpo de la función, o
+                           {                                          código de la función.
+                                                                        Entre llaves siempre.
+                             sumaVector = sumaVector + A[i];
+                           }
+                           media = sumaVector / A.length;
+                         }
+                                                                                      Funciones- 12
+06   Funciones en Processing                                                                      ELISAVA GEDI
+
+                        float [] A = new float[15];
+                        float media;
+                        void setup()
+                        {
+Orden de ejecución               for (int i = 0; i < A.length; i++). { A[i] = random(10, 23); }
+                                 mediaElementosVector();
+                                 println("El primer vector es:");
+                                 println(A);
+                                 println("La media de sus elementos es: ", media);
+                                 println();
+                                 for (int i = 0; i < A.length; i++) { A[i] = random(10, 23); }
+                                 mediaElementosVector();
+                                 println("El segundo vector es:");
+                                 println(A);
+                                 println("La suma de sus elementos es: ", media);
+                        }
+                        void mediaElementosVector ()
+                        {
+                          float sumaVector = 0;
+                          for (int i = 0; i < A.length; i++)
+                          {
+                            sumaVector = sumaVector + A[i];
+                          }
+                          media = sumaVector / A.length;                                             Funciones- 13
+                        }
+06     Funciones en Processing                                                ELISAVA GEDI
+
+
+
+
+Paso de parámetros
+
+• El paso de parámetros permite “llamar” a una función que realiza una “acción con un
+  objetivo cerrado y completo” con datos distintos cada vez que se la llama.
+
+• En Processing usamos infinidad de funciones a las que se les pasan parámetros:
+       size(pixelsX, pixelsY)              - fijar un tamaño de la ventana de dibujo
+       circle(centroX, centroY, diámetro)  - dibujar un círculo en un pto. concreto y de
+                                             un diámetro concreto
+       background(rojo, verde, azul, opacidad)      - fijar un color de fondo
+       y un gran etc de funciones más.
+
+                                                                               Funciones- 23
+06     Funciones en Processing                                            ELISAVA GEDI
+
+
+
+
+Paso de parámetros
+
+• Hemos usado funciones que pueden tener un número distinto de parámetro<.
+
+      background(rojo, verde, azul, opacidad)   - 4 parámetros
+      background(rojo, verde, azul)              - 3 parámetros
+      background(gris, opacidad)                 - 2 parámetros
+      background(gris)                           - 1 parámetro
+
+De la misma manera nosotros podemos definir la misma función con distinto número de
+parámetros.
+                                                                           Funciones- 24
+02      Funciones en Processing                                                        ELISAVA GEDI
+
+
+
+
+Paso de parámetros
+
+
+• Los tipos de datos que se pueden pasar como parámetros en una función son:
+  boolean, byte, char, int, float, String, boolean[], byte[], char[], int[], float[] o String[]
+
+
+
+
+                                                                                        Funciones- 25
+06     Funciones en Processing                                           ELISAVA GEDI
+
+
+
+
+Paso de parámetros
+
+
+Veamos un ejemplo.
+En un hipotético programa debemos calcular la media de los elementos de un vector,
+cuyos elementos son enteros.
+
+
+
+
+                                                                          Funciones- 26
+06         Funciones en Processing                                                             ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float media;
+
+void setup()
+{                                                                    TRES llamadas a una función
+  mediaElementosVector(A);                                           (que calcula la media de los
+  println("La media de los elementos del vector A es: ", media);     elementos de un vector) con un
+                                                                     vector distinto cada vez.
+    mediaElementosVector(B);
+                                                                     Primero se llama con el vector A,
+    println("La media de los elementos del vector B es: ", media);
+                                                                     que tiene 12 elementos de tipo
+    mediaElementosVector(C);                                         entero, luego con el vector B, que
+    println("La media de los elementos del vector C es: ", media);   tiene 15 elementos de tipo entero, y
+}                                                                    finalmente con el vector C, de 7
+                                                                     elementos de tipo entero.
+
+                                                                                                Funciones- 27
+06         Funciones en Processing                                                             ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float media;
+
+void setup()
+{                                                                    TRES llamadas a una función
+  mediaElementosVector(A);                                           (que calcula la media de los
+  println("La media de los elementos del vector A es: ", media);     elementos de un vector) con un
+                                                                     vector distinto cada vez.
+    mediaElementosVector(B);
+                                                                     Primero se llama con el vector A,
+    println("La media de los elementos del vector B es: ", media);
+                                                                     que tiene 12 elementos de tipo
+    mediaElementosVector(C);                                         entero, luego con el vector B, que
+    println("La media de los elementos del vector C es: ", media);   tiene 15 elementos de tipo entero, y
+}                                                                    finalmente con el vector C, de 7
+                                                                     elementos de tipo entero.
+
+                                                                                                Funciones- 28
+06         Funciones en Processing                                                             ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float media;                              Sería ideal poder tener una función qua calculara la media de cualquier
+                                      vector de enteros y dejara el resultado en la variable media.
+void setup()
+{                                                                    TRES llamadas a una función
+  mediaElementosVector(A);                                           (que calcula la media de los
+  println("La media de los elementos del vector A es: ", media);     elementos de un vector) con un
+                                                                     vector distinto cada vez.
+    mediaElementosVector(B);
+                                                                     Primero se llama con el vector A,
+    println("La media de los elementos del vector B es: ", media);
+                                                                     que tiene 12 elementos de tipo
+    mediaElementosVector(C);                                         entero, luego con el vector B, que
+    println("La media de los elementos del vector C es: ", media);   tiene 15 elementos de tipo entero, y
+}                                                                    finalmente con el vector C, de 7
+                                                                     elementos de tipo entero.
+
+                                                                                                 Funciones- 29
+06         Funciones en Processing                                                                       ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float media;
+
+void setup()                                                         Pues la escribimos, y será:
+{
+  mediaElementosVector(A);                                                  void mediaElementosVector (int [] vect)
+  println("La media de los elementos del vector A es: ", media);            {
+                                                                              float sumaVector = 0;
+    mediaElementosVector(B);                                                  for (int i = 0; i < vect.length; i++)
+    println("La media de los elementos del vector B es: ", media);            {
+                                                                                sumaVector = sumaVector + vect[i];
+    mediaElementosVector(C);                                                  }
+    println("La media de los elementos del vector C es: ", media);            media = sumaVector / vect.length;
+}                                                                           }
+
+
+
+                                                                                                          Funciones- 30
+  06       Funciones en Processing                                           ELISAVA GEDI
+
+
+
+
+  Paso de parámetros: notación
+
+Cabecera de la función,
+en la que se indica el
+nombre de la función, y   void mediaElementosVector (int [] vect)
+más información.          {
+                            float sumaVector = 0;                   Cuerpo de la función,
+                            for (int i = 0; i < vect.length; i++)   o código de la función.
+                            {                                        Entre llaves siempre.
+                              sumaVector = sumaVector + vect[i];
+                            }
+                            media = sumaVector / vect.length;
+                          }
+                                                                              Funciones- 31
+06   Funciones en Processing                                                        ELISAVA GEDI
+
+
+
+
+Paso de parámetros: notación Nombre de la función
+     Zona para indicar el tipo del             (nada de blanco ni símbolos raros)
+     valor que devuelve la función;
+     lo veremos.
+                         void mediaElementosVector (int [] vect)
+                         {                                       RECEPCIÓN DE PARÁMETRO
+                           float sumaVector = 0;                  El nombre entre paréntesis se
+                           for (int i = 0; i < vect.length; i++) usa en el cuerpo de la función.
+                           {
+                             sumaVector = sumaVector + vect[i];    Cuerpo de la función, o
+                                                                      código de la función.
+                           }                                            Entre llaves siempre.
+                           media = sumaVector / vect.length;
+                         }
+                                                                                     Funciones- 32
+06   Funciones en Processing                                           ELISAVA GEDI
+
+
+
+
+Paso de parámetros: notación
+
+
+               void mediaElementosVector (int [] vect)
+               {                                       RECEPCIÓN DE PARÁMETRO
+                 float sumaVector = 0;                  El nombre entre paréntesis se
+                 for (int i = 0; i < vect.length; i++) usa en el cuerpo de la función.
+                 {
+                   sumaVector = sumaVector + vect[i];
+                 }
+                 media = sumaVector / vect.length;
+               }
+                                                                        Funciones- 33
+06   Funciones en Processing                                                           ELISAVA GEDI
+                           int [] A = {22, -4, 23};
+                           int [] B = {1, 2};
+                           int [] C = {-2, -3, -4, -1};
+                           float media;
+
+                           void setup()
+                           {
+                                                           Pasando el parámetro A
+                             mediaElementosVector(A);
+                             println("La media de los elementos del vector A es: ", media);
+                                                            Pasando el parámetro B
+                            mediaElementosVector(B);
+                            println("La media de los elementos del vector B es: ", media);
+                                                            Pasando el parámetro C
+                            mediaElementosVector(C);
+                            println("La media de los elementos del vector C es: ", media);
+                           }
+                           void mediaElementosVector (int [] vect)
+                           {
+                             float sumaVector = 0;
+                             for (int i = 0; i < vect.length; i++)
+                             {
+                               sumaVector = sumaVector + vect[i];
+                             }
+                             media = sumaVector / vect.length;
+                                                                                        Funciones- 34
+                           }
+ELISAVA Grados
+
+
+
+
+                 Gracias
+
+                               David Berga – dberga@elisava.net
+                           Anna del Corral - adcorral@elisava.net
+                             Pau Benazet – pbenazet@elisava.net
+

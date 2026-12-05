@@ -1,0 +1,328 @@
+Imagen generada con IA (OpenAI ChatGPT (GPT Image), Octubre 2026)
+
+
+Enunciado Proyecto 1 – Fundamentos de Programación
+Estudio de Interacción
+En este proyecto programaréis una lámpara que se controla tocándola, sin interruptores. El
+objetivo es aplicar y asentar lo estudiado hasta ahora: tipos de datos y variables, funciones de
+dibujo, condicionales, bucles for, arrays y funciones con y sin retorno.
+
+El segundo semestre, en la asignatura Tecnología Eléctrica y Electrónica, construiréis una
+lámpara con sensórica táctil (capacitivo) y un Arduino. Este proyecto es su prototipo digital: un
+círculo hace de luz, otro círculo hace de sensor y el ratón hace de dedo. Cuando lleguéis a
+Tecnología Eléctrica y Electrónica, ya habréis decidido cómo se usa vuestra lámpara y tendréis
+una lógica (código) que funciona.
+
+Las Partes 1 a 6 son iguales para todos: al acabarlas, vuestra lámpara se encenderá y se apagará
+con un toque. A partir de la Parte 7, la lámpara es vuestra: decidiréis qué más sabe hacer y cómo
+se le pide.
+
+Reglas del proyecto
+• Sin pantalla. La lámpara real no tendrá pantalla. Quien la use debe saber que su gesto ha
+funcionado solo mirando la luz.
+
+• Responsive. Cualquier posición o tamaño debe estar en función de width y height.
+
+• Teclado solo para depurar. En la entrega final, la lámpara se controla solo con el sensor.
+
+• Paso a paso. Cada parte se construye sobre la anterior. No saltéis partes.
+
+
+                                          Fundamentos de Programación 2026-27 - 1r GEDI - 1
+Parte 1 – Configuración de Entorno:
+Vamos a empezar configurando nuestra ventana y sus dimensiones. Es muy importante que
+cualquier dimensión y característica de movimiento de este proyecto esté hecha con las
+variables width y height , para así tener un producto “responsive”.
+
+    1. Cread una ventana de 900 x 600 píxeles.
+    2. Usad un fondo oscuro.
+
+
+Parte 2 – La Luz:
+La luz de la lámpara será un círculo en la parte superior de la ventana.
+
+    1. Declarad las variables que describen el estado de la lámpara, con el tipo de dato
+       adecuado:
+
+        •   encendida:   si la lámpara está encendida o apagada.
+        •   brillo:   cuánta luz da, de 0 a 255.
+        •   colorLuz:   de qué color es la luz.
+
+Justificad en un comentario el tipo de dato de cada una. El rango de 0 a 255 no es casual: es el
+mismo que usa Arduino para regular un LED.
+
+    2. Dibujad la luz según esas variables:
+
+        •   Apagada: un círculo gris.
+        •   Encendida: un círculo que va del gris (brillo 0) al color colorLuz (brillo 255).
+            Pista: dibujad el círculo gris y, encima, el círculo de colorLuz con transparencia
+            según brillo.
+
+    3. Añadid un halo alrededor de la luz encendida, con un bucle for que dibuje varios
+       círculos, cada uno más grande y más transparente que el anterior. El halo también
+       debe depender de brillo.
+
+    4. Antes de tener sensor, comprobad el dibujo con el teclado: la tecla 'L' enciende y
+       apaga, 'W' sube el brillo, 'S' lo baja y ‘C’ cambia entre dos o tres colores.
+
+        •   Usad la función keyPressed() .
+        •   Tened en cuenta que el teclado puede estar en MAYÚSCULAS o en minúsculas.
+        •   El brillo nunca puede salir del rango de 0 a 255.
+
+Este control es provisional: lo quitaréis en la Parte 4.
+
+
+
+
+                                        Fundamentos de Programación 2026-27 - 1r GEDI - 2
+  ¿?
+
+  •     Si alguien baja el brillo y después cambia de color, ¿el brillo se mantiene? ¿Cómo lo
+        consiguen vuestras variables?
+  •     ¿Tiene sentido que la lámpara esté encendida con brillo 0? ¿Se distingue de apagada?
+        Decidid un brillo mínimo.
+  •     Dibujad el halo en papel. Si los círculos son opacos, ¿en qué orden los tenéis que dibujar para
+        que se vean todos? ¿Y si fueran semitransparentes y del mismo color, cambiaría algo?
+  •     ¿Se deben dibujar los halos cuando la luz está apagada?
+
+
+
+Parte 3 – El Sensor:
+Un sensor capacitivo nos da una señal analógica, y no digital; es decir: no nos da una señal
+binaria (on/off) pero si nos da un número que fluctúa: cuando la mano se acerca, el número
+sube un poco; cuando el dedo toca, sube mucho. Vamos a simularlo con el ratón.
+
+      1. Dibujad el sensor: un círculo más pequeño, debajo de la luz. Guardad su posición y su
+         diámetro en variables.
+      2. Escribid una función con retorno, float leerSensor()  , que devuelva:
+             o 0 cuando el ratón está lejos del sensor,
+             o un valor que crece a medida que el ratón se acerca, hasta 200 cuando está
+                  dentro del círculo,
+             o 1000 cuando se hace click sobre el sensor. Un click fuera del círculo no debe
+                  contar como click.
+
+Vosotros decidís a qué distancia empieza a notar el ratón. (Hacedlo en función del diámetro
+del sensor, por ejemplo, dos diámetros)
+
+      3. Leed el sensor una sola vez al principio de cada draw() y guardad el valor en una
+         variable.
+      4. Mostrad el valor con text() en una esquina de la ventana.
+      5. Haced que el color del sensor cambie según el valor que da: así veréis si nota el ratón.
+
+
+  ¿?
+
+  •     Antes de programar, dibujad una gráfica en papel: en el eje horizontal, la distancia del ratón
+        al sensor; en el vertical, el valor que devuelve la función. ¿Qué forma tiene? ¿Cuántos casos
+        distintos hay?
+
+
+
+
+Parte 4 – Encender y Apagar:
+Todas las lámparas del curso se encienden y se apagan igual: con un toque.
+
+      1. ¿Se está tocando? Cread una variable umbral y una variable de tipo boolean tocando ,
+         que sea true cuando la lectura del sensor supere el umbral.
+             a. Modo timbre. Para comprobarlo, haced que la lámpara esté encendida solo
+                 mientras se toca el sensor, y apagada cuando se suelta.
+
+                                           Fundamentos de Programación 2026-27 - 1r GEDI - 3
+              b. Modo interruptor. Ahora queremos que cada toque cambie el estado de la
+                 lámpara: si estaba apagada se enciende, y si estaba encendida se apaga.
+                 Probad a hacerlo directamente con tocando .
+
+  ¿?
+
+  •     draw() se ejecuta unas 60 veces por segundo. Si mantenéis el click un segundo, ¿cuántas
+        veces cambia la lámpara? ¿Cuántas debería cambiar? Este problema se conoce como
+        debounce: un toque, dure lo que dure, debe contar una sola vez. Pensad como hacerlo.
+
+
+      2. Comprobad que acercar el ratón sin hacer click nunca enciende la lámpara, y que
+         soltar el click con el ratón todavía encima del sensor no la vuelve a apagar.
+      3. Quitad el control con las teclas 'L', 'W', 'S' y ‘C’ de la Parte 2.
+
+
+
+Parte 5 – El Ruido:
+Un sensor real nunca da un valor limpio. Añadid a vuestro sketch la pestaña Ruido que os
+proporcionamos (copiad el archivo Ruido.pde dentro de la carpeta del sketch). Contiene una
+sola función, que coge el valor de vuestro sensor y le añade el ruido de un sensor real:
+                         float valor = anadirRuido(leerSensor());
+
+      1. Observad el valor del sensor en pantalla sin tocar nada. Describid en un comentario
+         qué veis.
+
+      2. Haced una prueba: dejad la lámpara un minuto sin tocarla y después 30 segundos con
+         el ratón encima del sensor, sin hacer click. Contad cuántas veces se enciende o se
+         apaga sola.
+
+      3. Reto: vuestra lámpara debe pasar la prueba anterior sin encenderse ni apagarse sola
+         ninguna vez, y diez toques reales seguidos deben funcionar diez veces. Pensad e
+         implementad una estrategia para conseguirlo.
+
+      4. Explicad en un comentario vuestra estrategia y por qué funciona. Si probáis más de
+         una, comparadlas.
+
+Podéis cambiar los números del principio de la pestaña Ruido para hacer el ruido más fuerte y
+poner a prueba vuestra solución, pero la entrega debe funcionar con los valores originales.
+
+  ¿?
+
+  •     Palabras clave para investigar si os quedáis atascados: media, umbral, histéresis, tiempo
+        mínimo.
+  •     Algoritmos de filtrado a investigar: Simple Average Filter, Rolling / Running Average Filter,
+        Exponential Filter
+  •     Investigad la función millis()  en la referencia de Processing (processing.org/reference).
+
+
+
+
+                                            Fundamentos de Programación 2026-27 - 1r GEDI - 4
+Parte 6 – Ordenar el Código:
+El código se empieza a complicar. Antes de añadir nada más, organizadlo en funciones con y
+sin retorno. La entrega final del proyecto debe estar organizada en funciones.
+
+Cuándo crear una función:
+
+    •   Cuando un trozo de código hace una tarea que se puede nombrar. Si podéis describirlo
+        con un verbo (leerSensor, dibujarLuz, cambiarColor), probablemente es una función.
+    •   Cuando el mismo código, o casi, aparece en más de un sitio. Escribidlo una sola vez y
+        pasad como parámetro lo que cambia.
+    •   Cuando calcula un resultado a partir de unos datos. Entonces es una función con
+        retorno, como float leerSensor(). Mejor que devuelva el resultado que no que cambie
+        una variable global: así es más fácil de probar y de reutilizar.
+    •   Cuando es una acción de la lámpara. Una función por acción (encender, apagar,
+        cambiar de color...). Así, cambiar qué gesto hace qué será cambiar una sola línea.
+
+Vuestro draw() debería leerse casi como una lista de pasos. Separad dos tipos de funciones: las
+que deciden (leer el sensor, filtrar, reconocer gestos, cambiar el estado de la lámpara) y las
+que dibujan. Las que deciden son el cerebro de la lámpara: es la parte que llevaréis a Arduino:
+allí no hay pantalla, pero las variables, los condicionales, los bucles, los arrays y las funciones
+se escriben igual.
+
+Al acabar esta parte, vuestra lámpara se enciende y se apaga con un toque, resiste el ruido y
+tiene el código ordenado.
+
+
+
+
+                                       Fundamentos de Programación 2026-27 - 1r GEDI - 5
+Parte 7 – Diseño de Interacción:
+A partir de aquí, la lámpara es vuestra. Antes de escribir una sola línea de código, diseñad en
+papel cómo se usa.
+
+      1. Escoged al menos tres funciones más para vuestra lámpara, además de encender y
+         apagar. Algunas ideas: regular el brillo, cambiar de color, una animación (vela,
+         respiración...), apagarse sola al cabo de un rato, recordar una luz favorita, un modo
+         noche...
+      2. Haced una lista de todo lo que un dedo puede hacer sobre un solo sensor. Pensad en
+         objetos que ya usáis cada día. Cuantos más gestos encontréis, más opciones tendréis.
+      3. Rellenad un mapa de interacción: asignad un gesto a cada función y decidid cómo
+         responderá la luz para que la persona sepa que la lámpara la ha entendido.
+
+Función                  Gesto            Respuesta de la luz      Por qué este gesto
+Encender / apagar        Un toque         ...                      ...
+...                      ...              ...                      ...
+...                      ...              ...                      ...
+
+
+
+      4. Revisad el mapa con estas preguntas:
+             o ¿La acción que más se usa tiene el gesto más sencillo?
+             o ¿Hay alguna acción que se pueda hacer sin querer?
+             o ¿Se puede usar a oscuras, sin mirar la lámpara?
+             o ¿Algún gesto se puede confundir con otro?
+
+      5. Enseñad vuestra propuesta de diseño de interacción al profesor antes de empezar a
+         programar.
+
+
+
+
+Parte 8 – Programad vuestra Lámpara:
+¡Ahora os toca a vosotros! Programad vuestra lámpara con vuestras propuestas de diseño de
+interacción.
+
+Para reconocer gestos necesitaréis medir el tiempo. Investigad la función millis() en la
+referencia de Processing (processing.org/reference). En Arduino funcionará exactamente igual.
+
+Pedid a alguien que no conozca vuestra lámpara que la use sin explicaciones durante 3
+minutos. Anotad en el documento: qué gestos descubre sin ayuda, cuáles no, en qué se
+equivoca, y qué habéis cambiado después.
+
+
+
+
+                                       Fundamentos de Programación 2026-27 - 1r GEDI - 6
+  ¡!
+
+  •       Mientras programáis, mostrad en pantalla el nombre del último gesto que ha reconocido el
+          programa. Es vuestra herramienta para encontrar errores.
+  •       Cuando un gesto funcione, comprobad que todo lo anterior sigue funcionando (sobre todo,
+          encender y apagar) antes de pasar a la siguiente.
+  •       Si vuestra lámpara tiene varios colores, varias animaciones o varios niveles, guardadlos en un
+          array.
+  •       Volved a hacer la prueba del ruido de la Parte 5. Los gestos nuevos tampoco pueden
+          activarse solos con el ruido
+
+
+
+
+FINAL - Requisitos:
+Vuestra lámpara final debe cumplir todos estos requisitos:
+
+[ ] Una luz y un sensor dibujados con círculos, responsive.
+
+[ ] Se enciende y se apaga con un toque.
+
+[ ] Al menos tres funciones más, controladas con el mismo sensor.
+
+[ ] Cada “gesto” tiene una respuesta visible en la luz.
+
+[ ] Pasa la prueba del ruido (Parte 5) con la pestaña Ruido activada.
+
+[ ] El código está organizado en funciones.
+
+[ ] El teclado solo se usa solo para “debug”.
+
+
+
+Extras:
+La realización de cualquiera de los puntos en este apartado puede llegar a sumar un máximo
+de 1 punto a la nota final del ejercicio, hasta un límite de nota 10.
+
+      •    Transiciones suaves: la luz no salta de golpe al cambiar de brillo o de color. Pista:
+           lerp() y lerpColor().
+
+      •    Modos: un mismo gesto hace cosas distintas según el modo en que está la lámpara.
+
+      •    “Easter egg”: un ritmo concreto de toques desbloquea algo oculto.
+
+
+
+
+                                            Fundamentos de Programación 2026-27 - 1r GEDI - 7
+Entrega:
+El proyecto se entregará siguiendo las instrucciones del profesor, e incluirá:
+
+    •   La carpeta del sketch comprimida (.zip), con todas las pestañas, incluida Ruido.
+
+    •   Una presentación-documento PDF.
+
+    •   Un vídeo corto (máximo 1 minuto) de la lámpara funcionando, donde se vean todos
+        los gestos.
+
+
+
+Referencias:
+https://processing.org/
+
+processing.org/reference/millis_.html
+
+
+
+
+                                       Fundamentos de Programación 2026-27 - 1r GEDI - 8
+

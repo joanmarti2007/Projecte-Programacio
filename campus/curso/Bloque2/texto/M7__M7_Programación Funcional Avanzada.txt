@@ -1,0 +1,274 @@
+Fundamentos de Programación
+1er Semestre
+
+Bloque 2. Algorítmica
+Tema 8. Programación Funcional avanzada.
+
+                                      David Berga
+                                    Anna del Corral
+                                      Pau Benazet
+08   Funciones Avanzadas en Processing
+
+
+
+     Funciones en Processing. Avanzadas
+         Retorno de resultados básicos
+          Ámbito de variables 2.0
+          Retorno de arrays
+          Funciones con el mismo nombre?
+          Retorno de valores múltiples?
+
+                                           Funciones avanzadas - 2
+08     Funciones Avanzadas en Processing                                     ELISAVA GEDI
+
+
+
+
+Retorno de Resultado
+
+• Una función que realiza una “acción con un objetivo cerrado y completo” y devuelve un
+  resultado.
+
+
+• En Processing usamos infinidad de funciones que devuelven valor:
+       float random(pixelsX, pixelsY)      - random devuelve un float aleatorio
+       float cos(ánglulo)                  - random devuelve el coseno de un ángulo
+       Pimage loadImage(nombreFichero) - carga una imagen en un tipo de dato Pimage
+       y un gran etc de funciones más.
+
+                                                                               Funciones- 3
+08     Funciones Avanzadas en Processing                                    ELISAVA GEDI
+
+
+
+
+Retorno de Resultado
+
+
+Veamos un ejemplo.
+En un hipotético programa debemos calcular la media de los elementos de distintos
+vectores, cuyos elementos son enteros, y la función que calcula la media devuelve el
+resultado.
+
+
+
+
+                                                                              Funciones- 4
+08         Funciones Avanzadas en Processing                          ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float mediaA, mediaB, mediaC;
+
+void setup()
+{
+  mediaA = mediaElementosVector(A);
+  println("La media de los elementos del vector A es: ", mediaA);
+
+    mediaB = mediaElementosVector(B);
+    println("La media de los elementos del vector B es: ", mediaB);
+
+    mediaC = mediaElementosVector(C);
+    println("La media de los elementos del vector C es: ", mediaC);
+}
+
+
+
+                                                                        Funciones- 5
+08         Funciones Avanzadas en Processing                                                     ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float mediaA, mediaB, mediaC;
+
+void setup()
+{
+  mediaA = mediaElementosVector(A);
+  println("La media de los elementos del vector A es: ", mediaA);
+
+    mediaB = mediaElementosVector(B);
+    println("La media de los elementos del vector B es: ", mediaB);
+                                                                      TRES llamadas a una función
+                                                                      (que calcula la media de los
+    mediaC = mediaElementosVector(C);                                 elementos de un vector) con un
+    println("La media de los elementos del vector C es: ", mediaC);   vector distinto cada vez, y devuelve
+}                                                                     la media en la llamada, que es un
+                                                                      número real.
+
+                                                                                                   Funciones- 6
+08         Funciones Avanzadas en Processing                                                        ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};                             La llamada a la función nos
+float mediaA, mediaB, mediaC;                                         devuelve un valor que
+                                                                      guardamos en una variable
+void setup()
+{
+  mediaA = mediaElementosVector(A);
+  println("La media de los elementos del vector A es: ", mediaA);
+
+    mediaB = mediaElementosVector(B);
+    println("La media de los elementos del vector B es: ", mediaB);
+                                                                         TRES llamadas a una función
+                                                                         (que calcula la media de los
+    mediaC = mediaElementosVector(C);                                    elementos de un vector) con un
+    println("La media de los elementos del vector C es: ", mediaC);      vector distinto cada vez, y devuelve
+}                                                                        la media en la llamada, que es un
+                                                                         número real.
+
+                                                                                                      Funciones- 7
+08       Funciones Avanzadas en Processing                                                            ELISAVA GEDI
+
+
+
+
+int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int [] C = {-2, -3, -4, -1, -5, -56, -7};
+float mediaA, mediaB, mediaC;
+
+void setup()                                                      Pues la escribimos, y será:
+{
+  mediaA = mediaElementosVector(A);                                      float mediaElementosVector (int [] vect)
+  println("La media de los elementos del vector A es: ", mediaA);        {
+                                                                           float sumaVector = 0;
+  mediaB = mediaElementosVector(B);                                        for (int i = 0; i < vect.length; i++)
+  println("La media de los elementos del vector B es: ", mediaB);          {
+                                                                             sumaVector = sumaVector + vect[i];
+  mediaC = mediaElementosVector(C);                                        }
+  println("La media de los elementos del vector C es: ", mediaC);          return sumaVector / vect.length;
+}                                                                        }
+
+
+
+                                                                                                        Funciones- 8
+  08       Funciones Avanzadas en Processing                                  ELISAVA GEDI
+
+
+
+
+  Devolución de Resultado: notación
+
+Cabecera de la función,
+en la que se indica el
+nombre de la función, y   float mediaElementosVector (int [] vect)
+más información.          {
+                            float sumaVector = 0;                    Cuerpo de la función,
+                            for (int i = 0; i < vect.length; i++)    o código de la función.
+                            {                                         Entre llaves siempre.
+                              sumaVector = sumaVector + vect[i];
+                            }
+                            return sumaVector / vect.length;
+                          }
+                                                                                Funciones- 9
+08   Funciones Avanzadas en Processing                                             ELISAVA GEDI
+
+
+
+
+Devolución de Resultado: notación
+     LA FUNCIÓN DEVUELVE                      Nombre de la función
+     UN VALOR float al programa               (nada de blanco ni símbolos raros)
+     que la llama.
+                      float mediaElementosVector (int [] vect)
+                      {                                        RECEPCIÓN DE PARÁMETRO
+                        float sumaVector = 0;                   El nombre entre paréntesis se
+                        for (int i = 0; i < vect.length; i++)  usa en el cuerpo de la función.
+                        {
+                          sumaVector = sumaVector + vect[i];     Cuerpo de la función, o
+                                                                    código de la función.
+                        }                                             Entre llaves siempre.
+                        return sumaVector / vect.length;
+                      }
+                                                                                    Funciones- 10
+08   Funciones Avanzadas en Processing                                         ELISAVA GEDI
+
+
+
+
+Devolución de Resultado: notación
+     LA FUNCIÓN DEVUELVE
+     UN VALOR float al programa
+     que la llama.
+                      float mediaElementosVector (int [] vect)
+                      {                                        RECEPCIÓN DE PARÁMETRO
+                        float sumaVector = 0;                   El nombre entre paréntesis se
+                        for (int i = 0; i < vect.length; i++)  usa en el cuerpo de la función.
+                        {
+                          sumaVector = sumaVector + vect[i];
+                        }
+                        return sumaVector / vect.length;
+                      }
+                                                                                Funciones- 11
+08   Funciones Avanzadas en Processing                                                                ELISAVA GEDI
+
+
+
+                      Int [] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+                      int [] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+Orden de ejecución    int [] C = {-2, -3, -4, -1, -5, -56, -7};
+                      float mediaA, mediaB, mediaC;
+                      void setup()
+                      {
+                        mediaA = mediaElementosVector(A);                    Pasando el parámetro A
+                        println("La media de los elementos del vector A es: ", mediaA);
+
+                       mediaB = mediaElementosVector(B);             Pasando el parámetro B
+
+                       println("La media de los elementos del vector B es: ", mediaB);
+
+                       mediaC = mediaElementosVector(C);             Pasando el parámetro C
+
+                       println("La media de los elementos del vector C es: ", mediaC);
+                      }
+                      float mediaElementosVector (int [] vect)
+                      {
+                        float sumaVector = 0;
+                        for (int i = 0; i < vect.length; i++)
+                        {
+                          sumaVector = sumaVector + vect[i];
+                        }
+                        return sumaVector / vect.length;
+                      }
+                                                                                                       Funciones- 12
+08      Funciones Avanzadas en Processing                                              ELISAVA GEDI
+
+
+
+
+Conceptos fundamentales
+
+
+• Los tipos de datos que se pueden pasar como parámetros en una función son:
+  boolean, byte, char, int, float, String, boolean[], byte[], char[], int[], float[] o String[]
+
+• Los tipos de datos que puede devolver una función son:
+  boolean, byte, char, int, float, String, boolean[], byte[], char[], int[], float[] o String[]
+
+• Si la función que escribimos no devuelve nada se usa void en la cabecera de la
+  función.
+
+                                                                                         Funciones- 13
+ELISAVA Grados
+
+
+
+
+                 Gracias
+
+                               David Berga – dberga@elisava.net
+                           Anna del Corral - adcorral@elisava.net
+                             Pau Benazet – pbenazet@elisava.net
+

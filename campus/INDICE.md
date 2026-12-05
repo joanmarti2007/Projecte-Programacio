@@ -67,3 +67,8 @@ Origen: https://aula.elisava.net/course/view.php?id=3014
 | Tablero ajedrez | 02/11/2026 23:59 | Sin entregar | — | — |
 
 Foros Avisos y Anuncis: sin publicaciones. Los PDF están en .gitignore (solo en local).
+
+## Bloque 2 (segundo parcial)
+- `curso/Bloque2/`: ficheros de datos de los problemas (notes.csv, positions.txt, B5-matrices.txt, Foto.jpg) y la presentación del taller de vectores.
+- `curso/Bloque2/texto/`: texto extraído de los PDF del Bloque 2 (M6–M9, colecciones de problemas BII, plan docente y plan de trabajo, enunciados de los proyectos). Los PDF no se suben al repo.
+- `curso/Bloque2/estudio/`: página de estudio del parcial 2 (`programacion_parcial2.html`) y los scripts que la generan y comprueban el código con Processing.

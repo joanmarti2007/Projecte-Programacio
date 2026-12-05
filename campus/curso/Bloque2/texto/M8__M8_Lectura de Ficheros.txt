@@ -1,0 +1,195 @@
+Fundamentos de Programación
+1er Semestre
+
+Bloque 2. Algorítmica
+Tema 7. Lectura de Ficheros.
+        Entrada y salida de datos.
+                                       David Berga
+                                     Anna del Corral
+                                       Pau Benazet
+07   Lectura de Ficheros
+
+
+
+     Entrada y salida de datos
+          Lectura de Ficheros
+          Escritura de Ficheros
+          Leer datos de pantalla?
+          Cambio de estados
+
+
+
+                                    Funciones avanzadas - 2
+Lectura de Ficheros
+07    Lectura de Ficheros                                                 ELISAVA GEDI
+
+
+
+
+El objetivo es leer desde un programa escrito en Processing datos
+almacenados en un fichero.
+Nos vamos a centrar en leer ficheros que contienen texto, como por ejemplo el
+siguiente:
+
+
+
+
+                                                                    Lectura de ficheros - 5
+07    Lectura de Ficheros                                                ELISAVA GEDI
+
+
+
+
+En el fichero 01Salmon.txt tenemos 6 líneas de texto.
+En cada línea hay 6 datos escritos como texto y separados por tabuladores :
+
+
+
+
+                                                                   Lectura de ficheros - 6
+07     Lectura de Ficheros                                                  ELISAVA GEDI
+
+
+
+
+Proceso
+1. Abrir el fichero y crear un canal de lectura del fichero
+2. De dicho canal de lectura ir obteniendo las lineas de texto del fichero
+3. Transformar las lineas de texto en datos del tipo que deseamos
+4. Importante: Gestionar posibles excepciones (error dramático) en el acceso
+   a un fichero, usando un canal.
+
+
+
+
+                                                                      Lectura de ficheros - 7
+07       Lectura de Ficheros                                                    ELISAVA GEDI
+
+
+
+
+Abrir fichero y crear canal
+Sintáxis
+BufferedReader reader = createReader("positions.txt”);
+
+
+BufferedReader   Es un tipo de datos que actúa como canal de lectura de un fichero.
+createReader()   Es una función que crea un canal de lectura (tipo BufferedReader) que
+                 se puede usar para leer línea a línea el fichero indicado entre
+                 paréntesis.
+reader           Es la variable del programa que actúa de canal.
+                                                                          Lectura de ficheros - 8
+07    Lectura de Ficheros                                                        ELISAVA GEDI
+
+
+
+
+Obtener líneas de texto del fichero
+Sintáxis                           reader.readLine()    Es una función que permite leer
+                                                        una linea del fichero, a través del
+String line = reader.readLine();                        canal reader.
+  while (line != null)             line                 A line se le asigna la linea leída del
+                                                        fichero.
+  {                                null                 Indica línea vacía.
+    println(line);                 reader.close()       Es una función que cierra el canal
+    line = reader.readLine();                           reader.
+
+  }                                Mientras la line leída del fichero no sea null (vacía), se
+  reader.close();                  continúa leyendo del fichero e imprimiendo la line.
+                                   Cuando ya se lee una line vacía, se puede cerrar el
+                                   canal reader.
+                                                                           Lectura de ficheros - 9
+07         Lectura de Ficheros                                                             ELISAVA GEDI
+
+
+
+
+Transformar lineas de texto en datos del tipo deseado
+Sintáxis
+      String[] pieces = split(line, TAB);
+      String x = pieces[0];
+      int y = int(pieces[1]);
+
+split()   Es una función que parte el texto de line en partes que están separadas por un caracter
+          especial, en este caso por un tabulador (TAB) y los deja en las casillas de un array de Strings,
+          en este caso llamado pieces.
+
+En este código se parte line en pieces. La primera parte de line (en pieces[0]) es un String que se
+asigna a la variable x. La segunda parte de line (en pieces[1]) se debe interpretar como un entero y se
+                                                                                    Lectura de ficheros - 10
+asigna a la variable entera y.
+07       Lectura de Ficheros                                                  ELISAVA GEDI
+
+
+
+
+Gestionar excepciones en el acceso a un fichero
+Sintáxis
+try
+ {
+     line = reader.readLine();
+     while (line != null)           El código en lila se debe usar para gestionar
+     {                              posibles excepciones que se puedan producir
+        line = reader.readLine();
+                                    en el acceso a un fichero a través de un
+     }
+     reader.close();
+                                    canal. Estas excepciones se pueden producir
+                                    en las funciones subrayadas.
+ }
+ catch (IOException except)
+ {
+   except.printStackTrace();
+                                                                       Lectura de ficheros - 11
+ }
+                         void setup()
+
+07   Codigo definitivo   {
+                           BufferedReader reader = createReader("positions.txt");
+                           String line = null;
+                           try {
+                                 line = reader.readLine();
+                               while (line != null)
+                               {
+                                     String[] pieces = split(line, TAB);
+                                     String x = pieces[0];
+                                     int y = int(pieces[1]);
+                                     println(x +" "+ y);
+                                     line = reader.readLine();
+                               }
+                               reader.close();
+                           }
+                          catch (IOException except) {
+                                except.printStackTrace();
+                           }
+                                                               Lectura de ficheros - 12
+                         }
+07      Lectura de Ficheros                                 ELISAVA GEDI
+
+
+
+
+Tenemos el fichero “positions.txt” en el
+que hay 6 líneas de texto. En cada línea
+hay el nombre de una persona y su edad,
+separados por un tabulador.
+
+
+
+
+         En el programa leemos el fichero, línea a
+       línea. Conseguimos saber el nombre de la
+              persona (String) y su edad (entero).
+
+                                                     Lectura de ficheros - 13
+ELISAVA Grados
+
+
+
+
+                 Gracias
+
+                               David Berga – dberga@elisava.net
+                           Anna del Corral - adcorral@elisava.net
+                             Pau Benazet – pbenazet@elisava.net
+

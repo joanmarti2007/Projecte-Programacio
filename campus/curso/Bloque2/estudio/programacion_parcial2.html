@@ -1,0 +1,1529 @@
+<title>Programación Parcial 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE everyday: una mesa de estudio para un examen concreto
+   IDEA el editor de Processing (PDE): pestañas como las de un sketch, botón ▶, consola y sus colores de sintaxis
+   PICTURE el sketch de los coches (Car[] del Tema 7 PLUS) corriendo en una ventana del PDE junto a su código
+   COLOUR lienzo crema #f7f7f4, tinta cálida #26251e, naranja #f54e00 solo para acciones (DESIGN.md de Cursor); un tono por tema
+   TYPE Geist 400 con tracking negativo + JetBrains Mono para todo el código
+   LAYOUT portátil: título y cuenta atrás a la izquierda, la ventana del PDE a la derecha; móvil: título, ventana, botones */
+:root{color-scheme:light;
+  --bg:#f7f7f4;--bg2:#fafaf7;--card:#ffffff;--ink:#26251e;--body:#5a5852;--muted:#807d72;--line:#e6e5e0;--line2:#efeee8;--line3:#cfcdc4;
+  --acc:#f54e00;--acc2:#d04200;--on-acc:#ffffff;--acc-soft:#fde9df;
+  --ok:#1f8a65;--ok-soft:#dff1e8;--bad:#cf2d56;--bad-soft:#fbe4ea;--warn:#9a6400;--warn-soft:#f8efd9;
+  --ed:#ffffff;--ed-gut:#f3f2ed;--ed-ln:#a8a59b;--tk-type:#e2661a;--tk-kw:#33997e;--tk-fn:#006699;--tk-var:#d94a7a;--tk-str:#5f7a50;--tk-com:#7b796f;--tk-num:#26251e;
+  --con:#26251e;--con-ink:#ecebe4;
+  --t-fun:#dfa88f;--t-ret:#e3c46a;--t-est:#9fbbe0;--t-fic:#9fc9a2;--t-poo:#c08532;--t-bus:#b9b5a8;--t-vec:#e9b8a6;
+  --f-d:"Geist",system-ui,"Helvetica Neue",Arial,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-d);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--acc)}
+code,kbd{font-family:var(--f-m);font-size:.88em}
+p code,li code,td code,.box code,.q-stem code,.f-nota code{background:var(--line2);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;padding-block:2px}
+.brand .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 .78rem var(--f-m)}
+.brand span.sub{color:var(--muted);font-weight:400}
+.sync{margin-left:auto;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--line3)}
+.sync.on i{background:var(--ok)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin-top:4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;position:relative;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;padding:10px 12px 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:8px 8px 0 0;transition:color .15s,background-color .15s}
+nav.tabs a:hover{color:var(--ink);background:var(--line2)}
+nav.tabs a[aria-current="page"]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--card)}
+nav.tabs a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;background:var(--acc);border-radius:2px}
+nav.tabs .n{font:500 .7rem var(--f-m);background:var(--bad);color:var(--card);border-radius:999px;padding:0 6px}
+nav.tabs .n:empty{display:none}
+main{padding-block:28px 72px}
+section.view{display:none}
+section.view.on{display:block}
+/* botones */
+button,.btn{font:500 .94rem var(--f-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line3);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,background-color .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:active,.btn:active{transform:translateY(1px)}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button.pri:hover,.btn.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+button.chip{min-height:36px;padding:6px 12px;border-radius:999px;font-size:.86rem}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.lbl{font-size:.82rem;color:var(--muted);font-weight:500}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.ttag{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--tc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 70%,var(--card));border-radius:999px;padding:2px 10px}
+.ttag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.t-fun{--tc:var(--t-fun)}.t-ret{--tc:var(--t-ret)}.t-est{--tc:var(--t-est)}.t-fic{--tc:var(--t-fic)}.t-poo{--tc:var(--t-poo)}.t-bus{--tc:var(--t-bus)}.t-vec{--tc:var(--t-vec)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px;align-items:stretch}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.035em;line-height:1.04;margin:6px 0 14px}
+.hero .lead{color:var(--body);font-size:1.05rem;max-width:44ch;margin:0 0 22px}
+.count{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.count .big{font-size:clamp(4rem,10vw,6.2rem);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.count .when{color:var(--body)}
+.count .when b{display:block;color:var(--ink);font-weight:500}
+.date-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--muted)}
+input[type=date]{font:500 16px var(--f-m);color:var(--ink);background:var(--card);border:1px solid var(--line3);border-radius:8px;padding:6px 8px;min-height:40px}
+/* ventana del PDE */
+.pde{background:var(--ed);border:1px solid var(--line3);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.pde-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#26251e;color:#f7f7f4}
+.pde-bar .cb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;border:1.5px solid #807d72}
+.pde-bar .cb.run{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pde-bar .ttl{font:500 .85rem var(--f-m);opacity:.85;margin-left:4px}
+.pde-bar .ver{margin-left:auto;font:400 .75rem var(--f-m);opacity:.6}
+.pde-tabs{display:flex;gap:2px;padding:0 12px;background:var(--ed-gut);border-bottom:1px solid var(--line)}
+.pde-tabs span{font:500 .8rem var(--f-m);padding:8px 12px;color:var(--muted)}
+.pde-tabs span.on{color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom-color:var(--ed);border-radius:8px 8px 0 0;margin-bottom:-1px}
+.pde-body{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.pde-body .code{order:2;border:0;border-top:1px solid var(--line);border-radius:0;max-height:210px;overflow:auto;font-size:.76rem}
+.pde-cv{order:1;display:grid;place-items:center;background:var(--bg2);padding:14px;position:relative;min-height:200px}
+.pde-cv canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.pde-cv .still{position:absolute;inset:14px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+/* editor de código */
+.ed{margin:16px 0;background:var(--ed);border:1px solid var(--line3);border-radius:var(--r);overflow:hidden}
+.ed-h{background:var(--ed-gut);border-bottom:1px solid var(--line);padding:0 10px;display:flex}
+.ed-tab{font:500 .78rem var(--f-m);color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;padding:6px 11px;margin-top:6px;margin-bottom:-1px}
+pre.code{margin:0;padding:12px 0;overflow-x:auto;font:400 .82rem/1.6 var(--f-m);color:var(--tk-num);background:var(--ed);counter-reset:ln}
+pre.code code{font-size:inherit;display:block;min-width:max-content}
+pre.code .l{display:block;padding:0 16px 0 0;white-space:pre}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;padding-right:1em;margin-right:4px;text-align:right;color:var(--ed-ln);background:var(--ed-gut);user-select:none}
+.tk-type{color:var(--tk-type)}.tk-kw{color:var(--tk-kw)}.tk-fn{color:var(--tk-fn)}.tk-var{color:var(--tk-var)}.tk-str{color:var(--tk-str)}.tk-com{color:var(--tk-com);font-style:italic}
+.ed .run-btn{margin:0 12px 12px;min-height:40px;padding:8px 14px;background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ed-out{border-top:1px solid var(--line);background:var(--con);color:var(--con-ink);padding:8px 14px 10px}
+.ed-out span{font:500 .72rem var(--f-m);opacity:.6;display:block;margin-bottom:2px}
+.ed-out pre{margin:0;font:400 .82rem/1.5 var(--f-m);white-space:pre-wrap}
+.stage{border-top:1px solid var(--line);background:var(--bg2);padding:14px}
+.stage canvas{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px var(--line);touch-action:manipulation}
+.stage .console{margin:10px 0 0;background:var(--con);color:var(--con-ink);border-radius:8px;padding:8px 12px;font:400 .8rem/1.5 var(--f-m);min-height:2.4em;white-space:pre-wrap}
+.stage .console:empty::before{content:"Consola (vacía)";opacity:.5}
+.stage .note{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.stage .files{display:grid;gap:6px;margin-bottom:10px}
+.stage textarea{font:400 .82rem/1.5 var(--f-m);width:100%;min-height:120px;resize:vertical;border:1px solid var(--line3);border-radius:8px;padding:8px 10px;background:var(--ed);color:var(--ink);tab-size:12}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}
+.two>.ed{margin:12px 0}
+/* cajas */
+.box{border-radius:10px;padding:12px 16px;margin:14px 0}
+.box>b:first-child{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+.box p{margin:.3em 0}
+.box.easy{background:var(--acc-soft)}
+.box.easy>b:first-child{color:var(--acc2)}
+.box.warn{background:var(--warn-soft)}
+.box.warn>b:first-child{color:var(--warn)}
+.box.tip{background:var(--card);border:1px dashed var(--line3)}
+/* tablas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.hit{background:var(--acc-soft);font-weight:600}
+/* apuntes */
+.notes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:130px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--body);font-size:.92rem;padding:7px 10px;border-radius:8px}
+.toc a:hover{background:var(--line2);color:var(--ink)}
+.toc a.cur{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.toc a i{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+article.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(16px,4vw,44px) 36px}
+section.ap{padding-block:26px 30px;border-bottom:1px solid var(--line)}
+section.ap:last-child{border-bottom:0}
+section.ap>h2{margin:12px 0 6px}
+section.ap p,section.ap li{max-width:72ch;color:var(--body)}
+section.ap b{color:var(--ink);font-weight:600}
+.src{font-size:.82rem;color:var(--muted);margin-top:22px}
+.anat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.anat code{display:block;font-size:1rem;overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+.anat .a1{color:var(--tk-type);border-bottom:2px solid var(--tk-type)}.anat .a2{border-bottom:2px solid var(--ink)}.anat .a3{color:var(--tk-fn);border-bottom:2px solid var(--tk-fn)}.anat .a4{color:var(--muted);border-bottom:2px dashed var(--line3)}
+.anat ol{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.steps4{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.steps4 li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.steps4 li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 .78rem var(--f-m);margin-bottom:6px}
+figure.states{margin:16px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
+figure.states svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.st-box{fill:var(--card);stroke:var(--line3)}.st-sq{fill:#e5483a}.st-ci{fill:#3f74d9}.st-t{font:500 22px var(--f-m);fill:var(--ink)}
+.st-ar{fill:none;stroke:currentColor;stroke-width:1.6}.st-l{font:400 13px var(--f-d);fill:var(--body);text-anchor:middle}
+figure.minrun{margin:16px 0}
+figure.minrun figcaption{font-size:.84rem;color:var(--muted)}
+/* formulario */
+.f-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.f-tools input{font:400 16px var(--f-d);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);color:var(--ink);width:min(100%,320px)}
+.f-grid{columns:3 330px;column-gap:16px}
+.f-card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.f-card h3{font-size:1rem;font-weight:500;margin:0;padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.f-card pre.code{font-size:.76rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.f-nota{font-size:.84rem;color:var(--body);padding:8px 14px 12px;margin:0}
+/* test */
+.quiz{max-width:820px;margin:0 auto}
+.qbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.progress span{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,28px)}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.84rem;color:var(--muted)}
+.q-stem{font-size:clamp(1.12rem,2.3vw,1.32rem);letter-spacing:-.01em;line-height:1.35;margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:12px 14px;line-height:1.45}
+.opts button .k{font:500 .82rem var(--f-m);color:var(--muted);padding-top:2px}
+.opts button .tx{white-space:pre-wrap}
+.opts button .tx.mono{font:400 .86rem/1.5 var(--f-m)}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opts button:disabled{opacity:1;cursor:default}
+.expl{margin-top:14px;border-top:1px dashed var(--line3);padding-top:12px;color:var(--body)}
+.expl .v{font-weight:600}
+.expl .v.ok{color:var(--ok)}.expl .v.ko{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.keyhint{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (hover:none){.keyhint{display:none}}
+.stats{margin-top:22px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,160px) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);font-size:.92rem}
+.stat:last-child{border-bottom:0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--tc,var(--acc))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.confirm.on{display:flex}
+/* calendario */
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.day.past{opacity:.6}
+.day.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.exam .dd{color:var(--bg)}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .dd{font-size:1.5rem;letter-spacing:-.03em;line-height:1}
+.day .dw{font-size:.82rem;color:var(--muted)}
+.day.exam .dw{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.day h4{margin:0;font-size:.98rem;font-weight:500}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.task input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.task a{color:inherit}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.dates{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:16px}
+.drow{display:grid;grid-template-columns:minmax(118px,max-content) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line2);align-items:baseline}
+.drow:last-child{border-bottom:0}
+.drow .dt{font:500 1.02rem var(--f-d);letter-spacing:-.01em;white-space:nowrap}
+.drow .dt small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.drow p{margin:0;color:var(--body);font-size:.94rem}
+.drow.key{background:var(--acc-soft)}
+.pill{display:inline-block;font-size:.74rem;font-weight:500;border-radius:999px;padding:1px 8px;border:1px solid var(--line3);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* exámenes */
+.sim-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.sim-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:stretch;min-height:0;font-weight:400}
+.sim-card:hover{border-color:var(--ink)}
+.sim-card h3{margin:0;font-size:1.12rem}
+.sim-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--body)}
+.sim-head{position:sticky;top:118px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:10px 0 16px}
+.timer{font:500 1.3rem var(--f-m);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px clamp(16px,3vw,26px);margin-bottom:16px}
+.ex h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ex .pts{font:500 .86rem var(--f-m);color:var(--muted)}
+.ex p,.ex li{color:var(--body);max-width:76ch}
+.ex textarea.ans{width:100%;min-height:220px;font:400 .86rem/1.55 var(--f-m);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;background:var(--ed);color:var(--ink);resize:vertical;tab-size:2}
+.sol{border-top:1px dashed var(--line3);margin-top:14px;padding-top:6px}
+.crit{display:grid;gap:6px;margin:10px 0}
+.crit label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.crit input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.crit .p{margin-left:auto;font:500 .82rem var(--f-m);color:var(--muted);white-space:nowrap}
+.score{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.score .big{font-size:2.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding-block:22px 32px;font-size:.84rem;color:var(--muted)}
+footer ul{margin:6px 0;padding-left:18px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.pde{min-height:0}}
+@media (max-width:860px){.notes{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
+@media (max-width:640px){.brand span.sub{display:none}.sync span{display:none}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .stat{grid-template-columns:minmax(0,1fr) 70px max-content}.drow{grid-template-columns:1fr;gap:2px}.sim-head{top:112px}
+  table{font-size:13px}th,td{padding:7px 6px}.hero .row>.btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="mk" aria-hidden="true">P2</span>Fundamentos de Programación <span class="sub">· Parcial 2 · GEDI 1.º</span></div>
+    <div class="sync" id="sync" title="Dónde se guarda tu progreso"><i></i><span id="sync-t">Guardado en este navegador</span></div>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#apuntes">Apuntes</a>
+      <a href="#formulario">Formulario</a>
+      <a href="#test">Autoevaluación <span class="n" id="nfail"></span></a>
+      <a href="#examenes">Exámenes de prueba</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div>
+      <span class="lbl">Fundamentos de Programación · Bloque 2: Algorítmica</span>
+      <h1>Segundo parcial de Programación</h1>
+      <p class="lead">Funciones con parámetros y con retorno, cambio de estado, lectura de ficheros, objetos y búsquedas. Apuntes, formulario, 70 preguntas comprobadas en Processing y tres exámenes de prueba con solución.</p>
+      <div class="row">
+        <a class="btn pri" href="#calendario" id="cta-plan">Ver el plan de hoy</a>
+        <a class="btn" href="#examenes">Hacer un examen de prueba</a>
+      </div>
+      <div class="count" aria-live="polite">
+        <div class="big" id="cd-n">–</div>
+        <div class="when"><span id="cd-l">días para el parcial</span><b id="cd-d"></b></div>
+      </div>
+      <div class="date-edit"><label for="exam-date">Fecha del examen</label><input type="date" id="exam-date"><span id="date-note">Probable: el plan de trabajo lo pone en la sesión 14 y el lunes 14 es la última clase de lunes antes de Navidad. Confírmalo en clase.</span></div>
+    </div>
+    <div class="pde" aria-label="Sketch de ejemplo: un array de objetos Car">
+      <div class="pde-bar"><span class="cb run" aria-hidden="true">▶</span><span class="cb" aria-hidden="true">■</span><span class="ttl">coches</span><span class="ver">Processing · Java</span></div>
+      <div class="pde-tabs"><span class="on">coches</span><span>Car</span></div>
+      <div class="pde-body">
+        <pre class="code" id="hero-code"><code></code></pre>
+        <div class="pde-cv"><canvas id="hero-cv" width="640" height="330" aria-label="Seis coches moviéndose por la pantalla"></canvas><div class="still" id="hero-still">Cargando Processing.js…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card">
+      <span class="lbl">Qué entra</span>
+      <p class="small muted" style="margin:6px 0 10px">Bloque 2 del plan de trabajo (sesiones 7 a 10) y del plan docente.</p>
+      <div class="row" id="topics"></div>
+    </div>
+    <div class="card">
+      <span class="lbl">Cómo puede ser el examen</span>
+      <p style="margin:6px 0 0">El parcial 1 tuvo 4 ejercicios escritos (1,5 + 2,5 + 2,5 + 3,5 puntos): escribir código y decir qué sale. Los exámenes de prueba siguen ese formato con el Bloque 2: <b>funciones</b> (2), <b>estados</b> (2,5), <b>ficheros</b> (2,5) y <b>objetos</b> (3).</p>
+      <p class="small muted" style="margin:8px 0 0">El aula virtual no publica el formato del parcial 2: es una suposición a partir del primero.</p>
+    </div>
+    <div class="card">
+      <span class="lbl">Tu progreso</span>
+      <div id="home-prog" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="lbl">Lo que cuenta (plan docente)</span>
+    <div class="grid g3" style="margin-top:10px;gap:10px 24px">
+      <p style="margin:0"><b>Examen parcial: 20 %</b>, no recuperable. El plan docente habla de un único «examen parcial»; pregunta cómo reparten ese 20 % entre el parcial 1 y el 2.</p>
+      <p style="margin:0"><b>Mínimo un 4</b> en la media de los exámenes (parcial y final) para que se calcule la nota final.</p>
+      <p style="margin:0">Examen final 20 % y proyecto final 30 %, recuperables. El uso <b>no declarado</b> de IA en una actividad se considera plagio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDARIO ============ -->
+<section class="view" id="v-calendario">
+  <h2>Plan de estudio hasta el examen</h2>
+  <p class="muted" style="max-width:70ch">Un bloque por día desde hoy hasta la víspera del examen. Si cambia la fecha del parcial, ajústala en <a href="#inicio">Inicio</a> y el plan se reparte de nuevo. Marca cada tarea al acabarla.</p>
+  <div class="plan" id="plan"></div>
+  <h2 style="margin-top:40px">Fechas del curso</h2>
+  <div class="dates" id="dates"></div>
+  <p class="src">Fuentes: plan de trabajo de la asignatura (V2) y calendario académico de grados 2026-27 (campus.elisava.net). Las clases de Programación son los lunes; el plan solo numera las sesiones, así que las fechas de sesión son una deducción.</p>
+</section>
+
+<!-- ============ APUNTES ============ -->
+<section class="view" id="v-apuntes">
+  <div class="notes">
+    <nav class="toc" aria-label="Índice de los apuntes" id="toc"><a href="#ap-fun" data-sec="ap-fun" class="t-fun"><i></i>Funciones y paso de parámetros</a><a href="#ap-ret" data-sec="ap-ret" class="t-ret"><i></i>Funciones que devuelven un resultado</a><a href="#ap-est" data-sec="ap-est" class="t-est"><i></i>Cambio de estado y eventos</a><a href="#ap-fic" data-sec="ap-fic" class="t-fic"><i></i>Entrada y salida de datos</a><a href="#ap-poo" data-sec="ap-poo" class="t-poo"><i></i>Programación orientada a objetos</a><a href="#ap-bus" data-sec="ap-bus" class="t-bus"><i></i>Esquemas de búsqueda</a><a href="#ap-vec" data-sec="ap-vec" class="t-vec"><i></i>Para el Proyecto 2</a></nav>
+    <article class="doc"><section id="ap-fun" class="ap"><span class="ttag t-fun">Funciones</span><h2>Funciones y paso de parámetros</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Una función es un trozo de código con nombre que hace una tarea <b>cerrada y completa</b>. La escribes una vez y la llamas todas las veces que quieras, cada vez con datos distintos.</p></div>
+<p>Ya usas muchas: <code>size()</code>, <code>fill()</code>, <code>circle()</code>, <code>random()</code>… y <code>setup()</code> y <code>draw()</code>, que son funciones que escribes tú y Processing llama solo. Cuando en tu código hay una tarea que se repite o que se puede nombrar (calcular una media, dibujar una casa), escribe tu propia función.</p>
+<h3>Por qué: el ejemplo de M6</h3>
+<p>Hay que calcular la media de varios vectores. Sin funciones, el bucle de la suma se repite para cada vector. Con una función, se escribe una vez:</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">M6 · paso de parámetros</span></div><pre class="code"><code>int[] A = {22, -4, 23, 88, 54, 23, 98, -10, -2, 33, 232, 10};
+int[] B = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+float media;
+
+void setup() {
+  mediaElementosVector(A);   // llamada con el vector A
+  println(&quot;La media de A es: &quot;, media);
+  mediaElementosVector(B);   // la misma función, con B
+  println(&quot;La media de B es: &quot;, media);
+}
+
+void mediaElementosVector(int[] vect) {
+  float sumaVector = 0;
+  for (int i = 0; i &lt; vect.length; i++) {
+    sumaVector = sumaVector + vect[i];
+  }
+  media = sumaVector / vect.length;
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>La media de A es:  47.25
+La media de B es:  8.0</pre></div></figure>
+<h3>Las partes de una función</h3>
+<div class="anat" aria-label="Partes de la cabecera">
+  <code><span class="a1">void</span> <span class="a2">mediaElementosVector</span> <span class="a3">(int[] vect)</span> <span class="a4">{ … }</span></code>
+  <ol><li><b>Tipo de retorno</b>: qué devuelve. <code>void</code> = nada.</li><li><b>Nombre</b>: sin espacios ni símbolos raros.</li><li><b>Parámetros</b>: los datos que recibe, con su tipo, separados por comas. Pueden no ser ninguno: <code>()</code>.</li><li><b>Cuerpo</b>: el código, siempre entre llaves.</li></ol>
+</div>
+<h3>Llamar a una función: el orden de ejecución</h3>
+<p>Al llamarla, el programa salta al cuerpo de la función, lo ejecuta entero y vuelve justo después de la llamada. Por eso esto escribe A, B y C, en ese orden:</p>
+<figure class="ed "><pre class="code"><code>void setup() {
+  println(&quot;A&quot;);
+  saludo();        // salta a saludo() y vuelve
+  println(&quot;C&quot;);
+}
+
+void saludo() {
+  println(&quot;B&quot;);
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>A
+B
+C</pre></div></figure>
+<p>La función se escribe <b>fuera</b> de las demás, normalmente debajo de <code>draw()</code>. Nunca dentro de otra función.</p>
+<h3>Parámetros y argumentos</h3>
+<p>Los <b>parámetros</b> son los huecos de la cabecera; los <b>argumentos</b>, los valores de cada llamada. Se asignan <b>por orden</b> y tienen que coincidir en número y tipo: si solo existe <code>calcular(int a, int b)</code>, la llamada <code>calcular(7, 8, 9)</code> no compila.</p>
+<p>Se pueden pasar <code>boolean</code>, <code>byte</code>, <code>char</code>, <code>int</code>, <code>float</code>, <code>String</code> y arrays de todos ellos (<code>int[]</code>, <code>float[]</code>…).</p>
+<h3>Copia o el mismo array</h3>
+<div class="two">
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Un int: se copia</span></div><pre class="code"><code>int x = 10;
+
+void setup() {
+  cambiar(x);
+  println(x);      // 10
+}
+
+void cambiar(int x) {
+  x = x + 5;       // cambia la copia
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>10</pre></div></figure>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Un array: es el mismo</span></div><pre class="code"><code>int[] v = {1, 2, 3};
+
+void setup() {
+  doblar(v);
+  println(v[0]);   // 2
+}
+
+void doblar(int[] a) {
+  for (int i = 0; i &lt; a.length; i++) {
+    a[i] = a[i] * 2;
+  }
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>2</pre></div></figure>
+</div>
+<p>Un número que se pasa a una función es una <b>copia</b>: cambiarlo dentro no toca el original. Un array <b>no se copia</b>: la función trabaja sobre el mismo array, así que puede rellenarlo o cambiarlo (como <code>fillLists(listado1)</code> en el Tema 6 PLUS).</p>
+<h3>Ámbito: dónde existe cada variable</h3>
+<ul>
+<li><b>Global</b>: declarada fuera de todas las funciones (arriba del todo). Se ve desde cualquier sitio.</li>
+<li><b>Local</b>: declarada dentro de una función o de un bloque <code>{ }</code>. Solo existe ahí y desaparece al salir.</li>
+<li><b>Parámetro</b>: es una variable local más de la función.</li>
+</ul>
+<div class="box warn"><b>Cuidado</b><p>Una variable local que se llama igual que una global la <b>tapa</b> dentro de la función. Y si declaras <code>int total</code> dentro de <code>sumar()</code>, <code>println(total)</code> en <code>setup()</code> no compila: <code>total</code> no existe allí. Para sacar un resultado de una función, devuélvelo con <code>return</code>.</p></div>
+<h3>Sobrecarga: el mismo nombre, otros parámetros</h3>
+<p>Puede haber varias funciones con el mismo nombre si cambian el número o el tipo de los parámetros. Processing elige la que encaja con los argumentos de cada llamada. <code>fill()</code> es así: <code>fill(255)</code>, <code>fill(255, 0)</code>, <code>fill(255, 0, 0)</code>…</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Tema 6 PLUS, problema 6</span></div><pre class="code"><code>void setup() {
+  calcula(4, 5);         // 20
+  calcula(4, 7, 4, 5);   // 560
+  calcula(3, 8, 9);      // 216
+}
+
+void calcula(int a, int b) {
+  println(a * b);
+}
+void calcula(int a, int b, int c) {
+  calcula(a * b, c);
+}
+void calcula(int a, int b, int c, int d) {
+  calcula(a * b, c, d);
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>20
+560
+216</pre></div></figure>
+<p class="src">Fuente: M6 «Programación Funcional»; colección de problemas BII Funciones, 6.1 y 6.1 PLUS (con su solucionario).</p></section><section id="ap-ret" class="ap"><span class="ttag t-ret">Retorno</span><h2>Funciones que devuelven un resultado</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Una función puede <b>calcular un resultado y devolverlo</b> con <code>return</code>. La llamada se sustituye por ese valor, así que la puedes guardar en una variable, escribir o usar en un <code>if</code>.</p></div>
+<p>Muchas funciones de Processing devuelven algo: <code>random()</code> devuelve un float, <code>cos()</code> el coseno, <code>loadImage()</code> una imagen. En M7, la media deja de ir a una variable global y se devuelve:</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">M7 · retorno de resultado</span></div><pre class="code"><code>float mediaA, mediaB;
+
+void setup() {
+  mediaA = mediaElementosVector(A);   // la llamada «vale» la media
+  println(&quot;La media de A es: &quot;, mediaA);
+}
+
+float mediaElementosVector(int[] vect) {
+  float sumaVector = 0;
+  for (int i = 0; i &lt; vect.length; i++) {
+    sumaVector = sumaVector + vect[i];
+  }
+  return sumaVector / vect.length;   // devuelve un float
+}</code></pre></figure>
+<h3>Las reglas del return</h3>
+<ul>
+<li>El tipo de la cabecera dice qué devuelve: <code>float</code>, <code>int</code>, <code>boolean</code>, <code>String</code>, <code>int[]</code>… Si no devuelve nada, <code>void</code>.</li>
+<li><code>return valor;</code> devuelve el valor <b>y termina la función</b>: lo que haya detrás ya no se ejecuta.</li>
+<li>Si la cabecera no es <code>void</code>, <b>todos los caminos</b> tienen que acabar en un <code>return</code>. Si no, no compila.</li>
+<li>Se pueden devolver los mismos tipos que se pueden pasar, arrays incluidos.</li>
+</ul>
+<h3>Ejemplos de la colección</h3>
+<div class="two">
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Tema 6 PLUS, problema 9</span></div><pre class="code"><code>float cuatro_porciento(float n) {
+  return 0.04 * n;
+}
+
+void setup() {
+  float numero = cuatro_porciento(100.0);
+  println(&quot;El 4% es: &quot; + numero);
+  println(&quot;El 4% es: &quot; + cuatro_porciento(200.0));
+  println(&quot;El 4% es: &quot; + cuatro_porciento(numero));
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>El 4% es: 4.0
+El 4% es: 8.0
+El 4% es: 0.16</pre></div></figure>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Tema 6, problema 9</span></div><pre class="code"><code>boolean dimeSiAprueba(float nC, float nEF, float npF) {
+  float media = (nC + nEF + npF) / 3;
+  float notaFinal = 0.35 * nC + 0.25 * nEF + 0.4 * npF;
+  return nEF &gt;= 5 &amp;&amp; media &gt; 3.6 &amp;&amp; notaFinal &gt; 5;
+}
+
+void setup() {
+  if (dimeSiAprueba(5, 6, 3)) {
+    println(&quot;Alumno Aprobado&quot;);
+  } else {
+    println(&quot;Alumno Suspendido&quot;);
+  }
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>Alumno Suspendido</pre></div></figure>
+</div>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Devolver un array</span></div><pre class="code"><code>int[] cuadrados(int n) {
+  int[] l = new int[n];
+  for (int i = 0; i &lt; n; i++) {
+    l[i] = i * i;
+  }
+  return l;                 // una función puede devolver un array
+}
+
+void setup() {
+  int[] c = cuadrados(4);   // {0, 1, 4, 9}
+  println(c[3]);
+}</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>9</pre></div></figure>
+<h3>Sobrecarga con retorno</h3>
+<p>En el problema 10 del Tema 6 PLUS hay dos funciones <code>volumen</code>: una con un parámetro (cubo) y otra con tres (ortoedro). Lo que distingue a las dos es la lista de parámetros. Si solo cambiara el tipo de retorno, sería un error: Processing no sabría cuál usar.</p>
+<p>Una variable y una función pueden llamarse igual (<code>esPrimo = esPrimo(numeros[i]);</code>): la función se distingue por los paréntesis. Se puede, pero mejor no hacerlo.</p>
+<div class="box warn"><b>La trampa de la división entera</b><p>Si <code>s</code> es <code>int</code>, <code>return s / v.length;</code> divide entre enteros <b>antes</b> de convertir a float: con {1, 2} devuelve 1.0, no 1.5. Declara la suma como <code>float</code>.</p></div>
+<p class="src">Fuente: M7 «Programación Funcional Avanzada»; colección BII Funciones, 6.2 y 6.2 PLUS.</p></section><section id="ap-est" class="ap"><span class="ttag t-est">Estados y eventos</span><h2>Cambio de estado y eventos</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Un <b>estado</b> es una variable que recuerda en qué «pantalla» o modo está el programa. <code>draw()</code> dibuja según su valor y los <b>eventos</b> (un clic, una tecla, el tiempo) lo cambian. Pasar de un estado a otro es una <b>transición</b>.</p></div>
+<figure class="states" aria-label="Diagrama de estados del ejemplo">
+<svg viewBox="0 0 560 170" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="40" y="45" width="150" height="80" rx="14" class="st-box"/><rect x="88" y="66" width="38" height="38" class="st-sq"/><text x="150" y="91" class="st-t">0</text>
+<rect x="370" y="45" width="150" height="80" rx="14" class="st-box"/><circle cx="423" cy="85" r="20" class="st-ci"/><text x="478" y="91" class="st-t">1</text>
+<path d="M195 70 C 260 30, 300 30, 365 70" class="st-ar" marker-end="url(#ah)"/><text x="280" y="34" class="st-l">clic en el cuadrado</text>
+<path d="M365 100 C 300 140, 260 140, 195 100" class="st-ar" marker-end="url(#ah)"/><text x="280" y="152" class="st-l">clic en el círculo · tecla R</text>
+</svg></figure>
+<h3>La plantilla</h3>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Estados con if / else if</span></div><pre class="code"><code>int estado = 0;
+
+void draw() {
+  background(255);          // borra el estado anterior
+  if (estado == 0) {
+    pantalla0();
+  } else if (estado == 1) {
+    pantalla1();
+  }
+}
+
+void mousePressed() {       // Processing la llama en cada clic
+  if (estado == 0) {
+    estado = 1;
+  } else {
+    estado = 0;
+  }
+}</code></pre></figure>
+<h3>Los eventos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Evento o variable</th><th>Qué es</th></tr></thead>
+<tbody>
+<tr><td><code>void mousePressed()</code></td><td>Función que Processing ejecuta <b>una vez</b> al pulsar un botón del ratón.</td></tr>
+<tr><td><code>void mouseClicked()</code></td><td>Una vez al pulsar y soltar (un clic completo).</td></tr>
+<tr><td><code>void keyPressed()</code></td><td>Una vez al pulsar una tecla. La tecla está en <code>key</code>.</td></tr>
+<tr><td><code>mousePressed</code></td><td>Variable <code>boolean</code>: <code>true</code> <b>mientras</b> el botón está pulsado. Se consulta en <code>draw()</code>.</td></tr>
+<tr><td><code>mouseX</code>, <code>mouseY</code></td><td>Posición del ratón.</td></tr>
+<tr><td><code>key</code>, <code>keyCode</code></td><td>La última tecla (<code>char</code>, con comillas simples: <code>'b'</code>). <code>keyCode</code> para las flechas: <code>UP</code>, <code>DOWN</code>…</td></tr>
+<tr><td><code>millis()</code></td><td>Milisegundos desde que empezó el programa: para transiciones por tiempo.</td></tr>
+</tbody></table></div>
+<h3>¿Ha hecho clic dentro de la figura?</h3>
+<div class="two">
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Dentro de un rectángulo</span></div><pre class="code"><code>// rect(x, y, w, h): (x, y) es la esquina
+if (mouseX &gt; x &amp;&amp; mouseX &lt; x + w &amp;&amp;
+    mouseY &gt; y &amp;&amp; mouseY &lt; y + h) {
+  estado = 1;
+}</code></pre></figure>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Dentro de un círculo</span></div><pre class="code"><code>// circle(cx, cy, d): (cx, cy) es el centro
+if (dist(mouseX, mouseY, cx, cy) &lt; d / 2) {
+  estado = 0;
+}</code></pre></figure>
+</div>
+<p>El solucionario del Tema 6 PLUS usa para la elipse la caja que la rodea (<code>posXEllipse - wEllipse/2</code>…). Con <code>dist()</code> es exacto y más corto.</p>
+<h3>Pruébalo: cuadrado y círculo</h3>
+<p>Es la solución del ejercicio 2 del examen de prueba 1. Ejecútalo, haz clic en las figuras y pulsa R.</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">estados</span></div><pre class="code"><code>int estado = 0;
+
+void setup() {
+  size(400, 400);
+  noStroke();
+}
+
+void draw() {
+  background(255);
+  if (estado == 0) {
+    pantalla0();
+  } else if (estado == 1) {
+    pantalla1();
+  }
+}
+
+void pantalla0() {
+  fill(255, 0, 0);
+  rect(150, 150, 100, 100);
+}
+
+void pantalla1() {
+  fill(0, 0, 255);
+  circle(200, 200, 100);
+}
+
+void mousePressed() {
+  if (estado == 0) {
+    // dentro del cuadrado: entre los dos lados en x y en y
+    if (mouseX &gt; 150 &amp;&amp; mouseX &lt; 250 &amp;&amp; mouseY &gt; 150 &amp;&amp; mouseY &lt; 250) {
+      estado = 1;
+    }
+  } else if (estado == 1) {
+    // dentro del círculo: distancia al centro menor que el radio
+    if (dist(mouseX, mouseY, 200, 200) &lt; 50) {
+      estado = 0;
+    }
+  }
+}
+
+void keyPressed() {
+  if (key == &#x27;r&#x27; || key == &#x27;R&#x27;) {
+    estado = 0;
+  }
+}</code></pre><button class="run-btn" type="button" data-run="estados"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="estados" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<h3>Más de dos estados</h3>
+<p>Cada estado nuevo necesita su rama en <code>draw()</code> y una transición de entrada y otra de salida. Para recorrerlos en ciclo: <code>estado = estado + 1; if (estado > 2) estado = 0;</code>. Prueba el semáforo con la barra espaciadora:</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">semaforo</span></div><pre class="code"><code>int estado = 0;   // 0 verde, 1 ámbar, 2 rojo
+
+void setup() {
+  size(200, 500);
+  noStroke();
+}
+
+void draw() {
+  background(30);
+  dibujarLuz(100, color(0, 200, 0), estado == 0);
+  dibujarLuz(250, color(255, 170, 0), estado == 1);
+  dibujarLuz(400, color(220, 0, 0), estado == 2);
+}
+
+void dibujarLuz(float y, color c, boolean encendida) {
+  if (encendida) {
+    fill(c);
+  } else {
+    fill(70);
+  }
+  circle(100, y, 120);
+}
+
+void keyPressed() {
+  if (key == &#x27; &#x27;) {
+    estado = estado + 1;
+    if (estado &gt; 2) {
+      estado = 0;
+    }
+  }
+}
+
+void mousePressed() {
+  if (estado == 2 &amp;&amp; dist(mouseX, mouseY, 100, 400) &lt; 60) {
+    estado = 0;
+  }
+}</code></pre><button class="run-btn" type="button" data-run="semaforo"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="semaforo" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<div class="box warn"><b>Cuidado</b><p><code>=</code> asigna y <code>==</code> compara. <code>key</code> es un <code>char</code>: <code>key == 'b'</code>, nunca <code>"b"</code>. Para «la b o la B» va <code>||</code>, no <code>&&</code>. Y para cambiar de estado con un clic, usa la función <code>mousePressed()</code>, no la variable: un clic dura varios frames y el estado cambiaría varias veces.</p></div>
+<p class="src">Fuente: colección BII Funciones, 6.3 Cambio de estado y 6.3 PLUS (problemas 11–14 y 13 PLUS); plan de trabajo, sesión 8.</p></section><section id="ap-fic" class="ap"><span class="ttag t-fic">Ficheros</span><h2>Entrada y salida de datos: ficheros</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Leer un fichero de texto es abrir un canal, sacar las líneas una a una, partir cada línea en trozos con <code>split()</code> y convertir los trozos en números con <code>int()</code> o <code>float()</code>.</p></div>
+<ol class="steps4">
+<li><b>Abrir</b> el fichero y crear un canal: <code>createReader()</code>.</li>
+<li><b>Leer</b> las líneas por el canal: <code>readLine()</code>, hasta que dé <code>null</code>.</li>
+<li><b>Transformar</b> cada línea en datos: <code>split()</code> y conversión.</li>
+<li><b>Gestionar los errores</b> con <code>try</code> / <code>catch</code>, porque leer puede fallar.</li>
+</ol>
+<h3>El código definitivo de M8</h3>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">M8 · lectura de ficheros</span></div><pre class="code"><code>void setup() {
+  BufferedReader reader = createReader(&quot;positions.txt&quot;);
+  String line = null;
+  try {
+    line = reader.readLine();
+    while (line != null) {
+      String[] pieces = split(line, TAB);
+      String x = pieces[0];
+      int y = int(pieces[1]);
+      println(x + &quot; &quot; + y);
+      line = reader.readLine();   // sin esto, el bucle no acaba
+    }
+    reader.close();
+  }
+  catch (IOException except) {
+    except.printStackTrace();
+  }
+}</code></pre></figure>
+<ul>
+<li><code>BufferedReader</code> es el tipo del canal; <code>createReader("nombre")</code> lo crea.</li>
+<li><code>reader.readLine()</code> devuelve la siguiente línea como <code>String</code>, o <code>null</code> cuando ya no quedan.</li>
+<li><code>split(line, TAB)</code> parte la línea por los tabuladores y deja los trozos en un <code>String[]</code>. Para un CSV, <code>split(line, ',')</code>.</li>
+<li>Los trozos son texto: <code>int(pieces[1])</code> o <code>float(pieces[1])</code> para usarlos como números.</li>
+<li><code>readLine()</code> y <code>close()</code> pueden lanzar una <code>IOException</code> (el fichero no está, el nombre está mal…). Por eso van dentro de <code>try</code> y el error se recoge en <code>catch</code>.</li>
+</ul>
+<div class="box tip"><b>Dónde va el fichero</b><p>En la carpeta <b>data</b> del sketch (o en la propia carpeta del sketch). Con <b>Sketch → Añadir archivo…</b>, Processing crea <code>data</code> y lo copia dentro.</p></div>
+<h3>Con loadStrings(): todo de golpe</h3>
+<p><code>loadStrings()</code> carga el fichero entero en un <code>String[]</code>, una línea por casilla. Es más corto y no pide <code>try</code> / <code>catch</code>; va bien para ficheros pequeños. <code>BufferedReader</code> lee de una línea en una: sirve para ficheros grandes o para leer poco a poco, como en el problema 17.</p>
+<p>Esta es la solución del ejercicio 3 del examen de prueba 2. Puedes editar el fichero de datos antes de ejecutar:</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">puntos</span></div><pre class="code"><code>void setup() {
+  size(420, 420);
+  background(255);
+  String[] lineas = loadStrings(&quot;puntos.txt&quot;);
+  int maxX = -1;
+  int posMax = -1;
+  float xAnt = 0, yAnt = 0;
+  for (int i = 0; i &lt; lineas.length; i++) {
+    String[] p = split(lineas[i], TAB);
+    int x = int(p[0]);
+    int y = int(p[1]);
+    fill(0);
+    circle(x, y, 10);
+    if (i &gt; 0) {
+      line(xAnt, yAnt, x, y);   // une con el punto anterior
+    }
+    xAnt = x;
+    yAnt = y;
+    if (x &gt; maxX) {
+      maxX = x;
+      posMax = i;
+    }
+  }
+  println(&quot;x máxima: &quot; + maxX + &quot; (posición &quot; + posMax + &quot;)&quot;);
+}</code></pre><button class="run-btn" type="button" data-run="puntos"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="puntos" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<h3>Una línea en cada frame (problema 17)</h3>
+<p>Si el canal es global, <code>draw()</code> puede leer una línea por frame. Cuando <code>readLine()</code> da <code>null</code>, <code>noLoop()</code> para el bucle: ya no hay nada más que leer.</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">temperaturas</span></div><pre class="code"><code>BufferedReader reader;
+String line;
+int dia = 0;
+float sumaMax = 0;
+int mayorAmplitud = -1;
+String diaMayor = &quot;&quot;;
+
+void setup() {
+  size(420, 300);
+  background(255);
+  reader = createReader(&quot;temperaturas.txt&quot;);
+}
+
+void draw() {
+  try {
+    line = reader.readLine();
+  } catch (IOException e) {
+    e.printStackTrace();
+    line = null;
+  }
+  if (line == null) {
+    println(&quot;Media de las máximas: &quot; + sumaMax / dia);
+    println(&quot;Mayor amplitud: &quot; + diaMayor + &quot; (&quot; + mayorAmplitud + &quot;)&quot;);
+    noLoop();                    // el fichero se ha acabado
+  } else {
+    String[] p = split(line, TAB);
+    int tMin = int(p[1]);
+    int tMax = int(p[2]);
+    fill(255, 120, 0);
+    rect(20 + dia * 55, height - tMax * 12, 40, tMax * 12);
+    sumaMax = sumaMax + tMax;
+    if (tMax - tMin &gt; mayorAmplitud) {
+      mayorAmplitud = tMax - tMin;
+      diaMayor = p[0];
+    }
+    dia++;
+  }
+}</code></pre><button class="run-btn" type="button" data-run="temperaturas"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="temperaturas" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<h3>Los ficheros del campus</h3>
+<div class="tbl"><table>
+<thead><tr><th>Fichero</th><th>Formato</th><th>Cómo leerlo</th></tr></thead>
+<tbody>
+<tr><td><code>positions.txt</code></td><td>Dos números por línea separados por un tabulador (x e y)</td><td><code>split(line, TAB)</code> e <code>int()</code></td></tr>
+<tr><td><code>notes.csv</code></td><td>Cabecera <code>Noms:,Nota P1,…</code> y en cada línea un nombre y 5 notas, con comas</td><td>Saltar la cabecera, <code>split(line, ',')</code> y <code>float()</code></td></tr>
+<tr><td><code>B5-matrices.txt</code></td><td>Declaraciones <code>int[][] rojos = {…}</code>, <code>verdes</code> y <code>azules</code></td><td>No se lee: se copia en el código (problema 4 del Tema 6)</td></tr>
+<tr><td><code>Foto.jpg</code></td><td>Una imagen</td><td><code>loadImage()</code> y <code>get(x, y)</code></td></tr>
+</tbody></table></div>
+<h3>Escribir un fichero</h3>
+<p>M8 nombra la escritura en el índice pero no tiene diapositivas; es la forma de la referencia de Processing:</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Escritura (referencia de Processing)</span></div><pre class="code"><code>PrintWriter output = createWriter(&quot;salida.txt&quot;);
+output.println(&quot;Joan\t7.5&quot;);
+output.flush();   // vacía lo pendiente al disco
+output.close();   // cierra el fichero</code></pre></figure>
+<h3>Imágenes: PImage (Tema 6 PLUS, problema 15)</h3>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Contar píxeles de un color</span></div><pre class="code"><code>PImage foto;
+final static color RED = #FF0000;   // final: no se puede cambiar
+
+void setup() {
+  size(200, 200);
+  foto = loadImage(&quot;Foto.png&quot;);     // también va en data
+}
+
+void draw() {
+  int contaR = 0;
+  image(foto, 0, 0);
+  for (int j = 0; j &lt; foto.height; j++) {
+    for (int i = 0; i &lt; foto.width; i++) {
+      color c = foto.get(i, j);     // color del píxel (i, j)
+      if (c == RED) {
+        contaR++;
+      }
+    }
+  }
+  println(&quot;Píxeles rojos: &quot; + contaR);
+}</code></pre></figure>
+<div class="box warn"><b>Cuidado</b><p>Olvidar <code>line = reader.readLine();</code> al final del <code>while</code> deja el programa colgado. <code>int y = pieces[1];</code> no compila: hay que convertir. Y si el fichero tiene cabecera, <code>float("Nota P1")</code> da <code>NaN</code>: sáltala.</p></div>
+<p class="src">Fuente: M8 «Lectura de Ficheros. Entrada y salida de datos»; colección BII Funciones, 6.4 (problemas 15–18) y 6.4 PLUS; ficheros positions.txt, notes.csv, B5-matrices.txt y Foto del aula virtual.</p></section><section id="ap-poo" class="ap"><span class="ttag t-poo">Objetos</span><h2>Programación orientada a objetos</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Una <b>clase</b> es un molde que junta unos datos (atributos) y unas acciones (métodos). Cada <b>objeto</b> que creas con <code>new</code> es un ejemplar con sus propios valores. Tres coches son tres objetos de la clase <code>Car</code>.</p></div>
+<p>El ejemplo de M9: queremos tres coches rojos que se mueven en horizontal. Cada coche tiene un color, una posición x e y y una velocidad (sus <b>características</b>) y se puede crear, desplazar y dibujar (sus <b>acciones</b>).</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">M9 · la clase Car</span></div><pre class="code"><code>class Car {
+  color cColor;          // atributos: los datos de cada coche
+  float xpos;
+  float ypos;
+  float speed;
+
+  Car() {                // constructor: se ejecuta con new
+    cColor = color(255, 0, 0);
+    xpos = 0;
+    ypos = random(20, height - 20);
+    speed = random(1, 3);
+  }
+
+  void drive() {         // métodos: las acciones
+    xpos += speed;
+    if (xpos &gt; width) xpos = 0;
+  }
+
+  void display() {
+    rectMode(CENTER);
+    fill(cColor);
+    rect(xpos, ypos, 20, 10);
+  }
+}</code></pre></figure>
+<h3>Declarar, crear y usar</h3>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">M9 · setup() y draw()</span></div><pre class="code"><code>Car myCar1, myCar2, myCar3;   // declarar: aún no hay coches
+
+void setup() {
+  size(300, 150);
+  myCar1 = new Car();           // crear: llama al constructor
+  myCar2 = new Car();
+  myCar3 = new Car();
+}
+
+void draw() {
+  background(255);
+  myCar1.drive();               // usar: objeto, punto, método
+  myCar1.display();
+  myCar2.drive();
+  myCar2.display();
+  myCar3.drive();
+  myCar3.display();
+}</code></pre></figure>
+<h3>El constructor</h3>
+<ul>
+<li>Se llama <b>igual que la clase</b> y <b>no tiene tipo</b> de retorno (ni <code>void</code>).</li>
+<li>Se ejecuta al hacer <code>new</code> y sirve para dar los valores iniciales.</li>
+<li>Puede recibir parámetros, y puede haber <b>varios</b> si cambian los parámetros (sobrecarga, como con las funciones).</li>
+</ul>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Tema 7 PLUS · dos constructores</span></div><pre class="code"><code>Car(color tempC, float tempXpos, float tempYpos, float tempXspeed) {
+  c = tempC;
+  xpos = tempXpos;
+  ypos = tempYpos;
+  xspeed = tempXspeed;
+}
+
+Car(float tempXpos, float tempYpos, float tempXspeed) {   // sin color
+  c = color(random(255), random(255), random(255));
+  xpos = tempXpos;
+  ypos = tempYpos;
+  xspeed = tempXspeed;
+}
+
+// myCar1 = new Car(color(255, 0, 0), 0, 100, 2);   usa el primero
+// myCar4 = new Car(0, 150, 1);                     usa el segundo</code></pre></figure>
+<h3>Arrays de objetos</h3>
+<p>Para muchos objetos, un array. Ojo: <code>new Car[N]</code> crea las casillas, <b>vacías</b>; cada coche se crea con su propio <code>new</code>. Si falta, el programa falla con <code>NullPointerException</code>.</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">coches</span></div><pre class="code"><code>Car[] myCars;
+int N = 12;
+
+void setup() {
+  size(600, 300);
+  myCars = new Car[N];               // N casillas vacías
+  for (int i = 0; i &lt; N; i++) {
+    myCars[i] = new Car(0, i * 25 + 12, random(1, 4));   // un new por coche
+  }
+}
+
+void draw() {
+  background(255);
+  for (int i = 0; i &lt; N; i++) {
+    myCars[i].drive();
+    myCars[i].display();
+  }
+}
+
+class Car {
+  color c;
+  float xpos;
+  float ypos;
+  float xspeed;
+
+  Car(float tempXpos, float tempYpos, float tempXspeed) {
+    c = color(random(255), random(255), random(255));
+    xpos = tempXpos;
+    ypos = tempYpos;
+    xspeed = tempXspeed;
+  }
+
+  void display() {
+    stroke(0);
+    fill(c);
+    rectMode(CENTER);
+    rect(xpos, ypos, 20, 10);
+  }
+
+  void drive() {
+    xpos = xpos + xspeed;
+    if (xpos &gt; width) {
+      xpos = 0;
+    }
+  }
+}</code></pre><button class="run-btn" type="button" data-run="coches_poo"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="coches_poo" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<h3>Getters, setters, private y static</h3>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Encapsular los datos</span></div><pre class="code"><code>class Coche {
+  private float velocidad;   // private: solo se usa dentro de la clase
+
+  float getVelocidad() {     // getter: leer desde fuera
+    return velocidad;
+  }
+
+  void setVelocidad(float v) {   // setter: cambiar desde fuera, con control
+    if (v &gt;= -5 &amp;&amp; v &lt;= 5) {
+      velocidad = v;
+    }
+  }
+}</code></pre></figure>
+<ul>
+<li><b>Getter y setter</b>: funciones para leer y cambiar un atributo desde fuera. El setter puede comprobar el valor antes de aceptarlo.</li>
+<li><b>private</b>: el atributo o el método solo se puede usar desde dentro de la clase.</li>
+<li><b>static</b>: la variable la comparten todos los objetos de la clase; si uno la cambia, cambia para todos.</li>
+<li><b>final</b>: no se puede cambiar (una constante).</li>
+</ul>
+<h3>Las clases de la colección</h3>
+<p><b>perseguidor</b> (problema 7): en cada frame avanza <code>distancia / vx</code> hacia el ratón, siempre en línea recta y frenando al acercarse («tortuga de Zenón»). <b>Walker</b> (problema 8): un paseo aleatorio; con <code>random(100) &gt;= 50</code> decide izquierda o derecha y arriba o abajo, y <code>constrain()</code> lo mantiene en la ventana.</p>
+<p>Y una clase con un método que devuelve un resultado, del ejercicio 4 del examen de prueba 1 (haz clic sobre las burbujas):</p>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">burbujas</span></div><pre class="code"><code>Burbuja[] burbujas = new Burbuja[20];
+
+void setup() {
+  size(400, 400);
+  for (int i = 0; i &lt; burbujas.length; i++) {
+    burbujas[i] = new Burbuja(random(width), random(height), random(20, 60));
+  }
+}
+
+void draw() {
+  background(255);
+  for (int i = 0; i &lt; burbujas.length; i++) {
+    burbujas[i].subir();
+    burbujas[i].mostrar();
+  }
+}
+
+void mousePressed() {
+  int cuantas = 0;
+  for (int i = 0; i &lt; burbujas.length; i++) {
+    if (burbujas[i].contiene(mouseX, mouseY)) {
+      cuantas++;
+    }
+  }
+  println(&quot;Burbujas bajo el ratón: &quot; + cuantas);
+}
+
+class Burbuja {
+  float x, y, diametro, velocidad;
+
+  Burbuja(float x_, float y_, float d_) {
+    x = x_;
+    y = y_;
+    diametro = d_;
+    velocidad = random(1, 3);
+  }
+
+  void subir() {
+    y = y - velocidad;
+    if (y &lt; -diametro / 2) {        // ha salido por arriba
+      y = height + diametro / 2;    // vuelve a entrar por abajo
+    }
+  }
+
+  void mostrar() {
+    stroke(0, 100, 200);
+    fill(0, 150, 255, 80);
+    circle(x, y, diametro);
+  }
+
+  boolean contiene(float px, float py) {
+    return dist(px, py, x, y) &lt; diametro / 2;
+  }
+
+  float getDiametro() {
+    return diametro;
+  }
+}</code></pre><button class="run-btn" type="button" data-run="burbujas"><span aria-hidden="true">▶</span> Ejecutar</button><div class="stage" data-stage="burbujas" hidden><canvas></canvas><pre class="console" aria-live="polite"></pre></div></figure>
+<div class="box warn"><b>Cuidado</b><p>Declarar no es crear: <code>Car myCar1;</code> sin <code>new</code> deja la variable vacía. Los métodos se llaman sobre un objeto (<code>coches[i].drive()</code>), no sobre la clase ni sobre el array. El nombre de la clase, con mayúscula.</p></div>
+<p class="src">Fuente: M9 «Programación Orientada a Objetos»; colección BII Objetos (problemas 1–8 y Tema 7 PLUS); plan de trabajo, sesiones 9 y 10.</p></section><section id="ap-bus" class="ap"><span class="ttag t-bus">Búsqueda</span><h2>Esquemas de búsqueda</h2>
+<div class="box easy"><b>En pocas palabras</b><p>Buscar en un array es recorrerlo <b>una sola vez</b> guardando «lo mejor hasta ahora»: el valor más pequeño, su posición, cuántos cumplen algo… El plan docente lo llama <i>esquemas de búsqueda</i>.</p></div>
+<figure class="minrun" aria-label="Búsqueda de la distancia mínima"><div class="tbl"><table>
+<thead><tr><th>comida</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><td>distancia</td><td>230</td><td>85</td><td>140</td><td class="hit">60</td><td>300</td><td>95</td></tr>
+<tr><td>la menor hasta ahora</td><td>230</td><td>85</td><td>85</td><td class="hit">60</td><td>60</td><td>60</td></tr></tbody></table></div>
+<figcaption>La comida más cercana es la 3. Ejemplo de la presentación del taller 1 del Proyecto 2.</figcaption></figure>
+<div class="two">
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Mínimo y su posición</span></div><pre class="code"><code>int[] v = {30, -5, 21, -2, 30, 22, 1, 4, -20};
+int minimo = v[0];     // empieza con un valor del array
+int posMin = 0;
+for (int i = 1; i &lt; v.length; i++) {
+  if (v[i] &lt; minimo) {
+    minimo = v[i];
+    posMin = i;        // y dónde está
+  }
+}
+println(minimo + &quot; en la posición &quot; + posMin);</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>-20 en la posición 8</pre></div></figure>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Buscar un valor</span></div><pre class="code"><code>int[] v = {4, 8, 15, 16, 23, 42};
+int pos = -1;          // -1 = no encontrado
+for (int i = 0; i &lt; v.length; i++) {
+  if (v[i] == 16) {
+    pos = i;
+  }
+}
+println(pos);</code></pre><div class="ed-out"><span>Consola (Processing 4)</span><pre>3</pre></div></figure>
+</div>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">El objeto más cercano (método de una clase)</span></div><pre class="code"><code>int masCercana(Comida[] cs) {
+  int mejor = 0;
+  float record = dist(x, y, cs[0].x, cs[0].y);
+  for (int i = 1; i &lt; cs.length; i++) {
+    float d = dist(x, y, cs[i].x, cs[i].y);
+    if (d &lt; record) {     // más cerca que el récord: nuevo récord
+      record = d;
+      mejor = i;
+    }
+  }
+  return mejor;           // la posición, no la distancia
+}</code></pre></figure>
+<div class="box warn"><b>Cuidado</b><p>No empieces el mínimo en 0: si todos los valores son positivos, ninguno lo mejora. Empieza con <code>v[0]</code> o con un número enorme. Si te piden «cuál», guarda la <b>posición</b> además del valor.</p></div>
+<p class="src">Fuente: plan docente (Bloque II, «Esquemas de búsqueda»); colección BII Funciones, problema 5; presentación «Taller 1: vectores» del Proyecto 2.</p></section><section id="ap-vec" class="ap"><span class="ttag t-vec">PVector</span><h2>Para el Proyecto 2: PVector</h2>
+<div class="box tip"><b>Probablemente no entra en el parcial</b><p>Los vectores se presentan con el Proyecto 2, que el plan de trabajo sitúa en el Bloque 3. Repásalos para el proyecto; si el profesorado los incluye en el parcial, aquí tienes lo básico.</p></div>
+<p>Un <code>PVector</code> guarda x e y juntas: es una flecha (cuánto en x y cuánto en y). La posición, la velocidad y la aceleración de un agente son flechas.</p>
+<div class="tbl"><table><thead><tr><th>Operación</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td><code>new PVector(180, 120)</code></td><td>Crea el vector (180, 120). Se lee con <code>.x</code> y <code>.y</code>.</td></tr>
+<tr><td><code>a.add(b)</code></td><td>Suma b a la flecha a. Es lo que mueve: <code>position.add(velocity)</code>.</td></tr>
+<tr><td><code>PVector.sub(a, b)</code></td><td>Crea la flecha que va de b hasta a, sin tocar ninguno de los dos.</td></tr>
+<tr><td><code>a.mult(n)</code></td><td>La flecha, n veces más larga.</td></tr>
+<tr><td><code>a.normalize()</code></td><td>La misma dirección, con longitud 1.</td></tr>
+<tr><td><code>a.limit(n)</code></td><td>Si es más larga que n, la recorta a n.</td></tr>
+<tr><td><code>a.mag()</code></td><td>Su longitud.</td></tr>
+</tbody></table></div>
+<figure class="ed "><div class="ed-h"><span class="ed-tab">Movimiento con vectores</span></div><pre class="code"><code>// en cada frame:
+velocity.add(acceleration);
+velocity.limit(maxSpeed);
+position.add(velocity);
+acceleration.mult(0);   // se vuelve a calcular en cada frame
+
+// steering (Reynolds): fuerza de giro = deseada − actual
+PVector desired = PVector.sub(target, position);
+desired.normalize();
+desired.mult(maxSpeed);
+PVector steer = PVector.sub(desired, velocity);
+steer.limit(maxForce);
+acceleration.add(steer);</code></pre></figure>
+<div class="box warn"><b>Cuidado</b><p><code>target.sub(position)</code> cambia el propio <code>target</code> (la comida se movería). Para no tocar ninguno, <code>PVector.sub(target, position)</code>.</p></div>
+<p class="src">Fuente: presentación «Taller 1: vectores» y enunciado del Proyecto 2 (V4).</p></section></article>
+  </div>
+</section>
+
+<!-- ============ FORMULARIO ============ -->
+<section class="view" id="v-formulario">
+  <h2>Formulario</h2>
+  <p class="muted" style="max-width:70ch">Las plantillas que hay que saber escribir de memoria. Filtra por tema o busca una palabra (<code>split</code>, <code>new</code>, <code>return</code>…).</p>
+  <div class="f-tools"><input type="search" id="f-q" placeholder="Buscar en el formulario" aria-label="Buscar en el formulario"><div class="row" id="f-chips"></div></div>
+  <div class="f-grid" id="f-grid"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view" id="v-test">
+  <div class="quiz">
+    <h2>Autoevaluación</h2>
+    <p class="muted">Cada respuesta tiene su explicación. Las de «¿qué sale por consola?» están comprobadas ejecutándolas en Processing.</p>
+    <div class="qbar" id="q-topics" role="group" aria-label="Tema"></div>
+    <div class="qbar" id="q-modes" role="group" aria-label="Qué preguntas"></div>
+    <div class="progress" aria-hidden="true"><span id="q-prog"></span></div>
+    <div id="q-box"></div>
+    <div class="card stats">
+      <div class="row" style="justify-content:space-between"><span class="lbl">Aciertos por tema</span><span class="row"><button class="chip" type="button" id="q-reset">Borrar mi progreso</button></span></div>
+      <div class="confirm" id="q-confirm"><span>¿Borrar todas tus respuestas del test?</span><button type="button" class="chip" id="q-yes">Sí, borrar</button><button type="button" class="chip" id="q-no">No</button></div>
+      <div id="q-stats" style="margin-top:6px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXÁMENES ============ -->
+<section class="view" id="v-examenes">
+  <div id="sim-list">
+    <h2>Exámenes de prueba</h2>
+    <p class="muted" style="max-width:72ch">Tres exámenes con la estructura del parcial 1: cuatro ejercicios, 10 puntos. Ponte el cronómetro, escribe en papel o aquí y después abre la solución y puntúate con los criterios. Todas las soluciones se han ejecutado en Processing.</p>
+    <div class="sim-pick" id="sim-pick"></div>
+  </div>
+  <div id="sim-view" hidden></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink);font-weight:500">De dónde sale</b>
+    <ul>
+      <li>Aula virtual de Fundamentos de Programación (aula.elisava.net): M6 Programación Funcional, M7 Programación Funcional Avanzada, M8 Lectura de Ficheros, M9 Programación Orientada a Objetos, colecciones de problemas BII Funciones (con el solucionario PLUS) y BII Objetos, ficheros positions.txt, notes.csv y B5-matrices.txt, enunciado del Proyecto 2 y presentación «Taller 1: vectores».</li>
+      <li>Plan docente y plan de trabajo de la asignatura; calendario académico de grados 2026-27.</li>
+      <li>El código de las respuestas, los apuntes y los exámenes de prueba se ha compilado y ejecutado con la librería de Processing; los ejemplos con ▶ se ejecutan aquí con Processing.js.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const DATA = {"demos": {"estados": "int estado = 0;\n\nvoid setup() {\n  size(400, 400);\n  noStroke();\n}\n\nvoid draw() {\n  background(255);\n  if (estado == 0) {\n    pantalla0();\n  } else if (estado == 1) {\n    pantalla1();\n  }\n}\n\nvoid pantalla0() {\n  fill(255, 0, 0);\n  rect(150, 150, 100, 100);\n}\n\nvoid pantalla1() {\n  fill(0, 0, 255);\n  circle(200, 200, 100);\n}\n\nvoid mousePressed() {\n  if (estado == 0) {\n    // dentro del cuadrado: entre los dos lados en x y en y\n    if (mouseX > 150 && mouseX \u003c 250 && mouseY > 150 && mouseY \u003c 250) {\n      estado = 1;\n    }\n  } else if (estado == 1) {\n    // dentro del círculo: distancia al centro menor que el radio\n    if (dist(mouseX, mouseY, 200, 200) \u003c 50) {\n      estado = 0;\n    }\n  }\n}\n\nvoid keyPressed() {\n  if (key == 'r' || key == 'R') {\n    estado = 0;\n  }\n}", "semaforo": "int estado = 0;   // 0 verde, 1 ámbar, 2 rojo\n\nvoid setup() {\n  size(200, 500);\n  noStroke();\n}\n\nvoid draw() {\n  background(30);\n  dibujarLuz(100, color(0, 200, 0), estado == 0);\n  dibujarLuz(250, color(255, 170, 0), estado == 1);\n  dibujarLuz(400, color(220, 0, 0), estado == 2);\n}\n\nvoid dibujarLuz(float y, color c, boolean encendida) {\n  if (encendida) {\n    fill(c);\n  } else {\n    fill(70);\n  }\n  circle(100, y, 120);\n}\n\nvoid keyPressed() {\n  if (key == ' ') {\n    estado = estado + 1;\n    if (estado > 2) {\n      estado = 0;\n    }\n  }\n}\n\nvoid mousePressed() {\n  if (estado == 2 && dist(mouseX, mouseY, 100, 400) \u003c 60) {\n    estado = 0;\n  }\n}", "puntos": "void setup() {\n  size(420, 420);\n  background(255);\n  String[] lineas = loadStrings(\"puntos.txt\");\n  int maxX = -1;\n  int posMax = -1;\n  float xAnt = 0, yAnt = 0;\n  for (int i = 0; i \u003c lineas.length; i++) {\n    String[] p = split(lineas[i], TAB);\n    int x = int(p[0]);\n    int y = int(p[1]);\n    fill(0);\n    circle(x, y, 10);\n    if (i > 0) {\n      line(xAnt, yAnt, x, y);   // une con el punto anterior\n    }\n    xAnt = x;\n    yAnt = y;\n    if (x > maxX) {\n      maxX = x;\n      posMax = i;\n    }\n  }\n  println(\"x máxima: \" + maxX + \" (posición \" + posMax + \")\");\n}", "temperaturas": "BufferedReader reader;\nString line;\nint dia = 0;\nfloat sumaMax = 0;\nint mayorAmplitud = -1;\nString diaMayor = \"\";\n\nvoid setup() {\n  size(420, 300);\n  background(255);\n  reader = createReader(\"temperaturas.txt\");\n}\n\nvoid draw() {\n  try {\n    line = reader.readLine();\n  } catch (IOException e) {\n    e.printStackTrace();\n    line = null;\n  }\n  if (line == null) {\n    println(\"Media de las máximas: \" + sumaMax / dia);\n    println(\"Mayor amplitud: \" + diaMayor + \" (\" + mayorAmplitud + \")\");\n    noLoop();                    // el fichero se ha acabado\n  } else {\n    String[] p = split(line, TAB);\n    int tMin = int(p[1]);\n    int tMax = int(p[2]);\n    fill(255, 120, 0);\n    rect(20 + dia * 55, height - tMax * 12, 40, tMax * 12);\n    sumaMax = sumaMax + tMax;\n    if (tMax - tMin > mayorAmplitud) {\n      mayorAmplitud = tMax - tMin;\n      diaMayor = p[0];\n    }\n    dia++;\n  }\n}", "burbujas": "Burbuja[] burbujas = new Burbuja[20];\n\nvoid setup() {\n  size(400, 400);\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    burbujas[i] = new Burbuja(random(width), random(height), random(20, 60));\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    burbujas[i].subir();\n    burbujas[i].mostrar();\n  }\n}\n\nvoid mousePressed() {\n  int cuantas = 0;\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    if (burbujas[i].contiene(mouseX, mouseY)) {\n      cuantas++;\n    }\n  }\n  println(\"Burbujas bajo el ratón: \" + cuantas);\n}\n\nclass Burbuja {\n  float x, y, diametro, velocidad;\n\n  Burbuja(float x_, float y_, float d_) {\n    x = x_;\n    y = y_;\n    diametro = d_;\n    velocidad = random(1, 3);\n  }\n\n  void subir() {\n    y = y - velocidad;\n    if (y \u003c -diametro / 2) {        // ha salido por arriba\n      y = height + diametro / 2;    // vuelve a entrar por abajo\n    }\n  }\n\n  void mostrar() {\n    stroke(0, 100, 200);\n    fill(0, 150, 255, 80);\n    circle(x, y, diametro);\n  }\n\n  boolean contiene(float px, float py) {\n    return dist(px, py, x, y) \u003c diametro / 2;\n  }\n\n  float getDiametro() {\n    return diametro;\n  }\n}", "coches_poo": "Car[] myCars;\nint N = 12;\n\nvoid setup() {\n  size(600, 300);\n  myCars = new Car[N];               // N casillas vacías\n  for (int i = 0; i \u003c N; i++) {\n    myCars[i] = new Car(0, i * 25 + 12, random(1, 4));   // un new por coche\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c N; i++) {\n    myCars[i].drive();\n    myCars[i].display();\n  }\n}\n\nclass Car {\n  color c;\n  float xpos;\n  float ypos;\n  float xspeed;\n\n  Car(float tempXpos, float tempYpos, float tempXspeed) {\n    c = color(random(255), random(255), random(255));\n    xpos = tempXpos;\n    ypos = tempYpos;\n    xspeed = tempXspeed;\n  }\n\n  void display() {\n    stroke(0);\n    fill(c);\n    rectMode(CENTER);\n    rect(xpos, ypos, 20, 10);\n  }\n\n  void drive() {\n    xpos = xpos + xspeed;\n    if (xpos > width) {\n      xpos = 0;\n    }\n  }\n}", "hero": "Car[] coches = new Car[6];\ncolor[] tonos = {#F54E00, #26251E, #C08532, #6F9BD1, #DFA88F, #7FB38A};\n\nvoid setup() {\n  size(640, 330);\n  for (int i = 0; i \u003c coches.length; i++) {\n    coches[i] = new Car(tonos[i], random(width), 45 + i * 48, random(1, 3.5));\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c coches.length; i++) {\n    coches[i].drive();\n    coches[i].display();\n  }\n}\n\nclass Car {\n  color c;\n  float xpos, ypos, xspeed;\n\n  Car(color tempC, float tempXpos, float tempYpos, float tempXspeed) {\n    c = tempC;\n    xpos = tempXpos;\n    ypos = tempYpos;\n    xspeed = tempXspeed;\n  }\n\n  void display() {\n    noStroke();\n    fill(c);\n    rectMode(CENTER);\n    rect(xpos, ypos, 56, 22, 7);\n  }\n\n  void drive() {\n    xpos = xpos + xspeed;\n    if (xpos > width + 28) {\n      xpos = -28;\n    }\n  }\n}"}, "demoFiles": {"puntos": {"puntos.txt": "40\t300\n120\t80\n200\t250\n310\t120\n380\t330\n260\t380\n"}, "temperaturas": {"temperaturas.txt": "Lun\t4\t12\nMar\t6\t15\nMié\t3\t10\nJue\t7\t18\nVie\t9\t16\nSáb\t5\t11\nDom\t2\t13\n"}}, "form": [{"t": "fun", "titulo": "Anatomía de una función", "code": "tipo nombre(tipo p1, tipo p2) {\n  // cuerpo\n  return valor;   // solo si tipo no es void\n}", "nota": "Sin parámetros: \u003ccode>()\u003c/code>. Sin resultado: \u003ccode>void\u003c/code> y sin return."}, {"t": "fun", "titulo": "Función void con parámetros", "code": "void dibujarCasa(float x, float y, float t) {\n  rect(x, y, t, t);\n  triangle(x, y, x + t, y, x + t / 2, y - t / 2);\n}\n// llamada: dibujarCasa(50, 100, 40);", "nota": "Los argumentos van por orden y en el mismo número."}, {"t": "fun", "titulo": "Copia o mismo array", "code": "void f(int n, int[] v) {\n  n = 0;      // no cambia el original\n  v[0] = 0;   // sí cambia el array original\n}", "nota": "Los números se copian; los arrays no."}, {"t": "fun", "titulo": "Ámbito", "code": "int g = 1;          // global: se ve en todo el sketch\nvoid setup() {\n  int l = 2;        // local: solo dentro de setup()\n  for (int i = 0; i \u003c 3; i++) { }   // i: solo en el for\n}", "nota": "Una local con el mismo nombre que una global la tapa."}, {"t": "fun", "titulo": "Sobrecarga", "code": "void muestra(int a)        { println(\"int \" + a); }\nvoid muestra(float a)      { println(\"float \" + a); }\nvoid muestra(int a, int b) { muestra(a * b); }", "nota": "Mismo nombre, otros parámetros. Solo cambiar el retorno: error."}, {"t": "ret", "titulo": "Función con retorno", "code": "float media(int[] v) {\n  float s = 0;            // float: evita la división entera\n  for (int i = 0; i \u003c v.length; i++) {\n    s += v[i];\n  }\n  return s / v.length;\n}\n// float m = media(A);", "nota": "return devuelve y termina. Todos los caminos devuelven."}, {"t": "ret", "titulo": "Devolver boolean", "code": "boolean esPar(int n) {\n  return n % 2 == 0;\n}\n// if (esPar(7)) { ... }", "nota": "La comparación ya es true o false: no hace falta un if."}, {"t": "ret", "titulo": "Devolver un array", "code": "int[] invertir(int[] v) {\n  int[] r = new int[v.length];\n  for (int i = 0; i \u003c v.length; i++) {\n    r[i] = v[v.length - 1 - i];\n  }\n  return r;\n}", "nota": "Crea uno nuevo si no quieres modificar el original."}, {"t": "est", "titulo": "Plantilla de estados", "code": "int estado = 0;\nvoid draw() {\n  background(255);\n  if (estado == 0) { pantalla0(); }\n  else if (estado == 1) { pantalla1(); }\n}", "nota": "Con switch: \u003ccode>case 0: … break;\u003c/code> (sin break sigue al siguiente case)."}, {"t": "est", "titulo": "Eventos", "code": "void mousePressed() { }   // una vez por pulsación\nvoid mouseClicked() { }   // pulsar y soltar\nvoid keyPressed() {\n  if (key == 'r' || key == 'R') { estado = 0; }\n  if (key == ' ') { }     // barra espaciadora\n}", "nota": "La variable \u003ccode>mousePressed\u003c/code> es true mientras se mantiene pulsado."}, {"t": "est", "titulo": "Clic dentro de una figura", "code": "// rectángulo rect(x, y, w, h)\nmouseX > x && mouseX \u003c x + w && mouseY > y && mouseY \u003c y + h\n// círculo circle(cx, cy, d)\ndist(mouseX, mouseY, cx, cy) \u003c d / 2", "nota": "Cuatro condiciones con &&; en el círculo, el radio."}, {"t": "est", "titulo": "Ciclo y tiempo", "code": "estado = estado + 1;\nif (estado > 2) { estado = 0; }       // 0 → 1 → 2 → 0\n\nif (millis() - inicio > 3000) {       // 3 segundos\n  estado = 1;\n}", "nota": "Guarda \u003ccode>inicio = millis();\u003c/code> al entrar en el estado."}, {"t": "fic", "titulo": "Leer con BufferedReader", "code": "BufferedReader reader = createReader(\"datos.txt\");\nString line = null;\ntry {\n  line = reader.readLine();\n  while (line != null) {\n    String[] p = split(line, TAB);\n    // usar p[0], int(p[1])...\n    line = reader.readLine();\n  }\n  reader.close();\n}\ncatch (IOException e) {\n  e.printStackTrace();\n}", "nota": "El fichero, en la carpeta data. readLine() da null al final."}, {"t": "fic", "titulo": "Una línea por frame", "code": "BufferedReader reader;   // global\nString line;\nvoid setup() { reader = createReader(\"positions.txt\"); }\nvoid draw() {\n  try { line = reader.readLine(); }\n  catch (IOException e) { line = null; }\n  if (line == null) { noLoop(); }\n  else { String[] p = split(line, TAB); point(int(p[0]), int(p[1])); }\n}", "nota": "Problema 17: noLoop() para draw() al acabar el fichero."}, {"t": "fic", "titulo": "Leer con loadStrings", "code": "String[] lineas = loadStrings(\"notes.csv\");\nfor (int i = 1; i \u003c lineas.length; i++) {   // 1: salta la cabecera\n  String[] p = split(lineas[i], ',');\n  float nota = float(p[1]);\n}", "nota": "Todo de golpe, sin try/catch. Para ficheros pequeños."}, {"t": "fic", "titulo": "Convertir trozos", "code": "int n = int(\"23\");          // 23\nfloat x = float(\"6.5\");      // 6.5\nString s = str(42);          // \"42\"\nString[] p = split(\"a,b,c\", ',');   // {\"a\", \"b\", \"c\"}", "nota": "Lo que da split() siempre es String."}, {"t": "fic", "titulo": "Escribir un fichero", "code": "PrintWriter out = createWriter(\"salida.txt\");\nout.println(\"dato\");\nout.flush();\nout.close();", "nota": "Sin flush() y close() puede quedar vacío."}, {"t": "fic", "titulo": "Imagen y color de un píxel", "code": "PImage foto = loadImage(\"Foto.png\");\nimage(foto, 0, 0);\ncolor c = foto.get(i, j);\nfloat r = red(c);   // green(c), blue(c)", "nota": "\u003ccode>final static color RED = #FF0000;\u003c/code> para comparar."}, {"t": "poo", "titulo": "Plantilla de clase", "code": "class Burbuja {\n  float x, y, d;                 // atributos\n\n  Burbuja(float x_, float y_, float d_) {   // constructor\n    x = x_;\n    y = y_;\n    d = d_;\n  }\n\n  void mostrar() {               // método\n    circle(x, y, d);\n  }\n}", "nota": "Constructor: el nombre de la clase y sin tipo."}, {"t": "poo", "titulo": "Declarar, crear y usar", "code": "Burbuja b;                       // declarar\nb = new Burbuja(100, 100, 40);   // crear\nb.mostrar();                     // usar\nfloat dd = b.d;                  // leer un atributo", "nota": "Sin new: NullPointerException."}, {"t": "poo", "titulo": "Array de objetos", "code": "Burbuja[] bs = new Burbuja[20];   // casillas vacías\nfor (int i = 0; i \u003c bs.length; i++) {\n  bs[i] = new Burbuja(random(width), random(height), 30);\n}\nfor (int i = 0; i \u003c bs.length; i++) {\n  bs[i].mostrar();\n}", "nota": "Un new para el array y otro para cada objeto."}, {"t": "poo", "titulo": "Getter y setter", "code": "private float vel;\nfloat getVel() { return vel; }\nvoid setVel(float v) {\n  if (v >= 0) { vel = v; }   // el setter puede validar\n}", "nota": "\u003ccode>static\u003c/code>: la comparten todos los objetos. \u003ccode>final\u003c/code>: constante."}, {"t": "bus", "titulo": "Mínimo o máximo", "code": "int m = v[0], pos = 0;\nfor (int i = 1; i \u003c v.length; i++) {\n  if (v[i] \u003c m) { m = v[i]; pos = i; }   // > para el máximo\n}", "nota": "Nunca empieces en 0."}, {"t": "bus", "titulo": "Contar y buscar", "code": "int cuantos = 0, pos = -1;\nfor (int i = 0; i \u003c v.length; i++) {\n  if (v[i] >= 5) { cuantos++; }\n  if (v[i] == buscado) { pos = i; }\n}", "nota": "-1 significa «no está»."}, {"t": "vec", "titulo": "PVector", "code": "PVector p = new PVector(10, 20);\np.add(v);  p.mult(2);  p.normalize();  p.limit(4);\nfloat l = p.mag();\nPVector d = PVector.sub(a, b);   // de b hasta a", "nota": "Proyecto 2 (Bloque 3)."}], "questions": [{"id": "fun01", "t": "fun", "q": "¿Qué indica la palabra \u003ccode>void\u003c/code> en \u003ccode>void dibujarCasa()\u003c/code>?", "code": null, "o": ["Que la función no devuelve ningún valor", "Que la función no tiene parámetros", "Que la función solo se ejecuta una vez", "Que la función está vacía"], "a": 0, "e": "En la cabecera, antes del nombre, va el tipo de lo que devuelve la función. \u003ccode>void\u003c/code> significa «no devuelve nada». Que no tenga parámetros lo dicen los paréntesis vacíos, no el \u003ccode>void\u003c/code>."}, {"id": "fun02", "t": "fun", "q": "¿Qué sale por consola?", "code": "void calcular(int a, int b) {\n  int total = a + b;\n  println(total);\n}\n\nvoid setup() {\n  calcular(4, 5);\n  calcular(1, 6);\n  calcular(7, 9);\n}", "o": ["9\n7\n16", "4 5\n1 6\n7 9", "45\n16\n79", "Error: falta return"], "a": 0, "e": "Cada llamada copia los dos valores en \u003ccode>a\u003c/code> y \u003ccode>b\u003c/code>, suma y escribe el total: 4+5, 1+6 y 7+9. Una función \u003ccode>void\u003c/code> no necesita \u003ccode>return\u003c/code>."}, {"id": "fun03", "t": "fun", "q": "Solo existe \u003ccode>void calcular(int a, int b)\u003c/code>. ¿Qué pasa con la llamada \u003ccode>calcular(7, 8, 9);\u003c/code>?", "code": null, "o": ["Error: no hay ninguna versión de calcular con 3 parámetros", "Suma los tres números", "Ignora el 9 y suma 7 + 8", "Suma 7 + 8 y luego 9 aparte"], "a": 0, "e": "Los argumentos de la llamada tienen que coincidir en número y tipo con los parámetros de la cabecera. Processing no compila la llamada (es el error del problema 2 del Tema 6)."}, {"id": "fun04", "t": "fun", "q": "Con estas tres funciones \u003ccode>muestra\u003c/code>, ¿qué escribe \u003ccode>muestra(d)\u003c/code> si \u003ccode>float d = 6;\u003c/code>?", "code": "void muestra(int a) {\n  println(\"El valor entero es \" + a);\n}\nvoid muestra(float a) {\n  println(\"El valor decimal es \" + a);\n}\nvoid muestra(char a) {\n  println(\"El caracter es \" + a);\n}", "o": ["El valor decimal es 6.0", "El valor entero es 6", "El valor decimal es 6", "Error: hay tres funciones con el mismo nombre"], "a": 0, "e": "Es \u003cb>sobrecarga\u003c/b>: varias funciones con el mismo nombre y parámetros distintos. Processing elige la que encaja con el tipo del argumento: \u003ccode>d\u003c/code> es \u003ccode>float\u003c/code>, y un float se escribe con decimal."}, {"id": "fun05", "t": "fun", "q": "¿Qué escribe \u003ccode>calcula(4, 7, 4, 5);\u003c/code>?", "code": "void calcula(int a, int b) {\n  println(a * b);\n}\nvoid calcula(int a, int b, int c) {\n  calcula(a * b, c);\n}\nvoid calcula(int a, int b, int c, int d) {\n  calcula(a * b, c, d);\n}", "o": ["560", "20", "28", "140"], "a": 0, "e": "La versión de 4 parámetros llama a la de 3 con \u003ccode>(4*7, 4, 5)\u003c/code>, que llama a la de 2 con \u003ccode>(28*4, 5)\u003c/code>, que escribe 112 × 5 = 560. Es el problema 6 del Tema 6 PLUS."}, {"id": "fun06", "t": "fun", "q": "¿Qué sale por consola?", "code": "int x = 10;\n\nvoid setup() {\n  cambiar(x);\n  println(x);\n}\n\nvoid cambiar(int x) {\n  x = x + 5;\n}", "o": ["10", "15", "5", "Error: x está declarada dos veces"], "a": 0, "e": "El parámetro \u003ccode>x\u003c/code> de \u003ccode>cambiar\u003c/code> es una \u003cb>copia local\u003c/b>: sumarle 5 no toca la variable global. Al volver a \u003ccode>setup()\u003c/code>, la global sigue valiendo 10."}, {"id": "fun07", "t": "fun", "q": "¿Qué sale por consola?", "code": "int[] v = {1, 2, 3};\n\nvoid setup() {\n  doblar(v);\n  println(v[0] + v[1] + v[2]);\n}\n\nvoid doblar(int[] a) {\n  for (int i = 0; i \u003c a.length; i++) {\n    a[i] = a[i] * 2;\n  }\n}", "o": ["12", "6", "0", "Error: no se puede pasar un array"], "a": 0, "e": "Con un \u003cb>array\u003c/b> la función recibe el mismo array, no una copia: lo que cambie dentro se ve fuera. Queda {2, 4, 6} y la suma es 12. Por eso \u003ccode>fillLists(listado1)\u003c/code> del Tema 6 PLUS puede rellenar el array original."}, {"id": "fun08", "t": "fun", "q": "¿En qué orden salen las letras?", "code": "void setup() {\n  println(\"A\");\n  saludo();\n  println(\"C\");\n}\n\nvoid saludo() {\n  println(\"B\");\n}", "o": ["A\nB\nC", "A\nC\nB", "B\nA\nC", "A\nC"], "a": 0, "e": "Al llamar a \u003ccode>saludo()\u003c/code> el programa salta al cuerpo de la función, lo ejecuta y vuelve justo después de la llamada. Es el «orden de ejecución» de M6."}, {"id": "fun09", "t": "fun", "q": "¿Dónde se escribe una función propia en un sketch de Processing?", "code": null, "o": ["Fuera de las demás funciones, al mismo nivel que setup() y draw()", "Dentro de setup()", "Dentro de draw(), para que se repita", "En un fichero aparte obligatoriamente"], "a": 0, "e": "Una función no puede ir dentro de otra. Se escribe fuera, normalmente debajo de \u003ccode>draw()\u003c/code>, y se \u003cb>llama\u003c/b> desde donde haga falta."}, {"id": "fun10", "t": "fun", "q": "¿Qué pasa al ejecutar este programa?", "code": "void setup() {\n  sumar();\n  println(total);\n}\n\nvoid sumar() {\n  int total = 5;\n}", "o": ["Error: total no existe en setup()", "Escribe 5", "Escribe 0", "Escribe null"], "a": 0, "e": "\u003ccode>total\u003c/code> se declara dentro de \u003ccode>sumar()\u003c/code>: es \u003cb>local\u003c/b> y solo existe ahí. Para usarla fuera hay que hacerla global o, mejor, que \u003ccode>sumar()\u003c/code> la devuelva con \u003ccode>return\u003c/code>."}, {"id": "fun11", "t": "fun", "q": "¿Qué escribe \u003ccode>calcular(lista1)\u003c/code>?", "code": "int[] lista1 = {17, 17, 17, 18, 17, 19, 20, 17, 18};\n\nvoid calcular(int[] lista) {\n  int total = 0;\n  for (int i = 0; i \u003c lista.length; i++) {\n    total += lista[i];\n  }\n  println(\"El valor calculado es \" + (total / lista.length));\n}", "o": ["El valor calculado es 17", "El valor calculado es 17.777779", "El valor calculado es 18", "El valor calculado es 160"], "a": 0, "e": "Suma 160 entre 9 elementos. \u003ccode>total\u003c/code> y \u003ccode>lista.length\u003c/code> son \u003ccode>int\u003c/code>, así que la división es \u003cb>entera\u003c/b>: 17. Para tener decimales, \u003ccode>total\u003c/code> tendría que ser \u003ccode>float\u003c/code>."}, {"id": "fun12", "t": "fun", "q": "En \u003ccode>circle(50, 80, 20)\u003c/code>, ¿qué son 50, 80 y 20?", "code": null, "o": ["Los argumentos: los valores que reciben los parámetros x, y y diámetro", "Los valores que devuelve circle()", "Variables globales", "El nombre de la función"], "a": 0, "e": "Los \u003cb>parámetros\u003c/b> son los huecos de la cabecera (\u003ccode>x, y, diámetro\u003c/code>). Los \u003cb>argumentos\u003c/b> son los valores concretos que se ponen en cada llamada."}, {"id": "fun13", "t": "fun", "q": "¿Qué tipos de datos se pueden pasar como parámetro a una función, según M6?", "code": null, "o": ["boolean, byte, char, int, float, String y arrays de ellos", "Solo int y float", "Solo números", "Cualquier tipo, pero solo uno por función"], "a": 0, "e": "La diapositiva «Paso de parámetros» lista boolean, byte, char, int, float, String, boolean[], byte[], char[], int[], float[] y String[]. Una función puede tener varios parámetros, separados por comas."}, {"id": "ret01", "t": "ret", "q": "¿Qué hace \u003ccode>return\u003c/code> dentro de una función?", "code": null, "o": ["Devuelve un valor a quien la ha llamado y termina la función", "Vuelve a empezar la función", "Escribe el valor por consola", "Guarda el valor en una variable global"], "a": 0, "e": "El valor de \u003ccode>return\u003c/code> sustituye a la llamada: en \u003ccode>mediaA = mediaElementosVector(A);\u003c/code> la llamada «vale» la media. Lo que haya después del \u003ccode>return\u003c/code> ya no se ejecuta."}, {"id": "ret02", "t": "ret", "q": "¿Qué sale por consola?", "code": "float cuatro_porciento(float n) {\n  return 0.04 * n;\n}\n\nvoid setup() {\n  float numero = cuatro_porciento(100.0);\n  println(\"El 4% es: \" + numero);\n  println(\"El 4% es: \" + cuatro_porciento(200.0));\n  println(\"El 4% es: \" + cuatro_porciento(numero));\n}", "o": ["El 4% es: 4.0\nEl 4% es: 8.0\nEl 4% es: 0.16", "El 4% es: 4\nEl 4% es: 8\nEl 4% es: 0.16", "El 4% es: 4.0\nEl 4% es: 8.0\nEl 4% es: 4.0", "El 4% es: 0.04\nEl 4% es: 0.08\nEl 4% es: 0.16"], "a": 0, "e": "La función devuelve un \u003ccode>float\u003c/code> (por eso sale con decimal). La tercera llamada usa \u003ccode>numero\u003c/code>, que ya vale 4.0: 4 % de 4 = 0.16. Es el problema 9 del Tema 6 PLUS."}, {"id": "ret03", "t": "ret", "q": "Quieres una función que diga si un número es par. ¿Qué cabecera es la adecuada?", "code": null, "o": ["boolean esPar(int n)", "void esPar(int n)", "int esPar(boolean n)", "esPar(int n)"], "a": 0, "e": "Responde sí o no, así que devuelve \u003ccode>boolean\u003c/code> (\u003ccode>return n % 2 == 0;\u003c/code>). Con \u003ccode>void\u003c/code> no podría devolver nada, y toda cabecera necesita un tipo de retorno."}, {"id": "ret04", "t": "ret", "q": "¿Qué sale por consola?", "code": "String escribir(String mensaje) {\n  println(\"** \" + mensaje + \" **\");\n  return \"Hola chicas!\";\n}\n\nvoid setup() {\n  String a, b, c;\n  a = \"Ya esta!\";\n  b = escribir(a);\n  c = escribir(b);\n  println(\"** \" + c + \" **\");\n}", "o": ["** Ya esta! **\n** Hola chicas! **\n** Hola chicas! **", "** Ya esta! **\n** Ya esta! **\n** Hola chicas! **", "** Ya esta! **\n** Hola chicas! **", "** Hola chicas! **\n** Hola chicas! **\n** Hola chicas! **"], "a": 0, "e": "Cada llamada a \u003ccode>escribir\u003c/code> escribe lo que recibe y devuelve siempre «Hola chicas!». \u003ccode>b\u003c/code> y \u003ccode>c\u003c/code> reciben ese texto, y la última línea escribe \u003ccode>c\u003c/code>. Es el problema 8 del Tema 6 (sin los signos de apertura)."}, {"id": "ret05", "t": "ret", "q": "¿Qué le pasa a esta función?", "code": "int doble(int x) {\n  int r = x * 2;\n}", "o": ["No compila: le falta el return con un int", "Devuelve 0", "Devuelve x * 2 automáticamente", "Nada, está bien"], "a": 0, "e": "Si la cabecera dice \u003ccode>int\u003c/code>, todos los caminos de la función tienen que acabar en un \u003ccode>return\u003c/code> con un entero. Calcular \u003ccode>r\u003c/code> no basta: hay que escribir \u003ccode>return r;\u003c/code>."}, {"id": "ret06", "t": "ret", "q": "¿Qué sale por consola?", "code": "int test(int n) {\n  if (n > 0) {\n    return 1;\n  }\n  return -1;\n}\n\nvoid setup() {\n  println(test(5) + test(-2));\n}", "o": ["0", "2", "1", "-1"], "a": 0, "e": "\u003ccode>test(5)\u003c/code> entra en el \u003ccode>if\u003c/code> y devuelve 1 (el \u003ccode>return -1\u003c/code> ya no se ejecuta). \u003ccode>test(-2)\u003c/code> no entra y devuelve -1. 1 + (-1) = 0."}, {"id": "ret07", "t": "ret", "q": "¿Qué sale por consola?", "code": "int[] cuadrados(int n) {\n  int[] l = new int[n];\n  for (int i = 0; i \u003c n; i++) {\n    l[i] = i * i;\n  }\n  return l;\n}\n\nvoid setup() {\n  int[] c = cuadrados(4);\n  println(c[3]);\n}", "o": ["9", "16", "3", "Error: una función no puede devolver un array"], "a": 0, "e": "Una función puede devolver un array: aquí crea {0, 1, 4, 9} y lo devuelve. \u003ccode>c[3]\u003c/code> es el cuarto elemento: 3 × 3 = 9."}, {"id": "ret08", "t": "ret", "q": "¿Se pueden tener estas dos funciones a la vez en el mismo sketch?", "code": "int calcula(int a) {\n  return a * 2;\n}\n\nfloat calcula(int a) {\n  return a * 2.5;\n}", "o": ["No: tienen los mismos parámetros y solo cambia el tipo de retorno", "Sí, porque devuelven tipos distintos", "Sí, Processing usa la última", "Solo si una es void"], "a": 0, "e": "Para la sobrecarga cuenta la lista de parámetros (cuántos y de qué tipo). Si solo cambia el tipo de retorno, Processing no sabría cuál llamar: error de función duplicada."}, {"id": "ret09", "t": "ret", "q": "¿Qué sale por consola?", "code": "float media(int[] v) {\n  int s = 0;\n  for (int i = 0; i \u003c v.length; i++) {\n    s += v[i];\n  }\n  return s / v.length;\n}\n\nvoid setup() {\n  int[] v = {1, 2};\n  println(media(v));\n}", "o": ["1.0", "1.5", "1", "2.0"], "a": 0, "e": "Trampa clásica: \u003ccode>s\u003c/code> y \u003ccode>v.length\u003c/code> son \u003ccode>int\u003c/code>, así que \u003ccode>3 / 2\u003c/code> da 1 \u003cb>antes\u003c/b> de convertirse en float. Se arregla con \u003ccode>float s = 0;\u003c/code> o \u003ccode>return (float) s / v.length;\u003c/code>."}, {"id": "ret10", "t": "ret", "q": "¿Qué sale por consola?", "code": "float volumen(float a, float b, float c) {\n  return a * b * c;\n}\nfloat volumen(float lado) {\n  return lado * lado * lado;\n}\n\nvoid setup() {\n  println(volumen(2.0, 3, 5));\n  println(volumen(2.0));\n}", "o": ["30.0\n8.0", "30.0\n2.0", "10.0\n8.0", "Error: hay dos funciones volumen"], "a": 0, "e": "Sobrecarga con retorno (problema 10 del Tema 6 PLUS): \u003ccode>volumen(2.0, 3, 5)\u003c/code> usa la de 3 parámetros (2 × 3 × 5) y \u003ccode>volumen(2.0)\u003c/code> la de uno, el cubo de lado 2."}, {"id": "ret11", "t": "ret", "q": "¿Qué devuelve \u003ccode>dimeSiAprueba(5, 6, 3)\u003c/code>?", "code": "boolean dimeSiAprueba(float nC, float nEF, float npF) {\n  float media = (nC + nEF + npF) / 3;\n  float notaFinal = 0.35 * nC + 0.25 * nEF + 0.4 * npF;\n  return nEF >= 5 && media > 3.6 && notaFinal > 5;\n}", "o": ["false: la nota final es 4.45", "true: el examen final es 6", "true: la media es 4.67", "false: la media es menor que 3.6"], "a": 0, "e": "Las dos primeras condiciones se cumplen (6 ≥ 5 y media 4.67 > 3.6), pero la final es 0.35·5 + 0.25·6 + 0.4·3 = 4.45, que no supera 5. Con \u003ccode>&&\u003c/code> basta una falsa. Es el problema 9 del Tema 6."}, {"id": "ret12", "t": "ret", "q": "En el código hay una variable \u003ccode>esPrimo\u003c/code> y una función \u003ccode>esPrimo()\u003c/code>. ¿Es posible?", "code": "boolean esPrimo = false;\nfor (int i = 0; i \u003c numeros.length; i++) {\n  esPrimo = esPrimo(numeros[i]);\n}", "o": ["Sí: Processing las distingue porque la función lleva paréntesis", "No, da error de nombre duplicado", "Sí, pero la variable borra la función", "Solo si la función es void"], "a": 0, "e": "Es la respuesta del problema 12 del Tema 6 PLUS: \u003ccode>esPrimo = esPrimo(numeros[i]);\u003c/code> funciona. Aun así, usar nombres distintos hace el código más fácil de leer."}, {"id": "est01", "t": "est", "q": "¿Qué es un «estado» en un programa de Processing?", "code": null, "o": ["El valor de una variable que dice en qué modo o pantalla está el programa; draw() dibuja según ese valor", "Cada vez que se ejecuta draw()", "Una función especial de Processing", "El color de fondo de la ventana"], "a": 0, "e": "Normalmente es un \u003ccode>int estado\u003c/code>: 0 = pantalla 1, 1 = pantalla 2… \u003ccode>draw()\u003c/code> mira el valor con \u003ccode>if\u003c/code> / \u003ccode>else if\u003c/code> (o \u003ccode>switch\u003c/code>) y un evento lo cambia: eso es una \u003cb>transición\u003c/b>."}, {"id": "est02", "t": "est", "q": "¿Quién llama a la función \u003ccode>mousePressed()\u003c/code>?", "code": null, "o": ["Processing, sola, una vez cada vez que se pulsa un botón del ratón", "Hay que llamarla desde draw()", "setup(), al empezar", "Se ejecuta en cada frame mientras el botón está pulsado"], "a": 0, "e": "Es una función del sistema, como \u003ccode>setup()\u003c/code> y \u003ccode>draw()\u003c/code>: tú escribes qué hace y Processing la ejecuta cuando ocurre el evento. Lo mismo con \u003ccode>mouseClicked()\u003c/code> y \u003ccode>keyPressed()\u003c/code>."}, {"id": "est03", "t": "est", "q": "¿Qué diferencia hay entre la variable \u003ccode>mousePressed\u003c/code> y la función \u003ccode>mousePressed()\u003c/code>?", "code": null, "o": ["La variable vale true mientras el botón está pulsado (se consulta en draw); la función se ejecuta una sola vez por pulsación", "Son lo mismo", "La función devuelve true o false", "La variable solo existe dentro de setup()"], "a": 0, "e": "Para un cambio de estado por clic, mejor la \u003cb>función\u003c/b>: con la variable, un clic dura varios frames y el estado cambiaría varias veces."}, {"id": "est04", "t": "est", "q": "Empieza con \u003ccode>state = 0\u003c/code>. ¿Cuánto vale después de 3 clics?", "code": "void mousePressed() {\n  if (state == 0) {\n    state = 1;\n  } else {\n    state = 0;\n  }\n}", "o": ["1", "0", "3", "2"], "a": 0, "e": "Cada clic alterna 0 ↔ 1: 0 → 1 → 0 → 1. Es el \u003ccode>mousePressed()\u003c/code> del problema 13 del Tema 6."}, {"id": "est05", "t": "est", "q": "Quieres cambiar al dibujo B al pulsar la tecla b, tanto en minúscula como en mayúscula. ¿Qué condición va en \u003ccode>keyPressed()\u003c/code>?", "code": null, "o": ["if (key == 'b' || key == 'B')", "if (key == \"b\" || key == \"B\")", "if (key = 'b' || key = 'B')", "if (key == 'b' && key == 'B')"], "a": 0, "e": "\u003ccode>key\u003c/code> es un \u003ccode>char\u003c/code>: se compara con comillas simples y con \u003ccode>==\u003c/code>. Va \u003ccode>||\u003c/code> porque basta con una de las dos teclas; con \u003ccode>&&\u003c/code> nunca se cumpliría."}, {"id": "est06", "t": "est", "q": "Un rectángulo se dibuja con \u003ccode>rect(x, y, w, h)\u003c/code> (esquina superior izquierda). ¿Qué condición detecta un clic dentro?", "code": null, "o": ["mouseX > x && mouseX \u003c x + w && mouseY > y && mouseY \u003c y + h", "mouseX > x || mouseY > y", "mouseX == x && mouseY == y", "dist(mouseX, mouseY, x, y) \u003c w"], "a": 0, "e": "El ratón tiene que estar a la vez entre los dos lados verticales y entre los dos horizontales: cuatro comparaciones unidas con \u003ccode>&&\u003c/code>. Es la condición de \u003ccode>mouseClicked()\u003c/code> del problema 13 del Tema 6 PLUS."}, {"id": "est07", "t": "est", "q": "Un círculo tiene el centro en \u003ccode>(cx, cy)\u003c/code> y diámetro \u003ccode>d\u003c/code>. ¿Cuándo está el ratón dentro?", "code": null, "o": ["dist(mouseX, mouseY, cx, cy) \u003c d / 2", "dist(mouseX, mouseY, cx, cy) \u003c d", "mouseX \u003c cx + d", "mouseX == cx && mouseY == cy"], "a": 0, "e": "\u003ccode>dist()\u003c/code> da la distancia entre dos puntos. Está dentro si esa distancia es menor que el \u003cb>radio\u003c/b>, la mitad del diámetro."}, {"id": "est08", "t": "est", "q": "¿Por qué los programas con estados empiezan \u003ccode>draw()\u003c/code> con \u003ccode>background()\u003c/code>?", "code": null, "o": ["Para borrar en cada frame lo que se dibujó antes y que no se mezclen los estados", "Porque draw() no funciona sin él", "Para cambiar de estado", "Para que el programa vaya más rápido"], "a": 0, "e": "Sin \u003ccode>background()\u003c/code> el dibujo del estado anterior se quedaría debajo del nuevo."}, {"id": "est09", "t": "est", "q": "Tienes los estados 0 y 1 y quieres añadir el 2. ¿Qué hace falta?", "code": null, "o": ["Una rama nueva en draw() que dibuje el estado 2 y un evento que ponga estado = 2", "Solo una variable nueva estado2", "Una función draw2()", "Cambiar el tipo de estado a float"], "a": 0, "e": "Cada estado necesita qué se dibuja (\u003ccode>else if (estado == 2) { pantalla3(); }\u003c/code>) y cómo se llega a él y cómo se sale. Es el último apartado del problema 13 del Tema 6 PLUS."}, {"id": "est10", "t": "est", "q": "¿Qué sale por consola?", "code": "int estado = 1;\n\nvoid setup() {\n  switch (estado) {\n    case 1:\n      println(\"uno\");\n    case 2:\n      println(\"dos\");\n      break;\n    default:\n      println(\"otro\");\n  }\n}", "o": ["uno\ndos", "uno", "uno\ndos\notro", "otro"], "a": 0, "e": "En un \u003ccode>switch\u003c/code>, sin \u003ccode>break\u003c/code> se sigue ejecutando el caso siguiente. Entra en el \u003ccode>case 1\u003c/code>, sigue en el \u003ccode>case 2\u003c/code> y para en su \u003ccode>break\u003c/code>."}, {"id": "est11", "t": "est", "q": "¿Qué devuelve \u003ccode>millis()\u003c/code>?", "code": null, "o": ["Los milisegundos que han pasado desde que empezó el programa", "La hora actual", "Los frames dibujados", "Los segundos que lleva pulsado el ratón"], "a": 0, "e": "Sirve para transiciones por tiempo: guardas \u003ccode>int inicio = millis();\u003c/code> al entrar en un estado y cambias cuando \u003ccode>millis() - inicio > 3000\u003c/code> (3 s)."}, {"id": "fic01", "t": "fic", "q": "¿En qué orden se lee un fichero con un canal (M8)?", "code": null, "o": ["createReader → readLine en un bucle → split y conversión de cada línea → close, todo dentro de try/catch", "readLine → createReader → close → split", "split → createReader → readLine", "close → readLine → createReader"], "a": 0, "e": "Los 4 pasos de M8: abrir el fichero y crear el canal, ir obteniendo las líneas, transformarlas en datos y gestionar las excepciones con \u003ccode>try\u003c/code> / \u003ccode>catch\u003c/code>."}, {"id": "fic02", "t": "fic", "q": "¿Qué devuelve \u003ccode>reader.readLine()\u003c/code> cuando ya no quedan líneas?", "code": null, "o": ["null", "Una cadena vacía \"\"", "0", "Un error siempre"], "a": 0, "e": "Por eso el bucle es \u003ccode>while (line != null)\u003c/code>. Si te olvidas el \u003ccode>line = reader.readLine();\u003c/code> del final del bucle, este no acaba nunca."}, {"id": "fic03", "t": "fic", "q": "Después de \u003ccode>String[] pieces = split(\"Anna\\t23\", TAB);\u003c/code>, ¿qué es \u003ccode>pieces[1]\u003c/code>?", "code": null, "o": ["El texto \"23\" (un String)", "El número 23 (un int)", "\"Anna\"", "Un error: TAB no existe"], "a": 0, "e": "\u003ccode>split()\u003c/code> siempre da un array de \u003ccode>String\u003c/code>. Para usarlo como número hay que convertirlo: \u003ccode>int edad = int(pieces[1]);\u003c/code>."}, {"id": "fic04", "t": "fic", "q": "¿Por qué se usa \u003ccode>try\u003c/code> / \u003ccode>catch (IOException e)\u003c/code> al leer con BufferedReader?", "code": null, "o": ["Porque leer puede fallar por causas externas (el fichero no está, nombre mal escrito) y Java obliga a gestionarlo", "Para que el programa vaya más rápido", "Para leer la primera línea", "Para convertir texto en números"], "a": 0, "e": "\u003ccode>readLine()\u003c/code> y \u003ccode>close()\u003c/code> pueden lanzar una \u003ccode>IOException\u003c/code>. Sin el \u003ccode>try\u003c/code> / \u003ccode>catch\u003c/code>, Processing no compila. Es el problema 16 del Tema 6."}, {"id": "fic05", "t": "fic", "q": "¿Dónde tiene que estar el fichero para que \u003ccode>createReader(\"positions.txt\")\u003c/code> lo encuentre?", "code": null, "o": ["En la carpeta data del sketch (o en la propia carpeta del sketch)", "En el escritorio", "En la carpeta de Processing", "En cualquier sitio del ordenador"], "a": 0, "e": "Es lo que responde el Tema 6 PLUS: «Carpeta Data o en la misma carpeta del programa». Con Sketch → Añadir archivo, Processing crea la carpeta \u003ccode>data\u003c/code> y lo copia ahí."}, {"id": "fic06", "t": "fic", "q": "¿Qué diferencia hay entre \u003ccode>loadStrings()\u003c/code> y \u003ccode>BufferedReader\u003c/code>?", "code": null, "o": ["loadStrings carga todo el fichero de golpe en un String[]; BufferedReader lo lee línea a línea", "Son exactamente iguales", "loadStrings solo lee números", "BufferedReader no necesita el nombre del fichero"], "a": 0, "e": "Con \u003ccode>loadStrings\u003c/code> es más corto (no hace falta try/catch) y vale para ficheros pequeños. \u003ccode>BufferedReader\u003c/code> lee de una línea en una, por ejemplo una por frame en \u003ccode>draw()\u003c/code> (problema 17 del Tema 6)."}, {"id": "fic07", "t": "fic", "q": "La línea de \u003ccode>notes.csv\u003c/code> es \u003ccode>Pere,6,7,8,6,6\u003c/code>. ¿Cuánto vale \u003ccode>p.length\u003c/code> tras \u003ccode>String[] p = split(linea, ',');\u003c/code>?", "code": null, "o": ["6", "5", "1", "14"], "a": 0, "e": "Hay 5 comas, así que salen 6 trozos: el nombre y las 5 notas. El de \u003ccode>notes.csv\u003c/code> va separado por comas; el de \u003ccode>positions.txt\u003c/code>, por tabuladores (\u003ccode>TAB\u003c/code>)."}, {"id": "fic08", "t": "fic", "q": "¿Qué sale por consola?", "code": "String linea = \"Pere,6,7,8,6,6\";\nString[] p = split(linea, ',');\nfloat suma = 0;\nfor (int i = 1; i \u003c p.length; i++) {\n  suma += float(p[i]);\n}\nprintln(p[0] + \": \" + suma / (p.length - 1));", "o": ["Pere: 6.6", "Pere: 6", "Pere: 33", "Pere: 6.0"], "a": 0, "e": "Convierte cada trozo con \u003ccode>float()\u003c/code> y suma 6 + 7 + 8 + 6 + 6 = 33. Como \u003ccode>suma\u003c/code> es float, 33 / 5 = 6.6."}, {"id": "fic09", "t": "fic", "q": "En el problema 17, ¿para qué sirve \u003ccode>noLoop()\u003c/code> dentro del \u003ccode>if (line == null)\u003c/code>?", "code": null, "o": ["Para parar draw() cuando el fichero se ha acabado", "Para leer la siguiente línea", "Para cerrar la ventana", "Para volver a empezar el fichero"], "a": 0, "e": "Ese programa lee una línea por frame. Cuando \u003ccode>readLine()\u003c/code> da \u003ccode>null\u003c/code> ya no hay más puntos y \u003ccode>noLoop()\u003c/code> detiene el bucle de \u003ccode>draw()\u003c/code>."}, {"id": "fic10", "t": "fic", "q": "¿Por qué no compila \u003ccode>int y = pieces[1];\u003c/code>?", "code": null, "o": ["Porque pieces[1] es un String y hay que convertirlo con int(pieces[1])", "Porque falta el try/catch", "Porque los arrays empiezan en 1", "Porque y debería ser float"], "a": 0, "e": "Un \u003ccode>String\u003c/code> no se puede guardar en un \u003ccode>int\u003c/code> sin conversión: \u003ccode>int y = int(pieces[1]);\u003c/code> (o \u003ccode>float()\u003c/code> para decimales)."}, {"id": "fic11", "t": "fic", "q": "\u003ccode>notes.csv\u003c/code> empieza con la línea \u003ccode>Noms:,Nota P1,Nota P2,...\u003c/code>. ¿Qué hay que hacer con ella?", "code": null, "o": ["Saltarla: es la cabecera y no son datos (con loadStrings, empezar el bucle en 1)", "Convertirla con int()", "Borrar el fichero", "Nada, se lee igual que las demás"], "a": 0, "e": "Si la conviertes, \u003ccode>float(\"Nota P1\")\u003c/code> da NaN. Con \u003ccode>BufferedReader\u003c/code>, haz un \u003ccode>readLine()\u003c/code> antes del bucle para descartarla."}, {"id": "fic12", "t": "fic", "q": "Escribes un fichero con \u003ccode>PrintWriter output = createWriter(\"salida.txt\");\u003c/code> y \u003ccode>output.println(...)\u003c/code>. ¿Qué falta para que quede guardado?", "code": null, "o": ["output.flush() y output.close()", "output.readLine()", "loadStrings(\"salida.txt\")", "Nada, se guarda solo"], "a": 0, "e": "\u003ccode>flush()\u003c/code> vacía lo pendiente al disco y \u003ccode>close()\u003c/code> cierra el fichero. M8 nombra la escritura en el índice, pero no tiene diapositivas: es la forma de la referencia de Processing."}, {"id": "fic13", "t": "fic", "q": "En el problema 15 del Tema 6 PLUS, ¿qué hace \u003ccode>color c = foto.get(i, j);\u003c/code>?", "code": null, "o": ["Guarda en c el color del píxel (i, j) de la imagen", "Dibuja la imagen en (i, j)", "Cambia el color del píxel", "Carga la imagen"], "a": 0, "e": "Recorriendo todos los píxeles con dos \u003ccode>for\u003c/code> y comparando \u003ccode>c\u003c/code> con \u003ccode>RED\u003c/code>, \u003ccode>GREEN\u003c/code> y \u003ccode>BLUE\u003c/code> se cuentan los píxeles de cada color."}, {"id": "poo01", "t": "poo", "q": "¿Qué diferencia hay entre una clase y un objeto?", "code": null, "o": ["La clase es el molde (el tipo de datos); el objeto es cada ejemplar creado con new", "Son lo mismo", "El objeto es el molde y la clase el ejemplar", "Una clase solo puede tener un objeto"], "a": 0, "e": "\u003ccode>class Car\u003c/code> describe qué datos y acciones tiene un coche. \u003ccode>myCar1\u003c/code>, \u003ccode>myCar2\u003c/code> y \u003ccode>myCar3\u003c/code> son tres objetos de esa clase, cada uno con sus valores."}, {"id": "poo02", "t": "poo", "q": "¿Qué característica tiene un constructor?", "code": null, "o": ["Se llama igual que la clase, no tiene tipo de retorno y se ejecuta al hacer new", "Siempre es void", "Solo puede haber uno por clase", "Se llama desde draw() en cada frame"], "a": 0, "e": "\u003ccode>Car() { ... }\u003c/code> inicializa los datos del objeto nuevo. Puede haber varios con parámetros distintos (sobrecarga), como en el Tema 7 PLUS."}, {"id": "poo03", "t": "poo", "q": "Solo se ha escrito \u003ccode>Car myCar1;\u003c/code> y en \u003ccode>draw()\u003c/code> se hace \u003ccode>myCar1.drive();\u003c/code>. ¿Qué pasa?", "code": null, "o": ["NullPointerException: la variable existe pero el objeto no se ha creado con new", "El coche se mueve", "Se crea un coche automáticamente", "Error de compilación porque falta size()"], "a": 0, "e": "Declarar no es crear. Falta \u003ccode>myCar1 = new Car();\u003c/code> en \u003ccode>setup()\u003c/code>."}, {"id": "poo04", "t": "poo", "q": "Con \u003ccode>myCar1 = new Car(color(255, 0, 0), 0, 100, 2);\u003c/code> y este constructor, ¿cuánto vale \u003ccode>xspeed\u003c/code>?", "code": "Car(color tempC, float tempXpos, float tempYpos, float tempXspeed) {\n  c = tempC;\n  xpos = tempXpos;\n  ypos = tempYpos;\n  xspeed = tempXspeed;\n}", "o": ["2", "100", "0", "255"], "a": 0, "e": "Los argumentos se asignan por orden: color, posición x, posición y y velocidad x. El cuarto, 2, es la velocidad."}, {"id": "poo05", "t": "poo", "q": "¿Qué sale por consola?", "code": "class Contador {\n  int n;\n  Contador(int inicio) {\n    n = inicio;\n  }\n  void sumar() {\n    n = n + 1;\n  }\n}\n\nvoid setup() {\n  Contador a = new Contador(5);\n  Contador b = new Contador(0);\n  a.sumar();\n  a.sumar();\n  b.sumar();\n  println(a.n + \" \" + b.n);\n}", "o": ["7 1", "8 0", "1 1", "7 7"], "a": 0, "e": "Cada objeto guarda sus propios datos. \u003ccode>a\u003c/code> empieza en 5 y suma dos veces (7); \u003ccode>b\u003c/code> empieza en 0 y suma una vez (1)."}, {"id": "poo06", "t": "poo", "q": "¿Qué falla en este código?", "code": "Car[] cars = new Car[3];\n\nvoid draw() {\n  cars[0].drive();\n  cars[0].display();\n}", "o": ["Falta crear cada coche con new dentro de un for: las casillas están vacías (null)", "Un array no puede guardar objetos", "Falta el tamaño del array", "drive() tendría que llevar parámetros"], "a": 0, "e": "\u003ccode>new Car[3]\u003c/code> crea el array con 3 casillas vacías, no los coches. Antes de usarlas: \u003ccode>for (int i = 0; i \u003c cars.length; i++) { cars[i] = new Car(); }\u003c/code>."}, {"id": "poo07", "t": "poo", "q": "¿Qué sale por consola?", "code": "class Rectangulo {\n  float w, h;\n  Rectangulo(float w_, float h_) {\n    w = w_;\n    h = h_;\n  }\n  float area() {\n    return w * h;\n  }\n}\n\nvoid setup() {\n  Rectangulo r = new Rectangulo(3, 4);\n  println(r.area());\n}", "o": ["12.0", "7.0", "12", "0.0"], "a": 0, "e": "El constructor guarda 3 y 4 en \u003ccode>w\u003c/code> y \u003ccode>h\u003c/code>. El método \u003ccode>area()\u003c/code> devuelve el producto como \u003ccode>float\u003c/code>."}, {"id": "poo08", "t": "poo", "q": "¿Para qué sirven los getters y setters (\u003ccode>getSpeed()\u003c/code>, \u003ccode>setSpeed(v)\u003c/code>)?", "code": null, "o": ["Para leer y cambiar los datos del objeto desde fuera de forma controlada (por ejemplo, rechazar una velocidad negativa)", "Para crear objetos", "Para dibujar el objeto", "Son obligatorios en cada clase"], "a": 0, "e": "Un setter puede validar: \u003ccode>if (v >= 0) { xspeed = v; }\u003c/code>. Así nadie deja el objeto en un estado imposible. Es lo que pide el problema 5 del Tema 7: acceder a los datos mediante funciones."}, {"id": "poo09", "t": "poo", "q": "La clase tiene dos constructores. ¿Cuál usa \u003ccode>new Car(0, 150, 1)\u003c/code>?", "code": "Car(color tempC, float tempXpos, float tempYpos, float tempXspeed) { ... }\n\nCar(float tempXpos, float tempYpos, float tempXspeed) {\n  c = color(random(255), random(255), random(255));\n  xpos = tempXpos;\n  ypos = tempYpos;\n  xspeed = tempXspeed;\n}", "o": ["El de 3 parámetros, que pone un color aleatorio", "El de 4 parámetros, con color 0", "Da error: hay dos constructores", "Ninguno"], "a": 0, "e": "Igual que con funciones: Processing elige el constructor por el número y tipo de argumentos. Es el \u003ccode>myCar4\u003c/code> del Tema 7 PLUS."}, {"id": "poo10", "t": "poo", "q": "¿Qué significa que una variable de una clase sea \u003ccode>static\u003c/code>?", "code": null, "o": ["Que todos los objetos de la clase comparten la misma variable", "Que no se puede cambiar nunca", "Que solo existe dentro del constructor", "Que es privada"], "a": 0, "e": "Es la respuesta del Tema 7 PLUS: si un objeto la cambia, cambia para todos. Que no se pueda cambiar es \u003ccode>final\u003c/code>."}, {"id": "poo11", "t": "poo", "q": "¿Qué significa \u003ccode>private\u003c/code> delante de una variable o un método?", "code": null, "o": ["Que solo se puede usar desde dentro de la propia clase", "Que es compartida por todos los objetos", "Que es una constante", "Que es más rápida"], "a": 0, "e": "Sirve para proteger los datos internos: desde fuera solo se accede con los métodos públicos (getters y setters)."}, {"id": "poo12", "t": "poo", "q": "En la clase Walker, ¿qué hace \u003ccode>myX = constrain(myX, 0, width);\u003c/code>?", "code": null, "o": ["Mantiene myX entre 0 y width, para que no salga de la ventana", "Pone myX a 0", "Suma width a myX", "Mueve el walker hacia el centro"], "a": 0, "e": "\u003ccode>constrain(valor, mín, máx)\u003c/code> recorta: por debajo de 0 da 0 y por encima de \u003ccode>width\u003c/code> da \u003ccode>width\u003c/code>."}, {"id": "poo13", "t": "poo", "q": "En la clase perseguidor, \u003ccode>myX += distanceX / vx;\u003c/code> con \u003ccode>vx = 10\u003c/code>. ¿Cómo se mueve la bola?", "code": null, "o": ["Cada frame avanza una décima parte de lo que le falta hasta el ratón: va frenando al acercarse", "Avanza 10 píxeles por frame", "Salta directamente al ratón", "Se aleja del ratón"], "a": 0, "e": "Es la «tortuga de Zenón» del ejercicio 7: avanza un trozo fijo de la distancia que queda, así que siempre va en línea recta y cada vez más despacio."}, {"id": "poo14", "t": "poo", "q": "¿Qué es un método?", "code": null, "o": ["Una función que está dentro de una clase y trabaja con los datos de ese objeto", "Una variable de la clase", "Otro nombre del constructor", "Una clase dentro de otra"], "a": 0, "e": "\u003ccode>drive()\u003c/code> y \u003ccode>display()\u003c/code> son métodos de \u003ccode>Car\u003c/code>. Se llaman con un punto, sobre un objeto concreto: \u003ccode>myCar1.drive();\u003c/code>."}, {"id": "poo15", "t": "poo", "q": "Tienes \u003ccode>Car[] myCars\u003c/code> con 30 coches creados. ¿Qué va en \u003ccode>draw()\u003c/code> para moverlos y dibujarlos?", "code": null, "o": ["for (int i = 0; i \u003c myCars.length; i++) { myCars[i].drive(); myCars[i].display(); }", "myCars.drive(); myCars.display();", "Car.drive(); Car.display();", "for (int i = 0; i \u003c 30; i++) { drive(i); display(i); }"], "a": 0, "e": "Los métodos se llaman sobre cada objeto, no sobre el array ni sobre la clase. Recorrerlo con \u003ccode>myCars.length\u003c/code> evita errores si cambias el número de coches."}, {"id": "bus01", "t": "bus", "q": "¿Qué sale por consola?", "code": "int[] listado1 = {30, -5, 21, -2, 30, 22, 1, 4, -20};\n\nvoid buscaValorMinimo(int[] v) {\n  int minimo = v[0];\n  for (int i = 1; i \u003c v.length; i++) {\n    if (v[i] \u003c minimo) {\n      minimo = v[i];\n    }\n  }\n  println(minimo);\n}", "o": ["-20", "30", "-5", "0"], "a": 0, "e": "Empieza con el primer valor y lo sustituye cada vez que encuentra uno menor. Es el \u003ccode>buscaValorMinimo\u003c/code> del problema 5 del Tema 6."}, {"id": "bus02", "t": "bus", "q": "Para buscar el mínimo, ¿por qué no conviene empezar con \u003ccode>int minimo = 0;\u003c/code>?", "code": null, "o": ["Si todos los valores son positivos, ninguno es menor que 0 y el resultado sería 0, que no está en el array", "Porque 0 no es un int", "Porque el bucle no empezaría", "No pasa nada, es lo correcto"], "a": 0, "e": "Hay que empezar con un valor del propio array (\u003ccode>v[0]\u003c/code>) o con uno enorme, como en la búsqueda de la comida más cercana del Proyecto 2."}, {"id": "bus03", "t": "bus", "q": "Las distancias del agente a 6 comidas son {230, 85, 140, 60, 300, 95}. ¿Qué comida es la más cercana?", "code": null, "o": ["La 3 (distancia 60)", "La 1 (distancia 85)", "La 0 (distancia 230)", "La 5 (distancia 95)"], "a": 0, "e": "Se recorren una vez guardando la menor distancia vista y su posición (índice). La menor es 60, en la posición 3. Es la pregunta 17 de la presentación del taller 1 del Proyecto 2."}, {"id": "bus04", "t": "bus", "q": "¿Qué sale por consola?", "code": "int[] v = {4, 8, 15, 16, 23, 42};\nint pos = -1;\nfor (int i = 0; i \u003c v.length; i++) {\n  if (v[i] == 16) {\n    pos = i;\n  }\n}\nprintln(pos);", "o": ["3", "16", "4", "-1"], "a": 0, "e": "Guarda la \u003cb>posición\u003c/b> donde encuentra el 16, no el valor. Los arrays empiezan en 0, así que el 16 está en la posición 3. Si no lo encontrara, quedaría -1."}, {"id": "bus05", "t": "bus", "q": "¿Qué sale por consola?", "code": "float[] notas = {5, 3.5, 7, 4.9, 9};\nint aprobados = 0;\nfor (int i = 0; i \u003c notas.length; i++) {\n  if (notas[i] >= 5) {\n    aprobados++;\n  }\n}\nprintln(aprobados);", "o": ["3", "4", "2", "5"], "a": 0, "e": "Cuenta las notas mayores o iguales que 5: 5, 7 y 9. El 4.9 no llega."}, {"id": "bus06", "t": "bus", "q": "En una búsqueda del máximo, ¿qué hay que guardar además del valor si después necesitas saber de qué elemento es?", "code": null, "o": ["Su posición (el índice i) en otra variable", "Nada más", "La longitud del array", "El valor anterior"], "a": 0, "e": "Dos variables: \u003ccode>maximo\u003c/code> y \u003ccode>posMax\u003c/code>. Cuando \u003ccode>v[i] > maximo\u003c/code>, actualizas las dos. Con la posición, luego sabes el nombre del alumno o qué comida es."}], "sims": [{"id": "s1", "titulo": "Examen de prueba 1", "ej": [{"id": "s1e1", "titulo": "Funciones", "puntos": 2, "enunciado": "\u003cp>\u003cb>a) (1,25 p)\u003c/b> Escribe la función \u003ccode>mediaPositivos\u003c/code>, que recibe un array de enteros y \u003cb>devuelve\u003c/b> la media de los valores mayores que 0. Si no hay ninguno, devuelve 0. Con \u003ccode>{4, -2, 6, 0, 5}\u003c/code> devuelve 5.0, y con \u003ccode>{-1, -3}\u003c/code>, 0.0.\u003c/p>\n\u003cp>\u003cb>b) (0,75 p)\u003c/b> ¿Qué sale por consola al ejecutar este programa?\u003c/p>", "codigo": "void setup() {\n  muestra(3);\n  muestra(2.5);\n  muestra(3, 4);\n}\n\nvoid muestra(int a) {\n  println(\"int \" + a);\n}\n\nvoid muestra(float a) {\n  println(\"float \" + a);\n}\n\nvoid muestra(int a, int b) {\n  muestra(a * b);\n}", "datos": [], "solucion": "// a)\nfloat mediaPositivos(int[] v) {\n  float suma = 0;\n  int cuantos = 0;\n  for (int i = 0; i \u003c v.length; i++) {\n    if (v[i] > 0) {\n      suma = suma + v[i];\n      cuantos++;\n    }\n  }\n  if (cuantos == 0) {\n    return 0;\n  }\n  return suma / cuantos;   // suma es float: la división tiene decimales\n}\n\n// b) Por consola sale:\n// int 3\n// float 2.5\n// int 12      (muestra(3, 4) llama a muestra(12), la versión int)", "salida": "5.0\n0.0\nint 3\nfloat 2.5\nint 12", "criterios": [["Cabecera correcta: devuelve float y recibe int[]", 0.25], ["Recorre el array con for y v.length", 0.25], ["Suma y cuenta solo los valores mayores que 0", 0.25], ["Devuelve 0 si no hay ninguno positivo", 0.25], ["Devuelve la media con decimales (suma float o conversión)", 0.25], ["b) Cada una de las tres líneas, bien y en orden (0,25 cada una)", 0.75]]}, {"id": "s1e2", "titulo": "Cambio de estado", "puntos": 2.5, "enunciado": "\u003cp>Haz un programa con una ventana de 400 × 400 y fondo blanco que tenga dos estados:\u003c/p>\n\u003cul>\u003cli>\u003cb>Estado 0:\u003c/b> un cuadrado rojo de 100 × 100 con la esquina superior izquierda en (150, 150).\u003c/li>\n\u003cli>\u003cb>Estado 1:\u003c/b> un círculo azul de diámetro 100 con el centro en (200, 200).\u003c/li>\u003c/ul>\n\u003cp>Un clic dentro del cuadrado pasa al estado 1, y un clic dentro del círculo vuelve al estado 0. Un clic fuera de la figura no hace nada. La tecla \u003ccode>r\u003c/code> o \u003ccode>R\u003c/code> vuelve al estado 0 desde cualquier estado. Dibuja cada estado con su propia función: \u003ccode>pantalla0()\u003c/code> y \u003ccode>pantalla1()\u003c/code>.\u003c/p>", "codigo": null, "datos": [], "solucion": "int estado = 0;\n\nvoid setup() {\n  size(400, 400);\n  noStroke();\n}\n\nvoid draw() {\n  background(255);\n  if (estado == 0) {\n    pantalla0();\n  } else if (estado == 1) {\n    pantalla1();\n  }\n}\n\nvoid pantalla0() {\n  fill(255, 0, 0);\n  rect(150, 150, 100, 100);\n}\n\nvoid pantalla1() {\n  fill(0, 0, 255);\n  circle(200, 200, 100);\n}\n\nvoid mousePressed() {\n  if (estado == 0) {\n    // dentro del cuadrado: entre los dos lados en x y en y\n    if (mouseX > 150 && mouseX \u003c 250 && mouseY > 150 && mouseY \u003c 250) {\n      estado = 1;\n    }\n  } else if (estado == 1) {\n    // dentro del círculo: distancia al centro menor que el radio\n    if (dist(mouseX, mouseY, 200, 200) \u003c 50) {\n      estado = 0;\n    }\n  }\n}\n\nvoid keyPressed() {\n  if (key == 'r' || key == 'R') {\n    estado = 0;\n  }\n}", "salida": "0 1 1 0 1 0", "criterios": [["Variable de estado y draw() con background() e if / else if", 0.5], ["Funciones pantalla0() y pantalla1() con las figuras correctas", 0.5], ["Clic dentro del cuadrado (4 condiciones con &&)", 0.5], ["Clic dentro del círculo (dist() menor que el radio)", 0.5], ["keyPressed() con key == 'r' || key == 'R'", 0.5]]}, {"id": "s1e3", "titulo": "Lectura de ficheros", "puntos": 2.5, "enunciado": "\u003cp>El fichero \u003ccode>notes.csv\u003c/code> del campus tiene una línea de cabecera y, en cada línea, el nombre de un alumno y sus 5 notas separadas por comas.\u003c/p>\n\u003cp>Escribe un programa que lo lea con \u003ccode>BufferedReader\u003c/code> y escriba por consola la media de cada alumno con el formato \u003ccode>Nombre: media\u003c/code>. Al final, escribe quién tiene la mejor media. Gestiona las excepciones con \u003ccode>try\u003c/code> / \u003ccode>catch\u003c/code>.\u003c/p>", "codigo": null, "datos": [["notes.csv", "Noms:,Nota P1,Nota P2,Nota P3,Nota P4,Nota P5\nJoan,2,4,3,5,4\nPere,6,7,8,6,6\nAnna,8,8,7,9,6\nJofre,3,2,0,4,4\nArnau,10,8,9,7,7\nCarles,9,0,0,8,0\nJoana,2,4,6,7,8\nAina,5,5,6,7,6\nJúlia,10,9,9,10,8\nTeresa,3,2,0,0,6\n"]], "solucion": "void setup() {\n  BufferedReader reader = createReader(\"notes.csv\");\n  String line = null;\n  String mejorNombre = \"\";\n  float mejorMedia = -1;\n  try {\n    line = reader.readLine();   // cabecera: no son datos\n    line = reader.readLine();\n    while (line != null) {\n      String[] p = split(line, ',');\n      float suma = 0;\n      for (int i = 1; i \u003c p.length; i++) {\n        suma = suma + float(p[i]);\n      }\n      float media = suma / (p.length - 1);\n      println(p[0] + \": \" + media);\n      if (media > mejorMedia) {\n        mejorMedia = media;\n        mejorNombre = p[0];\n      }\n      line = reader.readLine();\n    }\n    reader.close();\n  }\n  catch (IOException e) {\n    e.printStackTrace();\n  }\n  println(\"Mejor media: \" + mejorNombre + \" (\" + mejorMedia + \")\");\n}", "salida": "Joan: 3.6\nPere: 6.6\nAnna: 7.6\nJofre: 2.6\nArnau: 8.2\nCarles: 3.4\nJoana: 5.4\nAina: 5.8\nJúlia: 9.2\nTeresa: 2.2\nMejor media: Júlia (9.2)", "criterios": [["createReader() y try / catch (IOException e)", 0.5], ["Se salta la cabecera (un readLine() antes del bucle)", 0.25], ["Bucle while (line != null) con readLine() al final", 0.5], ["split(line, ',') y conversión con float()", 0.5], ["Media correcta de las 5 notas", 0.25], ["Búsqueda de la mejor media guardando el nombre", 0.5]]}, {"id": "s1e4", "titulo": "Programación orientada a objetos", "puntos": 3, "enunciado": "\u003cp>Crea la clase \u003ccode>Burbuja\u003c/code>, con los atributos \u003ccode>x\u003c/code>, \u003ccode>y\u003c/code>, \u003ccode>diametro\u003c/code> y \u003ccode>velocidad\u003c/code> (todos \u003ccode>float\u003c/code>).\u003c/p>\n\u003cp>\u003cb>a) (0,75 p)\u003c/b> Un constructor \u003ccode>Burbuja(float x_, float y_, float d_)\u003c/code> que guarde la posición y el diámetro y dé a \u003ccode>velocidad\u003c/code> un valor aleatorio entre 1 y 3.\u003c/p>\n\u003cp>\u003cb>b) (1,25 p)\u003c/b> Los métodos \u003ccode>subir()\u003c/code> (la burbuja sube \u003ccode>velocidad\u003c/code> píxeles; si sale por arriba, vuelve a entrar por abajo), \u003ccode>mostrar()\u003c/code>, \u003ccode>boolean contiene(float px, float py)\u003c/code> (dice si el punto está dentro de la burbuja) y el getter \u003ccode>getDiametro()\u003c/code>.\u003c/p>\n\u003cp>\u003cb>c) (1 p)\u003c/b> Un programa con un array de 20 burbujas, con posición aleatoria y diámetro entre 20 y 60, que las suba y las dibuje en cada frame. Al hacer clic, escribe por consola cuántas burbujas hay bajo el ratón.\u003c/p>", "codigo": null, "datos": [], "solucion": "Burbuja[] burbujas = new Burbuja[20];\n\nvoid setup() {\n  size(400, 400);\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    burbujas[i] = new Burbuja(random(width), random(height), random(20, 60));\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    burbujas[i].subir();\n    burbujas[i].mostrar();\n  }\n}\n\nvoid mousePressed() {\n  int cuantas = 0;\n  for (int i = 0; i \u003c burbujas.length; i++) {\n    if (burbujas[i].contiene(mouseX, mouseY)) {\n      cuantas++;\n    }\n  }\n  println(\"Burbujas bajo el ratón: \" + cuantas);\n}\n\nclass Burbuja {\n  float x, y, diametro, velocidad;\n\n  Burbuja(float x_, float y_, float d_) {\n    x = x_;\n    y = y_;\n    diametro = d_;\n    velocidad = random(1, 3);\n  }\n\n  void subir() {\n    y = y - velocidad;\n    if (y \u003c -diametro / 2) {        // ha salido por arriba\n      y = height + diametro / 2;    // vuelve a entrar por abajo\n    }\n  }\n\n  void mostrar() {\n    stroke(0, 100, 200);\n    fill(0, 150, 255, 80);\n    circle(x, y, diametro);\n  }\n\n  boolean contiene(float px, float py) {\n    return dist(px, py, x, y) \u003c diametro / 2;\n  }\n\n  float getDiametro() {\n    return diametro;\n  }\n}", "salida": "true false 40.0 true\nBurbujas bajo el ratón: 20", "criterios": [["a) Constructor con el nombre de la clase, sin tipo, guardando los parámetros", 0.5], ["a) velocidad = random(1, 3)", 0.25], ["b) subir() con la vuelta por abajo", 0.5], ["b) mostrar()", 0.25], ["b) contiene() devuelve boolean con dist() \u003c diametro / 2", 0.25], ["b) getDiametro() devuelve el atributo", 0.25], ["c) Array creado y cada burbuja creada con new en un for", 0.5], ["c) draw() recorre el array llamando a subir() y mostrar()", 0.25], ["c) mousePressed() cuenta con contiene()", 0.25]]}]}, {"id": "s2", "titulo": "Examen de prueba 2", "ej": [{"id": "s2e1", "titulo": "Funciones", "puntos": 2, "enunciado": "\u003cp>\u003cb>a) (1,25 p)\u003c/b> Escribe la función \u003ccode>boolean esCapicua3(int n)\u003c/code>, que devuelve \u003ccode>true\u003c/code> si \u003ccode>n\u003c/code> tiene tres cifras y la primera es igual a la última. Úsala en \u003ccode>setup()\u003c/code> para escribir, para cada número de \u003ccode>{121, 484, 123, 909, 77, 1991}\u003c/code>, una línea como \u003ccode>121: true\u003c/code>.\u003c/p>\n\u003cp>\u003cb>b) (0,75 p)\u003c/b> ¿Qué sale por consola?\u003c/p>", "codigo": "int a = 1;\n\nvoid setup() {\n  int b = doble(a);\n  a = a + 10;\n  println(a + \" \" + b);\n  println(doble(b));\n}\n\nint doble(int a) {\n  a = a * 2;\n  return a;\n}", "datos": [], "solucion": "// a)\nint[] numeros = {121, 484, 123, 909, 77, 1991};\n\nboolean esCapicua3(int n) {\n  if (n \u003c 100 || n > 999) {\n    return false;              // no tiene tres cifras\n  }\n  int unidades = n % 10;       // última cifra\n  int centenas = n / 100;      // primera cifra (división entera)\n  return unidades == centenas;\n}\n\nvoid setup() {\n  for (int i = 0; i \u003c numeros.length; i++) {\n    println(numeros[i] + \": \" + esCapicua3(numeros[i]));\n  }\n}\n\n// b) Por consola sale:\n// 11 2   (doble recibe una copia: la a global no cambia dentro de doble)\n// 4", "salida": "121: true\n484: true\n123: false\n909: true\n77: false\n1991: false\n11 2\n4", "criterios": [["Cabecera boolean esCapicua3(int n)", 0.25], ["Comprueba que tiene tres cifras", 0.25], ["Primera y última cifra con / y %", 0.25], ["Devuelve el resultado con return", 0.25], ["Bucle en setup() con el formato pedido", 0.25], ["b) Primera línea 11 2 (0,5) y segunda línea 4 (0,25)", 0.75]]}, {"id": "s2e2", "titulo": "Cambio de estado", "puntos": 2.5, "enunciado": "\u003cp>Programa un semáforo en una ventana de 200 × 500 con tres estados: 0 verde, 1 ámbar y 2 rojo. Las tres luces son círculos de diámetro 120 en x = 100 y en y = 100, 250 y 400. La luz del estado actual se pinta de su color y las otras dos de gris.\u003c/p>\n\u003cul>\u003cli>Dibuja cada luz con una función \u003ccode>dibujarLuz(float y, color c, boolean encendida)\u003c/code>.\u003c/li>\n\u003cli>La barra espaciadora avanza de estado: 0 → 1 → 2 → 0.\u003c/li>\n\u003cli>En el estado 2 (rojo), un clic dentro de la luz roja vuelve al verde.\u003c/li>\u003c/ul>", "codigo": null, "datos": [], "solucion": "int estado = 0;   // 0 verde, 1 ámbar, 2 rojo\n\nvoid setup() {\n  size(200, 500);\n  noStroke();\n}\n\nvoid draw() {\n  background(30);\n  dibujarLuz(100, color(0, 200, 0), estado == 0);\n  dibujarLuz(250, color(255, 170, 0), estado == 1);\n  dibujarLuz(400, color(220, 0, 0), estado == 2);\n}\n\nvoid dibujarLuz(float y, color c, boolean encendida) {\n  if (encendida) {\n    fill(c);\n  } else {\n    fill(70);\n  }\n  circle(100, y, 120);\n}\n\nvoid keyPressed() {\n  if (key == ' ') {\n    estado = estado + 1;\n    if (estado > 2) {\n      estado = 0;\n    }\n  }\n}\n\nvoid mousePressed() {\n  if (estado == 2 && dist(mouseX, mouseY, 100, 400) \u003c 60) {\n    estado = 0;\n  }\n}", "salida": "1 1 2 0 1 1 2 0", "criterios": [["Variable de estado y draw() que llama a dibujarLuz() tres veces", 0.5], ["dibujarLuz() con los tres parámetros y el if del boolean", 0.75], ["keyPressed() con key == ' ' y vuelta de 2 a 0", 0.75], ["mousePressed() solo en el estado 2 y con dist() \u003c 60", 0.5]]}, {"id": "s2e3", "titulo": "Lectura de ficheros", "puntos": 2.5, "enunciado": "\u003cp>El fichero \u003ccode>puntos.txt\u003c/code> tiene en cada línea una coordenada x y una y separadas por un tabulador, como el \u003ccode>positions.txt\u003c/code> del campus.\u003c/p>\n\u003cp>\u003cb>a) (2 p)\u003c/b> Léelo con \u003ccode>loadStrings()\u003c/code>. Dibuja un círculo de diámetro 10 en cada punto, une cada punto con el anterior con una línea y escribe por consola la x más grande y en qué posición del array está.\u003c/p>\n\u003cp>\u003cb>b) (0,5 p)\u003c/b> ¿Qué diferencia hay entre leer con \u003ccode>loadStrings()\u003c/code> y con \u003ccode>BufferedReader\u003c/code>?\u003c/p>", "codigo": null, "datos": [["puntos.txt", "40\t300\n120\t80\n200\t250\n310\t120\n380\t330\n260\t380\n"]], "solucion": "void setup() {\n  size(420, 420);\n  background(255);\n  String[] lineas = loadStrings(\"puntos.txt\");\n  int maxX = -1;\n  int posMax = -1;\n  float xAnt = 0, yAnt = 0;\n  for (int i = 0; i \u003c lineas.length; i++) {\n    String[] p = split(lineas[i], TAB);\n    int x = int(p[0]);\n    int y = int(p[1]);\n    fill(0);\n    circle(x, y, 10);\n    if (i > 0) {\n      line(xAnt, yAnt, x, y);   // une con el punto anterior\n    }\n    xAnt = x;\n    yAnt = y;\n    if (x > maxX) {\n      maxX = x;\n      posMax = i;\n    }\n  }\n  println(\"x máxima: \" + maxX + \" (posición \" + posMax + \")\");\n}\n\n// Teoría: loadStrings() carga todo el fichero de golpe en un String[]\n// (no pide try/catch); BufferedReader lee de una línea en una con\n// readLine() y necesita try/catch (IOException).", "salida": "x máxima: 380 (posición 4)", "criterios": [["loadStrings() y bucle for sobre las líneas", 0.25], ["split(…, TAB) en cada línea", 0.25], ["Conversión con int()", 0.25], ["Círculo en cada punto y línea con el anterior", 0.5], ["Búsqueda del máximo guardando la posición", 0.5], ["Escribe el resultado por consola", 0.25], ["b) Todo de golpe frente a línea a línea (y el try / catch)", 0.5]]}, {"id": "s2e4", "titulo": "Programación orientada a objetos", "puntos": 3, "enunciado": "\u003cp>Crea la clase \u003ccode>Coche\u003c/code> (a partir del \u003ccode>Car\u003c/code> de clase) con un color \u003ccode>c\u003c/code>, una posición \u003ccode>x\u003c/code> e \u003ccode>y\u003c/code> y una \u003ccode>velocidad\u003c/code> privada (\u003ccode>private\u003c/code>).\u003c/p>\n\u003cp>\u003cb>a) (1 p)\u003c/b> Dos constructores: uno que recibe color, x, y y velocidad, y otro que no recibe el color y lo genera al azar.\u003c/p>\n\u003cp>\u003cb>b) (1 p)\u003c/b> Los métodos \u003ccode>mover()\u003c/code> (avanza y, si sale por un lado, entra por el otro), \u003ccode>mostrar()\u003c/code>, el getter \u003ccode>getVelocidad()\u003c/code> y el setter \u003ccode>setVelocidad(float v)\u003c/code>, que solo acepta valores entre -5 y 5 (fuera de ese rango no cambia nada).\u003c/p>\n\u003cp>\u003cb>c) (1 p)\u003c/b> Un programa con 5 coches en filas distintas. Las teclas \u003ccode>+\u003c/code> y \u003ccode>-\u003c/code> suben y bajan 1 la velocidad de todos, usando el getter y el setter.\u003c/p>", "codigo": null, "datos": [], "solucion": "Coche[] coches = new Coche[5];\n\nvoid setup() {\n  size(600, 420);\n  for (int i = 0; i \u003c coches.length; i++) {\n    if (i == 0) {\n      coches[i] = new Coche(color(255, 0, 0), 0, 50, 2);\n    } else {\n      coches[i] = new Coche(0, 50 + i * 80, i);   // color aleatorio\n    }\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c coches.length; i++) {\n    coches[i].mover();\n    coches[i].mostrar();\n  }\n}\n\nvoid keyPressed() {\n  for (int i = 0; i \u003c coches.length; i++) {\n    if (key == '+') {\n      coches[i].setVelocidad(coches[i].getVelocidad() + 1);\n    } else if (key == '-') {\n      coches[i].setVelocidad(coches[i].getVelocidad() - 1);\n    }\n  }\n}\n\nclass Coche {\n  color c;\n  float x, y;\n  private float velocidad;\n\n  Coche(color c_, float x_, float y_, float v_) {\n    c = c_;\n    x = x_;\n    y = y_;\n    setVelocidad(v_);\n  }\n\n  Coche(float x_, float y_, float v_) {\n    c = color(random(255), random(255), random(255));\n    x = x_;\n    y = y_;\n    setVelocidad(v_);\n  }\n\n  void mover() {\n    x = x + velocidad;\n    if (x > width) {\n      x = 0;\n    } else if (x \u003c 0) {\n      x = width;\n    }\n  }\n\n  void mostrar() {\n    fill(c);\n    rectMode(CENTER);\n    rect(x, y, 40, 20);\n  }\n\n  float getVelocidad() {\n    return velocidad;\n  }\n\n  void setVelocidad(float v) {\n    if (v >= -5 && v \u003c= 5) {   // fuera del rango no cambia\n      velocidad = v;\n    }\n  }\n}", "salida": "3.0 -4.0 600.0 5.0 5.0", "criterios": [["a) Constructor con 4 parámetros", 0.5], ["a) Segundo constructor con color aleatorio", 0.5], ["b) mover() con las dos vueltas", 0.25], ["b) mostrar()", 0.25], ["b) Getter y setter con la comprobación del rango", 0.5], ["c) Array de 5 coches creados con new", 0.5], ["c) keyPressed() cambia todas las velocidades con getVelocidad() y setVelocidad()", 0.5]]}]}, {"id": "s3", "titulo": "Examen de prueba 3", "ej": [{"id": "s3e1", "titulo": "Funciones", "puntos": 2, "enunciado": "\u003cp>\u003cb>a) (1,25 p)\u003c/b> Escribe la función \u003ccode>int[] invertir(int[] v)\u003c/code>, que devuelve un array \u003cb>nuevo\u003c/b> con los elementos de \u003ccode>v\u003c/code> al revés, sin modificar \u003ccode>v\u003c/code>. Con \u003ccode>{1, 2, 3, 4}\u003c/code> devuelve \u003ccode>{4, 3, 2, 1}\u003c/code>.\u003c/p>\n\u003cp>\u003cb>b) (0,75 p)\u003c/b> ¿Qué sale por consola? Explica por qué.\u003c/p>", "codigo": "int n = 5;\nint[] v = {5};\n\nvoid setup() {\n  cambia(n, v);\n  println(n + \" \" + v[0]);\n}\n\nvoid cambia(int a, int[] b) {\n  a = a * 2;\n  b[0] = b[0] * 2;\n}", "datos": [], "solucion": "// a)\nint[] invertir(int[] v) {\n  int[] r = new int[v.length];\n  for (int i = 0; i \u003c v.length; i++) {\n    r[i] = v[v.length - 1 - i];\n  }\n  return r;\n}\n\n// b) Sale: 5 10\n// El int se pasa como copia: cambiar a no toca n.\n// El array no se copia: b y v son el mismo array, así que v[0] pasa a 10.", "salida": "4 3 2 1 | 1 2 3 4\n5 10", "criterios": [["Cabecera que devuelve int[]", 0.25], ["Crea un array nuevo del mismo tamaño", 0.25], ["Índice al revés: v.length - 1 - i", 0.5], ["return del array nuevo, sin tocar v", 0.25], ["b) Resultado 5 10 (0,25) y explicación copia frente a array (0,5)", 0.75]]}, {"id": "s3e2", "titulo": "Cambio de estado", "puntos": 2.5, "enunciado": "\u003cp>Haz un programa de 400 × 400 con tres pantallas:\u003c/p>\n\u003cul>\u003cli>\u003cb>0, menú:\u003c/b> dos botones (rectángulos de 200 × 60 con la esquina en (100, 150) y en (100, 250)) con los textos «Jugar» y «Ayuda».\u003c/li>\n\u003cli>\u003cb>1, juego:\u003c/b> un círculo que sigue al ratón.\u003c/li>\n\u003cli>\u003cb>2, ayuda:\u003c/b> el texto «Pulsa M para volver».\u003c/li>\u003c/ul>\n\u003cp>En el menú, un clic en un botón lleva a su pantalla. En el juego y en la ayuda, la tecla \u003ccode>m\u003c/code> o \u003ccode>M\u003c/code> vuelve al menú. Escribe una función \u003ccode>boolean dentro(float x, float y, float w, float h)\u003c/code> que diga si el ratón está dentro de un rectángulo, y úsala para los botones.\u003c/p>", "codigo": null, "datos": [], "solucion": "int estado = 0;   // 0 menú, 1 juego, 2 ayuda\n\nvoid setup() {\n  size(400, 400);\n  textAlign(CENTER, CENTER);\n  textSize(24);\n}\n\nvoid draw() {\n  background(240);\n  if (estado == 0) {\n    pantallaMenu();\n  } else if (estado == 1) {\n    pantallaJuego();\n  } else if (estado == 2) {\n    pantallaAyuda();\n  }\n}\n\nvoid pantallaMenu() {\n  fill(0, 120, 255);\n  rect(100, 150, 200, 60);\n  rect(100, 250, 200, 60);\n  fill(255);\n  text(\"Jugar\", 200, 180);\n  text(\"Ayuda\", 200, 280);\n}\n\nvoid pantallaJuego() {\n  fill(255, 80, 0);\n  circle(mouseX, mouseY, 40);\n}\n\nvoid pantallaAyuda() {\n  fill(0);\n  text(\"Pulsa M para volver\", 200, 200);\n}\n\nboolean dentro(float x, float y, float w, float h) {\n  return mouseX > x && mouseX \u003c x + w && mouseY > y && mouseY \u003c y + h;\n}\n\nvoid mouseClicked() {\n  if (estado == 0) {\n    if (dentro(100, 150, 200, 60)) {\n      estado = 1;\n    } else if (dentro(100, 250, 200, 60)) {\n      estado = 2;\n    }\n  }\n}\n\nvoid keyPressed() {\n  if ((estado == 1 || estado == 2) && (key == 'm' || key == 'M')) {\n    estado = 0;\n  }\n}", "salida": "0 2 2 0 1 1 0", "criterios": [["draw() con las tres pantallas, cada una en su función", 0.75], ["Función dentro() con retorno boolean y las 4 condiciones", 0.75], ["mouseClicked() solo en el menú, usando dentro()", 0.5], ["keyPressed() vuelve al menú con 'm' o 'M'", 0.5]]}, {"id": "s3e3", "titulo": "Lectura de ficheros", "puntos": 2.5, "enunciado": "\u003cp>El fichero \u003ccode>temperaturas.txt\u003c/code> tiene, en cada línea, el día, la mínima y la máxima, separados por tabuladores.\u003c/p>\n\u003cp>Como en el problema 17 del Tema 6, léelo con \u003ccode>BufferedReader\u003c/code> \u003cb>una línea en cada frame\u003c/b> de \u003ccode>draw()\u003c/code>. Por cada día, dibuja una barra de altura proporcional a la máxima. Cuando se acabe el fichero, escribe la media de las máximas y el día con más diferencia entre máxima y mínima, y para \u003ccode>draw()\u003c/code>.\u003c/p>", "codigo": null, "datos": [["temperaturas.txt", "Lun\t4\t12\nMar\t6\t15\nMié\t3\t10\nJue\t7\t18\nVie\t9\t16\nSáb\t5\t11\nDom\t2\t13\n"]], "solucion": "BufferedReader reader;\nString line;\nint dia = 0;\nfloat sumaMax = 0;\nint mayorAmplitud = -1;\nString diaMayor = \"\";\n\nvoid setup() {\n  size(420, 300);\n  background(255);\n  reader = createReader(\"temperaturas.txt\");\n}\n\nvoid draw() {\n  try {\n    line = reader.readLine();\n  } catch (IOException e) {\n    e.printStackTrace();\n    line = null;\n  }\n  if (line == null) {\n    println(\"Media de las máximas: \" + sumaMax / dia);\n    println(\"Mayor amplitud: \" + diaMayor + \" (\" + mayorAmplitud + \")\");\n    noLoop();                    // el fichero se ha acabado\n  } else {\n    String[] p = split(line, TAB);\n    int tMin = int(p[1]);\n    int tMax = int(p[2]);\n    fill(255, 120, 0);\n    rect(20 + dia * 55, height - tMax * 12, 40, tMax * 12);\n    sumaMax = sumaMax + tMax;\n    if (tMax - tMin > mayorAmplitud) {\n      mayorAmplitud = tMax - tMin;\n      diaMayor = p[0];\n    }\n    dia++;\n  }\n}", "salida": "Media de las máximas: 13.571428\nMayor amplitud: Jue (11)", "criterios": [["Canal global, createReader() en setup()", 0.25], ["readLine() dentro de try / catch en draw()", 0.5], ["Detecta el final (null) y para con noLoop()", 0.5], ["split(…, TAB) e int()", 0.25], ["Barra de altura proporcional a la máxima", 0.25], ["Media de las máximas", 0.25], ["Búsqueda del día con mayor amplitud", 0.5]]}, {"id": "s3e4", "titulo": "Programación orientada a objetos", "puntos": 3, "enunciado": "\u003cp>Basado en el Proyecto 2, sin vectores. Crea dos clases:\u003c/p>\n\u003cul>\u003cli>\u003ccode>Comida\u003c/code>: posición \u003ccode>x\u003c/code>, \u003ccode>y\u003c/code>, constructor con la posición y \u003ccode>mostrar()\u003c/code> (un círculo verde).\u003c/li>\n\u003cli>\u003ccode>Agente\u003c/code>: posición y \u003ccode>salud\u003c/code> (empieza en 100), con los métodos:\n\u003cul>\u003cli>\u003ccode>irHacia(float tx, float ty)\u003c/code>, que avanza un 5 % de la distancia que le falta en x y en y;\u003c/li>\n\u003cli>\u003ccode>int masCercana(Comida[] cs)\u003c/code>, que devuelve la posición en el array de la comida más cercana;\u003c/li>\n\u003cli>\u003ccode>comer(Comida c)\u003c/code>, que, si la comida está a menos de 10 píxeles, suma 10 de salud y mueve la comida a otro sitio al azar;\u003c/li>\n\u003cli>\u003ccode>mostrar()\u003c/code>.\u003c/li>\u003c/ul>\u003c/li>\u003c/ul>\n\u003cp>En \u003ccode>draw()\u003c/code>, el agente va hacia la comida más cercana de un array de 30 y se la come.\u003c/p>", "codigo": null, "datos": [], "solucion": "Agente agente;\nComida[] comidas = new Comida[30];\n\nvoid setup() {\n  size(500, 500);\n  agente = new Agente(width / 2, height / 2);\n  for (int i = 0; i \u003c comidas.length; i++) {\n    comidas[i] = new Comida(random(width), random(height));\n  }\n}\n\nvoid draw() {\n  background(255);\n  int k = agente.masCercana(comidas);   // índice de la comida más cercana\n  agente.irHacia(comidas[k].x, comidas[k].y);\n  agente.comer(comidas[k]);\n  for (int i = 0; i \u003c comidas.length; i++) {\n    comidas[i].mostrar();\n  }\n  agente.mostrar();\n}\n\nclass Comida {\n  float x, y;\n\n  Comida(float x_, float y_) {\n    x = x_;\n    y = y_;\n  }\n\n  void mostrar() {\n    noStroke();\n    fill(0, 180, 0);\n    circle(x, y, 8);\n  }\n}\n\nclass Agente {\n  float x, y;\n  int salud;\n\n  Agente(float x_, float y_) {\n    x = x_;\n    y = y_;\n    salud = 100;\n  }\n\n  void irHacia(float tx, float ty) {\n    x = x + (tx - x) * 0.05;\n    y = y + (ty - y) * 0.05;\n  }\n\n  int masCercana(Comida[] cs) {\n    int mejor = 0;\n    float record = dist(x, y, cs[0].x, cs[0].y);\n    for (int i = 1; i \u003c cs.length; i++) {\n      float d = dist(x, y, cs[i].x, cs[i].y);\n      if (d \u003c record) {\n        record = d;\n        mejor = i;\n      }\n    }\n    return mejor;\n  }\n\n  void comer(Comida c) {\n    if (dist(x, y, c.x, c.y) \u003c 10) {\n      salud = salud + 10;\n      c.x = random(width);     // la comida reaparece en otro sitio\n      c.y = random(height);\n    }\n  }\n\n  void mostrar() {\n    fill(255, 0, 0);\n    circle(x, y, 20);\n  }\n}", "salida": "1 105.0 110 true", "criterios": [["Clase Comida con constructor y mostrar()", 0.5], ["Clase Agente: atributos y constructor (salud = 100)", 0.5], ["irHacia() con el 5 % de la distancia", 0.25], ["masCercana(): búsqueda del mínimo devolviendo el índice", 0.75], ["comer() con dist() \u003c 10, salud += 10 y recolocar la comida", 0.5], ["Programa: array de 30 comidas creadas con new y draw() que las usa", 0.5]]}]}], "heroExcerpt": "Car[] coches = new Car[6];\ncolor[] tonos = {#F54E00, #26251E, #C08532, #6F9BD1, #DFA88F, #7FB38A};\n\nvoid setup() {\n  size(640, 330);\n  for (int i = 0; i \u003c coches.length; i++) {\n    coches[i] = new Car(tonos[i], random(width), 45 + i * 48, random(1, 3.5));\n  }\n}\n\nvoid draw() {\n  background(255);\n  for (int i = 0; i \u003c coches.length; i++) {\n    coches[i].drive();\n    coches[i].display();\n  }\n}\n\nclass Car {\n  color c;\n  float xpos, ypos, xspeed;\n\n  Car(color tempC, float tempXpos, float tempYpos, float tempXspeed) {\n    c = tempC;\n    xpos = tempXpos;\n    ypos = tempYpos;\n    xspeed = tempXspeed;\n  }\n\n  void display() {\n    noStroke();\n    fill(c);\n    rectMode(CENTER);\n    rect(xpos, ypos, 56, 22, 7);\n  }\n\n  void drive() {\n    xpos = xpos + xspeed;\n    if (xpos > width + 28) {\n      xpos = -28;\n    }\n  }\n}"};
+const TN = {fun:'Funciones', ret:'Retorno', est:'Estados y eventos', fic:'Ficheros', poo:'Objetos', bus:'Búsqueda', vec:'PVector'};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- estado y guardado ---------- */
+const KEY = 'fp-parcial2-v1';
+const def = () => ({examDate:'2026-12-14', ans:{}, plan:{}, sims:{}, quick:{}, updated:0});
+let S = def();
+try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+let ref = null, saving = false, again = false, tmr = null;
+function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (ref) { clearTimeout(tmr); tmr = setTimeout(flush, 1200); }
+}
+async function flush() {
+  if (!ref) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  try { await ref.set(JSON.parse(JSON.stringify(S))); syncNote(true); }
+  catch (e) { if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { ref = null; syncNote(false); } }
+  saving = false;
+  if (again) { again = false; flush(); }
+}
+function syncNote(on) { $('#sync').classList.toggle('on', on); $('#sync-t').textContent = on ? 'Guardado en tu cuenta' : 'Guardado en este navegador'; }
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const r = db.doc('data/users/' + id + '/progreso');
+    const snap = await r.get();
+    ref = r; syncNote(true);
+    const d = snap.exists ? snap.data() : null;
+    if (d && (d.updated || 0) > (S.updated || 0)) {
+      S = Object.assign(def(), JSON.parse(JSON.stringify(d)));
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      renderAll();
+    } else if (S.updated && (!d || S.updated > (d.updated || 0))) { flush(); }
+  } catch (e) {}
+})();
+
+/* ---------- resaltado al estilo del editor de Processing ---------- */
+const TYPES = new Set('void int float boolean char String color byte double long PImage PVector BufferedReader PrintWriter IOException'.split(' '));
+const KWS = new Set('if else for while do switch case break default return new class try catch null true false private public static final this extends continue'.split(' '));
+const FNS = new Set('size background fill noFill stroke noStroke strokeWeight ellipse rect circle square line point triangle text textSize textAlign rectMode ellipseMode println print random dist map constrain millis createReader readLine close split loadStrings loadImage image get red green blue str join createWriter flush noLoop loop min max abs sqrt sin cos add sub mult normalize limit mag printStackTrace setup draw mousePressed mouseClicked keyPressed parseInt parseFloat'.split(' '));
+const VARS = new Set('width height mouseX mouseY pmouseX pmouseY key keyCode frameCount TAB CENTER CORNER PI UP DOWN LEFT RIGHT'.split(' '));
+function hl(src) {
+  const out = []; let i = 0; const n = src.length;
+  const push = (cls, t) => out.push(cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t));
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '/') { let j = src.indexOf('\n', i); if (j < 0) j = n; push('tk-com', src.slice(i, j)); i = j; continue; }
+    if (c === '/' && src[i + 1] === '*') { let j = src.indexOf('*/', i + 2); j = j < 0 ? n : j + 2; push('tk-com', src.slice(i, j)); i = j; continue; }
+    if (c === '"' || c === "'") { let j = i + 1; while (j < n && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1; push('tk-str', src.slice(i, j + 1)); i = j + 1; continue; }
+    if (/[A-Za-z_]/.test(c)) {
+      let j = i; while (j < n && /[\w]/.test(src[j])) j++;
+      const w = src.slice(i, j); let k = j; while (k < n && src[k] === ' ') k++;
+      const call = src[k] === '(';
+      if (TYPES.has(w)) push('tk-type', w);
+      else if (KWS.has(w)) push('tk-kw', w);
+      else if (call && FNS.has(w)) push('tk-fn', w);
+      else if (VARS.has(w) || (w === 'mousePressed' && !call)) push('tk-var', w);
+      else push('', w);
+      i = j; continue;
+    }
+    push('', c); i++;
+  }
+  return out.join('').split('\n').map(l => '<span class="l">' + (l || ' ') + '</span>').join('');
+}
+function hlAll(root) { (root || document).querySelectorAll('pre.code code:not([data-hl])').forEach(el => { el.innerHTML = hl(el.textContent); el.dataset.hl = 1; }); }
+
+/* ---------- Processing.js bajo demanda ---------- */
+let pjsP = null;
+function loadPjs() {
+  if (window.Processing) return Promise.resolve();
+  if (!pjsP) pjsP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/processing.js/1.6.6/processing.min.js'; s.onload = res; s.onerror = () => { pjsP = null; rej(); }; document.head.appendChild(s); });
+  return pjsP;
+}
+const live = {};
+window.circle = (x, y, d) => window.__pjs && window.__pjs.ellipse(x, y, d, d);
+window.square = (x, y, s) => window.__pjs && window.__pjs.rect(x, y, s, s);
+function runSketch(name, canvas, src, files, logEl) {
+  if (live[name]) { try { live[name].exit(); } catch (e) {} }
+  const sk = Processing.compile(src);
+  sk.onLoad = p => {
+    window.__pjs = p;
+    p.split = (s, d) => String(s).split(typeof d === 'number' ? String.fromCharCode(d) : String(d));
+    p.loadStrings = f => { const ls = String((files || {})[f] || '').replace(/\r/g, '').split('\n'); if (ls.length && ls[ls.length - 1] === '') ls.pop(); return ls; };
+    p.createReader = f => { const ls = p.loadStrings(f); let k = 0; return {readLine: () => k < ls.length ? ls[k++] : null, close() {}}; };
+  };
+  if (logEl) { logEl.textContent = ''; Processing.logger = {println: (...a) => { logEl.textContent += a.join(' ') + '\n'; }, print: (...a) => { logEl.textContent += a.join(' '); }}; }
+  const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh);
+  live[name] = new Processing(fresh, sk);
+  return fresh;
+}
+function bindRuns() {
+  $$('.run-btn').forEach(b => b.onclick = async () => {
+    const name = b.dataset.run, st = document.querySelector('[data-stage="' + name + '"]');
+    st.hidden = false;
+    const files = DATA.demoFiles[name];
+    let fw = st.querySelector('.files');
+    if (files && !fw) {
+      fw = document.createElement('div'); fw.className = 'files';
+      fw.innerHTML = Object.keys(files).map(f => '<label class="lbl" for="f-' + name + '-' + f.replace(/\W/g, '') + '">data/' + esc(f) + ' (puedes editarlo)</label><textarea spellcheck="false" id="f-' + name + '-' + f.replace(/\W/g, '') + '" data-f="' + esc(f) + '">' + esc(files[f]) + '</textarea>').join('');
+      st.prepend(fw);
+    }
+    if (!st.querySelector('.note')) { const nt = document.createElement('p'); nt.className = 'note'; nt.textContent = 'Se ejecuta con Processing.js: los decimales de la consola pueden salir con más cifras que en Processing.'; st.append(nt); }
+    b.disabled = true; b.textContent = 'Cargando…';
+    try {
+      await loadPjs();
+      const cur = {}; if (fw) fw.querySelectorAll('textarea').forEach(t => cur[t.dataset.f] = t.value);
+      const cv = runSketch(name, st.querySelector('canvas'), DATA.demos[name], cur, st.querySelector('.console'));
+      cv.setAttribute('tabindex', '0'); cv.focus({preventScroll: true});
+      b.innerHTML = '<span aria-hidden="true">▶</span> Volver a ejecutar';
+    } catch (e) { st.querySelector('.console').textContent = 'No se ha podido cargar Processing.js. Copia el código en Processing para probarlo.'; b.innerHTML = '<span aria-hidden="true">▶</span> Ejecutar'; }
+    b.disabled = false;
+  });
+}
+
+/* ---------- fechas ---------- */
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const fmt = d => DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()];
+
+function renderCountdown() {
+  const ex = pd(S.examDate), n = Math.round((ex - today()) / 864e5);
+  $('#exam-date').value = S.examDate;
+  $('#cd-n').textContent = n > 0 ? n : (n === 0 ? 'Hoy' : '✓');
+  $('#cd-l').textContent = n > 1 ? 'días para el parcial' : n === 1 ? 'día para el parcial' : n === 0 ? 'es el parcial' : 'el parcial ya ha pasado';
+  $('#cd-d').textContent = fmt(ex);
+  $('#date-note').hidden = S.examDate !== '2026-12-14';
+}
+
+/* ---------- plan de estudio ---------- */
+const BLOCKS = [
+  {id:'b1', t:'fun', h:'Funciones y parámetros', tasks:[['Apuntes: funciones y parámetros','#apuntes','ap-fun'],['Formulario: tarjetas de funciones','#formulario','fun'],['Autoevaluación: Funciones','#test','fun']]},
+  {id:'b2', t:'ret', h:'Funciones con retorno', tasks:[['Apuntes: retorno','#apuntes','ap-ret'],['Autoevaluación: Retorno','#test','ret'],['Problemas 7–10 del Tema 6 en papel','#apuntes','ap-ret']]},
+  {id:'b3', t:'est', h:'Cambio de estado y eventos', tasks:[['Apuntes y los dos ejemplos ▶','#apuntes','ap-est'],['Autoevaluación: Estados y eventos','#test','est']]},
+  {id:'b4', t:'fic', h:'Lectura de ficheros', tasks:[['Apuntes: BufferedReader y loadStrings','#apuntes','ap-fic'],['Escribir de memoria la plantilla de lectura','#formulario','fic'],['Autoevaluación: Ficheros','#test','fic']]},
+  {id:'b5', t:'poo', h:'Objetos: clase, constructor, new', tasks:[['Apuntes: programación orientada a objetos','#apuntes','ap-poo'],['Autoevaluación: Objetos','#test','poo']]},
+  {id:'b6', t:'bus', h:'Arrays de objetos, getters y búsquedas', tasks:[['Apuntes: getters, setters y búsqueda','#apuntes','ap-bus'],['Autoevaluación: Búsqueda','#test','bus']]},
+  {id:'b7', t:'poo', h:'Examen de prueba 1', tasks:[['Hacerlo en 60 minutos','#examenes','s1'],['Corregirlo con los criterios','#examenes','s1']]},
+  {id:'b8', t:'fic', h:'Examen de prueba 2 y falladas', tasks:[['Hacerlo en 60 minutos y corregirlo','#examenes','s2'],['Repetir las preguntas falladas','#test','falladas']]},
+  {id:'b9', t:'est', h:'Examen de prueba 3', tasks:[['Hacerlo en 60 minutos y corregirlo','#examenes','s3'],['Repasar el formulario entero','#formulario','']]},
+  {id:'b10', t:'fun', h:'Repaso ligero', tasks:[['Test rápido de 20 preguntas','#examenes','quick'],['Solo las falladas y a descansar','#test','falladas']]}
+];
+function renderPlan() {
+  const t0 = today(), ex = pd(S.examDate);
+  const days = []; for (let d = new Date(t0); d < ex; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  const box = $('#plan');
+  if (!days.length) { box.innerHTML = '<div class="day exam"><div class="dh"><span class="dd">' + (ex < t0 ? 'Hecho' : 'Hoy') + '</span><span class="dw">' + esc(fmt(ex)) + '</span></div><h4>Parcial 2</h4></div>'; return; }
+  const per = days.map(() => []);
+  BLOCKS.forEach((b, i) => per[Math.min(days.length - 1, Math.floor(i * days.length / BLOCKS.length))].push(b));
+  let html = days.map((d, k) => {
+    const bs = per[k];
+    const body = bs.length ? bs.map(b => '<h4><span class="ttag t-' + b.t + '">' + esc(TN[b.t]) + '</span> ' + esc(b.h) + '</h4>' + b.tasks.map((t, j) => {
+      const id = b.id + '.' + j, on = !!S.plan[id];
+      return '<label class="task' + (on ? ' done' : '') + '"><input type="checkbox" data-task="' + id + '"' + (on ? ' checked' : '') + '><span><a href="' + t[1] + '" data-go="' + esc(t[2]) + '">' + esc(t[0]) + '</a></span></label>';
+    }).join('')).join('') : '<p class="small muted" style="margin:0">Día libre: repasa lo que más te cueste.</p>';
+    const isT = k === 0;
+    return '<div class="day' + (isT ? ' today' : '') + '"><div class="dh"><span class="dd">' + d.getDate() + ' ' + MES[d.getMonth()].slice(0, 3) + '</span><span class="dw">' + (isT ? 'hoy, ' : '') + DIA[d.getDay()] + '</span></div>' + body + '</div>';
+  }).join('');
+  html += '<div class="day exam"><div class="dh"><span class="dd">' + ex.getDate() + ' ' + MES[ex.getMonth()].slice(0, 3) + '</span><span class="dw">' + DIA[ex.getDay()] + '</span></div><h4>Parcial 2 · Bloque 2</h4><p class="small" style="margin:0;opacity:.8">Lleva el formulario en la cabeza: anatomía de una función, plantilla de estados, lectura con BufferedReader y plantilla de clase.</p></div>';
+  box.innerHTML = html;
+}
+const DATES = [
+  ['7–8 dic', 'lunes y martes', 'Festivos: no hay clase.'],
+  ['14 dic', 'lunes', 'Parcial 2 (probable). Sesión 14 del plan de trabajo: «Examen Parcial Bloque 2» y repaso.', true],
+  ['18 dic', 'viernes', 'Último día de clase antes de Navidad. El 21 y el 22 no hay clase.'],
+  ['23 dic – 6 ene', 'vacaciones', 'Navidad.'],
+  ['7–8 ene', 'jueves y viernes', 'Últimos días de clase. El plan pone la entrega del Proyecto 2 en la sesión 15: confirma el día (el lunes 4 es festivo).'],
+  ['11–20 ene', 'evaluación ordinaria', 'Examen final (sesión 16 del plan): 20 %, recuperable.'],
+  ['21 ene', 'jueves', 'Notas provisionales.'],
+  ['22 ene', 'viernes', 'Revisión de notas.'],
+  ['25–29 ene', 'evaluación complementaria', 'Recuperaciones (hasta el 50 % de la asignatura).']
+];
+function renderDates() {
+  $('#dates').innerHTML = DATES.map(d => '<div class="drow' + (d[3] ? ' key' : '') + '"><div class="dt">' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></div><p>' + esc(d[2]) + '</p></div>').join('');
+}
+
+/* ---------- navegación ---------- */
+const VIEWS = ['inicio', 'calendario', 'apuntes', 'formulario', 'test', 'examenes'];
+let pendingGo = null;
+function route() {
+  const h = (location.hash || '#inicio').slice(1);
+  const v = VIEWS.includes(h) ? h : 'inicio';
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (pendingGo) { const g = pendingGo; pendingGo = null; go(v, g); } else window.scrollTo(0, 0);
+}
+function go(v, g) {
+  if (v === 'apuntes' && g) { const el = document.getElementById(g); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 30); return; }
+  if (v === 'formulario') { fTopic = TN[g] ? g : 'all'; renderForm(); window.scrollTo(0, 0); return; }
+  if (v === 'test') { if (g === 'falladas') { qMode = 'fail'; qTopic = 'all'; } else if (TN[g]) { qTopic = g; qMode = 'all'; } qPos = 0; renderQuiz(); window.scrollTo(0, 0); return; }
+  if (v === 'examenes') { if (g === 'quick') startQuick(); else if (g) openSim(g); return; }
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-go]'); if (!a) return;
+  pendingGo = a.dataset.go;
+  if (location.hash === a.getAttribute('href')) { e.preventDefault(); route(); }
+});
+window.addEventListener('hashchange', route);
+
+/* ---------- apuntes: índice activo ---------- */
+function bindToc() {
+  const links = $$('#toc a');
+  links.forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById(a.dataset.sec); if (el) el.scrollIntoView({block: 'start'}); });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.dataset.sec === en.target.id)); }), {rootMargin: '-35% 0px -60% 0px'});
+  $$('section.ap').forEach(s => io.observe(s));
+}
+
+/* ---------- formulario ---------- */
+let fTopic = 'all';
+function renderForm() {
+  const q = $('#f-q').value.trim().toLowerCase();
+  const ts = ['all', ...new Set(DATA.form.map(x => x.t))];
+  $('#f-chips').innerHTML = ts.map(t => '<button type="button" class="chip" data-ft="' + t + '" aria-pressed="' + (fTopic === t) + '">' + (t === 'all' ? 'Todo' : esc(TN[t])) + '</button>').join('');
+  $$('#f-chips button').forEach(b => b.onclick = () => { fTopic = b.dataset.ft; renderForm(); });
+  const list = DATA.form.filter(x => (fTopic === 'all' || x.t === fTopic) && (!q || (x.titulo + ' ' + x.code + ' ' + x.nota).toLowerCase().includes(q)));
+  $('#f-grid').innerHTML = list.length ? list.map(x => '<div class="f-card"><h3>' + esc(x.titulo) + ' <span class="ttag t-' + x.t + '">' + esc(TN[x.t]) + '</span></h3><pre class="code"><code>' + esc(x.code) + '</code></pre><p class="f-nota">' + x.nota + '</p></div>').join('') : '<p class="empty">No hay ninguna tarjeta con esa palabra.</p>';
+  hlAll($('#f-grid'));
+}
+
+/* ---------- test ---------- */
+const Q = DATA.questions;
+let qTopic = 'all', qMode = 'all', qPos = 0, qOrder = {}, qDone = null;
+function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h = Math.imul(h ^ h >>> 15, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+function orderFor(q) {
+  if (!qOrder[q.id]) { const r = seeded(q.id + (S.ans[q.id] ? S.ans[q.id].n : 0)); const o = q.o.map((_, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } qOrder[q.id] = o; }
+  return qOrder[q.id];
+}
+function qList() {
+  return Q.filter(q => (qTopic === 'all' || q.t === qTopic) && (qMode === 'all' || (qMode === 'fail' && S.ans[q.id] && !S.ans[q.id].ok) || (qMode === 'new' && !S.ans[q.id])));
+}
+function renderQuiz() {
+  const tops = ['all', 'fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#q-topics').innerHTML = tops.map(t => '<button type="button" class="chip" data-qt="' + t + '" aria-pressed="' + (qTopic === t) + '">' + (t === 'all' ? 'Todos los temas' : esc(TN[t])) + ' <span class="muted num">' + Q.filter(q => t === 'all' || q.t === t).length + '</span></button>').join('');
+  const nf = Q.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length, nn = Q.filter(q => !S.ans[q.id]).length;
+  $('#q-modes').innerHTML = [['all', 'Todas'], ['new', 'Sin responder · ' + nn], ['fail', 'Falladas · ' + nf]].map(m => '<button type="button" class="chip" data-qm="' + m[0] + '" aria-pressed="' + (qMode === m[0]) + '">' + esc(m[1]) + '</button>').join('');
+  $$('#q-topics button').forEach(b => b.onclick = () => { qTopic = b.dataset.qt; qPos = 0; qDone = null; renderQuiz(); });
+  $$('#q-modes button').forEach(b => b.onclick = () => { qMode = b.dataset.qm; qPos = 0; qDone = null; renderQuiz(); });
+  const L = qList();
+  $('#q-prog').style.width = L.length ? (100 * Math.min(qPos, L.length) / L.length) + '%' : '0';
+  const box = $('#q-box');
+  if (!L.length) { box.innerHTML = '<div class="q empty">' + (qMode === 'fail' ? 'No tienes preguntas falladas aquí. Bien.' : 'No quedan preguntas sin responder en este tema.') + '</div>'; renderStats(); return; }
+  if (qPos >= L.length) {
+    const ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+    box.innerHTML = '<div class="q"><p class="q-stem">Has llegado al final: ' + ok + ' de ' + L.length + ' bien.</p><div class="row"><button type="button" class="pri" id="q-again">Volver a empezar</button>' + (nf ? '<button type="button" id="q-fails">Repetir las falladas</button>' : '') + '</div></div>';
+    $('#q-again').onclick = () => { qPos = 0; qOrder = {}; renderQuiz(); };
+    if ($('#q-fails')) $('#q-fails').onclick = () => { qMode = 'fail'; qPos = 0; qOrder = {}; renderQuiz(); };
+    renderStats(); return;
+  }
+  const q = L[qPos], o = orderFor(q), mono = !!q.code && /sale|escribe|orden|devuelve <code>dimeSi/.test(q.q) && q.o.some(x => x.includes('\n') || /^[-\d. ]+$/.test(x));
+  box.innerHTML = '<div class="q"><div class="q-meta"><span class="ttag t-' + q.t + '">' + esc(TN[q.t]) + '</span><span class="num">' + (qPos + 1) + ' / ' + L.length + '</span></div>' +
+    '<p class="q-stem">' + q.q + '</p>' + (q.code ? '<figure class="ed" style="margin:12px 0"><pre class="code"><code>' + esc(q.code) + '</code></pre></figure>' : '') +
+    '<div class="opts">' + o.map((oi, k) => '<button type="button" data-oi="' + oi + '"><span class="k">' + 'ABCD'[k] + '</span><span class="tx' + (mono || q.o[oi].includes('\n') ? ' mono' : '') + '">' + (q.o[oi].includes('<') ? esc(q.o[oi]) : esc(q.o[oi])) + '</span></button>').join('') + '</div>' +
+    '<div id="q-expl"></div><div class="qnav"><button type="button" id="q-prev"' + (qPos ? '' : ' disabled') + '>Anterior</button><button type="button" class="pri" id="q-next">' + (qDone === q.id ? 'Siguiente' : 'Saltar') + '</button></div><p class="keyhint">Teclas: A–D o 1–4 para responder, → o Intro para seguir.</p></div>';
+  hlAll(box);
+  $$('#q-box .opts button').forEach(b => b.onclick = () => answer(q, +b.dataset.oi));
+  $('#q-prev').onclick = () => { qPos = Math.max(0, qPos - 1); qDone = null; renderQuiz(); };
+  $('#q-next').onclick = () => { qPos++; qDone = null; renderQuiz(); };
+  if (qDone === q.id) showAnswer(q, S.ans[q.id].last);
+  renderStats();
+}
+function answer(q, oi) {
+  if (qDone === q.id) return;
+  const ok = oi === q.a, a = S.ans[q.id] || {n: 0, ok: false};
+  a.n++; a.ok = ok; a.last = oi; S.ans[q.id] = a; qDone = q.id; save();
+  showAnswer(q, oi); renderBadge();
+  $('#q-next').textContent = 'Siguiente';
+}
+function showAnswer(q, oi) {
+  $$('#q-box .opts button').forEach(b => { const k = +b.dataset.oi; b.disabled = true; if (k === q.a) b.classList.add('right'); else if (k === oi) b.classList.add('wrong'); });
+  const ok = oi === q.a;
+  $('#q-expl').innerHTML = '<div class="expl"><span class="v ' + (ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>';
+}
+function renderStats() {
+  const tops = ['fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#q-stats').innerHTML = tops.map(t => { const L = Q.filter(q => q.t === t), ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length; return '<div class="stat t-' + t + '"><span>' + esc(TN[t]) + '</span><div class="meter"><span style="width:' + (100 * ok / L.length) + '%"></span></div><span class="num">' + ok + ' / ' + L.length + '</span></div>'; }).join('');
+}
+function renderBadge() { const nf = Q.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length; $('#nfail').textContent = nf || ''; }
+$('#q-reset').onclick = () => $('#q-confirm').classList.add('on');
+$('#q-no').onclick = () => $('#q-confirm').classList.remove('on');
+$('#q-yes').onclick = () => { S.ans = {}; qOrder = {}; qPos = 0; qDone = null; save(); $('#q-confirm').classList.remove('on'); renderQuiz(); renderBadge(); renderHome(); };
+document.addEventListener('keydown', e => {
+  if (!$('#v-test').classList.contains('on') || e.target.closest('input,textarea')) return;
+  const k = e.key.toUpperCase(), idx = 'ABCD'.indexOf(k) >= 0 ? 'ABCD'.indexOf(k) : '1234'.indexOf(k);
+  const bs = $$('#q-box .opts button');
+  if (idx >= 0 && bs[idx] && !bs[idx].disabled) { bs[idx].click(); e.preventDefault(); }
+  else if ((e.key === 'ArrowRight' || e.key === 'Enter') && $('#q-next')) { $('#q-next').click(); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' && $('#q-prev') && !$('#q-prev').disabled) { $('#q-prev').click(); e.preventDefault(); }
+});
+
+/* ---------- exámenes de prueba ---------- */
+let simTimer = null, simLeft = 0, simRun = false, curSim = null, quick = null;
+function renderSimList() {
+  $('#sim-pick').innerHTML = DATA.sims.map(s => { const st = S.sims[s.id] || {}; const sc = st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '';
+    return '<button type="button" class="sim-card" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + sc + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">60 minutos orientativos</span></button>'; }).join('') +
+    '<button type="button" class="sim-card" data-sim="quick"><h3>Test rápido' + (S.quick.best != null ? '<span class="pill">Mejor: ' + S.quick.best + ' / 20</span>' : '') + '</h3><ul><li>20 preguntas al azar del banco</li><li>20 minutos</li><li>Las falladas van a tu lista</li></ul><span class="small muted">Para el último día</span></button>';
+  $$('#sim-pick .sim-card').forEach(b => b.onclick = () => b.dataset.sim === 'quick' ? startQuick() : openSim(b.dataset.sim));
+}
+function stopTimer() { clearInterval(simTimer); simTimer = null; simRun = false; }
+function tick(onEnd) { simLeft--; drawTimer(); if (simLeft <= 0) { stopTimer(); drawTimer(); if (onEnd) onEnd(); } }
+function drawTimer() { const t = $('#sim-time'); if (!t) return; const m = Math.floor(Math.max(0, simLeft) / 60), s = Math.max(0, simLeft) % 60; t.textContent = m + ':' + String(s).padStart(2, '0'); t.classList.toggle('low', simLeft <= 300); const b = $('#sim-play'); if (b) b.textContent = simRun ? 'Pausa' : (simLeft <= 0 ? 'Tiempo' : 'Empezar'); }
+function headHTML(title) { return '<div class="sim-head"><button type="button" id="sim-back">← Exámenes</button><b>' + esc(title) + '</b><span class="row"><span class="timer" id="sim-time"></span><button type="button" class="pri" id="sim-play">Empezar</button><button type="button" id="sim-reset">Reiniciar</button></span></div>'; }
+function bindHead(secs, onEnd) {
+  stopTimer(); simLeft = secs; drawTimer();
+  $('#sim-back').onclick = () => { stopTimer(); $('#sim-view').hidden = true; $('#sim-list').hidden = false; curSim = null; quick = null; renderSimList(); window.scrollTo(0, 0); };
+  $('#sim-play').onclick = () => { if (simLeft <= 0) return; if (simRun) { stopTimer(); } else { simRun = true; simTimer = setInterval(() => tick(onEnd), 1000); } drawTimer(); };
+  $('#sim-reset').onclick = () => { stopTimer(); simLeft = secs; drawTimer(); };
+}
+function openSim(id) {
+  const s = DATA.sims.find(x => x.id === id); if (!s) return;
+  curSim = s; quick = null;
+  const st = S.sims[id] = S.sims[id] || {text: {}, crit: {}};
+  $('#sim-list').hidden = true; const V = $('#sim-view'); V.hidden = false;
+  V.innerHTML = headHTML(s.titulo) + s.ej.map((e, k) => {
+    const crit = st.crit[e.id] || [];
+    return '<div class="ex" id="ex-' + e.id + '"><h3><span>Ejercicio ' + (k + 1) + ' · ' + esc(e.titulo) + '</span><span class="pts">' + String(e.puntos).replace('.', ',') + ' puntos</span></h3>' + e.enunciado +
+      (e.codigo ? '<figure class="ed"><pre class="code"><code>' + esc(e.codigo) + '</code></pre></figure>' : '') +
+      (e.datos || []).map(d => '<figure class="ed"><div class="ed-h"><span class="ed-tab">data/' + esc(d[0]) + '</span></div><pre class="code"><code>' + esc(d[1].replace(/\n$/, '')) + '</code></pre></figure>').join('') +
+      '<label class="lbl" for="ans-' + e.id + '">Tu respuesta (se guarda sola)</label><textarea class="ans" id="ans-' + e.id + '" data-ex="' + e.id + '" spellcheck="false" placeholder="Escribe aquí tu código o haz el ejercicio en papel.">' + esc(st.text[e.id] || '') + '</textarea>' +
+      '<details class="sol"><summary class="btn" style="margin-top:12px">Ver la solución y puntuarme</summary>' +
+      '<figure class="ed"><div class="ed-h"><span class="ed-tab">solución</span></div><pre class="code"><code>' + esc(e.solucion) + '</code></pre>' + (e.salida ? '<div class="ed-out"><span>Salida al probar la solución en Processing 4</span><pre>' + esc(e.salida) + '</pre></div>' : '') + '</figure>' +
+      '<div class="crit">' + e.criterios.map((c, j) => '<label><input type="checkbox" data-ex="' + e.id + '" data-j="' + j + '"' + (crit[j] ? ' checked' : '') + '><span>' + esc(c[0]) + '</span><span class="p">' + String(c[1]).replace('.', ',') + '</span></label>').join('') + '</div></details></div>';
+  }).join('') + '<div class="ex score" id="sim-score"></div>';
+  hlAll(V);
+  bindHead(3600, null);
+  let tt = null;
+  $$('#sim-view textarea.ans').forEach(t => t.oninput = () => { st.text[t.dataset.ex] = t.value; clearTimeout(tt); tt = setTimeout(save, 600); });
+  $$('#sim-view .crit input').forEach(c => c.onchange = () => { const a = st.crit[c.dataset.ex] = st.crit[c.dataset.ex] || []; a[+c.dataset.j] = c.checked; simScore(); save(); });
+  simScore(); window.scrollTo(0, 0);
+}
+function simScore() {
+  const s = curSim, st = S.sims[s.id]; let tot = 0, any = false;
+  s.ej.forEach(e => (st.crit[e.id] || []).forEach((v, j) => { if (v) { tot += e.criterios[j][1]; any = true; } }));
+  tot = Math.round(tot * 100) / 100;
+  st.score = any ? tot : null;
+  $('#sim-score').innerHTML = '<div><span class="lbl">Tu nota con los criterios</span><div class="big">' + (any ? String(tot).replace('.', ',') : '–') + ' <span class="muted" style="font-size:1rem">/ 10</span></div></div><p class="small muted" style="margin:0;max-width:52ch">Marca en cada solución los criterios que has cumplido. Si tu código es distinto pero hace lo mismo, cuenta.</p>';
+}
+function startQuick() {
+  $('#sim-list').hidden = true; const V = $('#sim-view'); V.hidden = false; curSim = null;
+  const r = seeded('q' + Date.now()), pool = Q.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  quick = {qs: pool.slice(0, 20), pos: 0, ok: 0, done: {}};
+  V.innerHTML = headHTML('Test rápido') + '<div class="quiz" id="qk"></div>';
+  bindHead(1200, endQuick); renderQuick(); window.scrollTo(0, 0);
+}
+function renderQuick() {
+  const box = $('#qk'); if (!box || !quick) return;
+  if (quick.pos >= quick.qs.length) return endQuick();
+  const q = quick.qs[quick.pos], o = orderFor(q);
+  box.innerHTML = '<div class="progress"><span style="width:' + (100 * quick.pos / 20) + '%"></span></div><div class="q"><div class="q-meta"><span class="ttag t-' + q.t + '">' + esc(TN[q.t]) + '</span><span class="num">' + (quick.pos + 1) + ' / 20 · ' + quick.ok + ' bien</span></div><p class="q-stem">' + q.q + '</p>' +
+    (q.code ? '<figure class="ed" style="margin:12px 0"><pre class="code"><code>' + esc(q.code) + '</code></pre></figure>' : '') +
+    '<div class="opts">' + o.map((oi, k) => '<button type="button" data-oi="' + oi + '"><span class="k">' + 'ABCD'[k] + '</span><span class="tx' + (q.o[oi].includes('\n') ? ' mono' : '') + '">' + esc(q.o[oi]) + '</span></button>').join('') + '</div><div id="qk-expl"></div><div class="qnav"><span></span><button type="button" class="pri" id="qk-next" disabled>Siguiente</button></div></div>';
+  hlAll(box);
+  if (!simRun && simLeft > 0) $('#sim-play').click();
+  $$('#qk .opts button').forEach(b => b.onclick = () => {
+    const oi = +b.dataset.oi, ok = oi === q.a, a = S.ans[q.id] || {n: 0, ok: false};
+    a.n++; a.ok = ok; a.last = oi; S.ans[q.id] = a; if (ok) quick.ok++; save(); renderBadge();
+    $$('#qk .opts button').forEach(x => { const k = +x.dataset.oi; x.disabled = true; if (k === q.a) x.classList.add('right'); else if (k === oi) x.classList.add('wrong'); });
+    $('#qk-expl').innerHTML = '<div class="expl"><span class="v ' + (ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>';
+    const n = $('#qk-next'); n.disabled = false; n.focus({preventScroll: true});
+    n.onclick = () => { quick.pos++; renderQuick(); };
+  });
+}
+function endQuick() {
+  if (!quick) return; stopTimer(); drawTimer();
+  const best = S.quick.best == null ? quick.ok : Math.max(S.quick.best, quick.ok); S.quick.best = best; save();
+  const box = $('#qk'); if (box) box.innerHTML = '<div class="q"><p class="q-stem">' + quick.ok + ' de 20 bien' + (simLeft <= 0 ? ' (se acabó el tiempo)' : '') + '.</p><p class="muted">Tu mejor resultado: ' + best + ' / 20. Las que has fallado están en Autoevaluación → Falladas.</p><div class="row"><button type="button" class="pri" id="qk-again">Otro test rápido</button><a class="btn" href="#test" data-go="falladas">Repasar falladas</a></div></div>';
+  if ($('#qk-again')) $('#qk-again').onclick = startQuick;
+}
+
+/* ---------- inicio ---------- */
+function renderHome() {
+  const tops = ['fun', 'ret', 'est', 'fic', 'poo', 'bus'];
+  $('#topics').innerHTML = tops.map(t => '<a class="ttag t-' + t + '" style="text-decoration:none" href="#apuntes" data-go="ap-' + t + '">' + esc(TN[t]) + '</a>').join('');
+  const ans = Q.filter(q => S.ans[q.id]).length, ok = Q.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+  const tasks = BLOCKS.reduce((n, b) => n + b.tasks.length, 0), done = Object.values(S.plan).filter(Boolean).length;
+  const sims = DATA.sims.filter(s => S.sims[s.id] && S.sims[s.id].score != null).map(s => s.titulo.replace('Examen de prueba ', 'N.º ') + ': ' + String(S.sims[s.id].score).replace('.', ','));
+  $('#home-prog').innerHTML = '<div class="stat"><span>Test</span><div class="meter"><span style="width:' + (100 * ok / Q.length) + '%"></span></div><span class="num">' + ok + ' / ' + Q.length + '</span></div>' +
+    '<div class="stat"><span>Plan de estudio</span><div class="meter"><span style="width:' + (100 * Math.min(done, tasks) / tasks) + '%"></span></div><span class="num">' + Math.min(done, tasks) + ' / ' + tasks + '</span></div>' +
+    '<p class="small muted" style="margin:8px 0 0">' + (ans ? (ans - ok) + ' falladas por repasar. ' : 'Aún no has respondido ninguna pregunta. ') + (sims.length ? 'Exámenes: ' + esc(sims.join(' · ')) + '.' : 'Aún no has hecho ningún examen de prueba.') + '</p>';
+}
+function renderAll() { renderCountdown(); renderPlan(); renderHome(); renderBadge(); renderQuiz(); renderForm(); renderSimList(); }
+
+/* ---------- arranque ---------- */
+$('#hero-code code').textContent = DATA.heroExcerpt;
+hlAll();
+renderDates(); renderAll(); bindRuns(); bindToc(); route();
+$('#exam-date').onchange = e => { if (e.target.value) { S.examDate = e.target.value; save(); renderCountdown(); renderPlan(); } };
+$('#plan').addEventListener('change', e => { const c = e.target.closest('input[data-task]'); if (!c) return; S.plan[c.dataset.task] = c.checked; c.closest('.task').classList.toggle('done', c.checked); save(); renderHome(); });
+$('#f-q').oninput = renderForm;
+window.addEventListener('load', () => {
+  const still = $('#hero-still');
+  loadPjs().then(() => {
+    const cv = runSketch('hero', $('#hero-cv'), DATA.demos.hero, {}, null);
+    still.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { try { live.hero.noLoop(); } catch (e) {} }, 400);
+  }).catch(() => { still.textContent = 'El ejemplo no se ha podido cargar. El código está a la izquierda.'; });
+});
+}
+</script>

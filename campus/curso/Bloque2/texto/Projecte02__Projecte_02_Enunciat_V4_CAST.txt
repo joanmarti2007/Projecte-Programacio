@@ -1,0 +1,449 @@
+Enunciado Proyecto 2 – Fundamentos de
+Programación
+Braitenberg & Algoritmos
+Genéticos
+El objetivo principal del proyecto es asentar los conocimientos básicos
+estudiados hasta el momento: declaración y dominio de variables simples y
+estructuradas, uso de estructuras iterativas, uso de estructuras
+condicionales, funciones simples y funciones con retorno, estructuración del
+código, programación orientada a objetos y arrays de objetos. También se
+introducirán nuevos conceptos y funciones durante el proyecto: rotaciones,
+vectores y matemáticas con vectores, algoritmos genéticos. Para este
+proyecto crearéis un mundo con tres tipos de elementos, Agentes, Comida y
+Veneno. Los Agentes (vehículos) se moverán y tendrán un cierto
+comportamiento. La Comida y el Veneno permanecen quietos hasta que son
+ingeridos por los vehículos. Algunas clases que podrían crearse, entre
+otras:
+
+      Agente
+      Comida
+      Veneno
+
+Las acciones que los agentes podrían ser, entre otras:
+
+   -   Buscar Comida mediante un rango máximo de detección y una fuerza
+       de atracción (positiva).
+   -   Evitar Veneno mediante un rango máximo de detección y una fuerza
+       de atracción (negativa).
+   -   Navegar en el entorno (p.e. evitar los extremos de la pantalla).
+   -   Envejecer, es decir, perder vida con el tiempo. Si cogen Comida ganan
+       vida y si cogen Veneno pierden vida.
+
+A continuación se justifica teóricamente el proyecto y se presentan los pasos
+a seguir. Es conveniente avanzar paso a paso, ya que cada paso se construye
+sobre el anterior.
+
+Calendario de sesiones
+Tenéis cuatro sesiones de taller y una de entrega. Al final de cada sesión,
+cada grupo enseña en clase lo que tiene funcionando. Este es el mínimo de
+cada sesión:
+
+
+
+
+                  Fundamentos de Programación 2026-27 - 1r GEDI - 1
+ Sesión           Partes                        Al acabar la sesión tiene que
+                                                funcionar
+ Taller 1         Parte 1 y Parte 2             Un Agente sigue al ratón con un
+                  (puntos 1–3)                  movimiento suave. Después, 100
+                                                Comidas en la pantalla y el Agente va
+                                                hacia la más cercana.
+ Taller 2         Parte 2 (puntos 4–7)          El Agente come, tiene salud (se ve en su
+                  y Partes 3, 4 y 5             color), distancia de percepción y evita los
+                                                bordes. Esquiva el Veneno y el ecosistema
+                                                se regenera. Los parámetros están en
+                                                variables globales.
+ Taller 3         Partes 7, 8 y 9               Una población de Agentes con ADN
+                                                aleatorio, mutaciones al nacer, muerte y
+                                                descendencia.
+ Taller 4         Parte 6, ajuste de            Menú y gráfica de evolución funcionando.
+                  parámetros y extras           El ecosistema se mantiene: ni se extingue
+                                                ni se llena de Agentes.
+ Entrega          Retoques finales              Entrega del proyecto al acabar la sesión.
+
+
+
+
+I – Braitenberg y Comportamientos Emergentes
+Los vehículos de Braitenberg son el resultado de un experimento mental
+ideado por Valentino Braitenberg, un neurocientífico y ciberneticista Ítalo-
+austríaco. Son Agentes simples que se mueven de forma autónoma según
+sus sensores. Tienen sensores primitivos que miden algún estímulo en un
+punto y un par de ruedas accionables. Según se conecten los sensores y las
+ruedas, el vehículo muestra diferentes comportamientos.
+
+En la imagen puede observar los cuatro comportamientos descritos por
+Braitenberg, en función de unos sensores de luz y el valor registrado por
+éstos, aceleran positivamente (+) o negativamente (-) las ruedas.
+
+
+
+
+ Figura 1: Wyeth, Gordon. (1998). Training en Vision Guided Mobile Robot. Auton. Robots. 5. 381-394.
+                                    10.1023/A:1007405111315.
+
+
+
+                       Fundamentos de Programación 2026-27 - 1r GEDI - 2
+Los Vehículos de Braitenberg son uno de los conceptos más utilizados cuando
+se habla de Comportamientos Emergentes (Emergent Behavior). La
+premisa de los Comportamientos Emergentes es que, a partir de normas
+simples, pueden llegar a crearse interacciones complejas y comportamientos
+que simulan inteligencia y objetividad. Es una de las bases de las teorías
+evolutivas de los organismos multicelulares, p.e. cada orgánulo tiene una
+función muy definida y simple, pero un conjunto de orgánulos forma una
+célula, un conjunto de ellas crea órganos complejos, un conjunto de órganos
+crea un organismo, etc.
+
+En la primera parte del proyecto, reinterpretaremos los Vehículos de
+Braitenberg en processing, creando Agentes que puedan detectar otros
+objetos en nuestro programa (Comida y Veneno), y modificar su movimiento
+en función de dicha detección. Nos inspiraremos en los Steering Behaviors
+del informático Craig Reynolds (2002), que desarrolló unas fórmulas con
+vectores para controlar Agentes autónomos. Ver un vídeo explicativo:
+
+https://www.youtube.com/watch?v=DFXZc54_4GY
+
+Seguiremos los pasos a continuación.
+
+Parte 1 – El Primer Agente:
+   1. Creamos una clase para el Agente.
+   2. Imaginad que tenemos un Agente moviéndose con una determinada
+      velocidad. Este Agente quiere llegar a cierto punto a su derecha.
+      Podríamos cambiar automáticamente la dirección de su velocidad
+      para que se dirigiera a su objetivo, pero no sería un comportamiento
+      animado "realista". Lograremos un movimiento mucho más suave y
+      curvado si modificamos gradualmente la dirección velocidad mediante
+      una aceleración que nos desvíe en dirección del objetivo. A medida
+      que el Agente se encare al objetivo, este vector aceleración irá
+      menguando, hasta convertirse en 0 (cuando el Agente está
+      plenamente encarado a su objetivo).
+   3. Trabajaremos el movimiento del Agente mediante vectores. La
+      posición del Agente siempre se verá afectada por un vector
+      velocidad. El vector velocidad se verá afectado por un vector
+      aceleración. El vector aceleración debe modificar el movimiento y
+      dirección del Agente para que éste se dirija a un objetivo. Será
+      calculado a partir de un vector dirección deseada, que apunta a
+      nuestro objetivo. (Reynolds's Steering Formula)
+
+      Para trabajar con vectores, debemos utilizar las variables PVector.
+      Consultad la documentación de processing para entender cómo
+      declararlos y cómo hacer cálculos entre ellos.
+
+
+
+
+                 Fundamentos de Programación 2026-27 - 1r GEDI - 3
+      Figura 2: Una visualización de cómo se relacionan los distintos vectores que moverán nuestro
+      Agente.
+
+
+   4. Cread las funciones correspondientes para que, dadas unas
+      coordenadas, nuestro Agente calcule la “desired direction” y a partir
+      de aquí se calculen todo el resto de los vectores (Pista: Fig. 2 +
+      Reynolds's Steering Formula). Para empezar, haremos que el Agente
+      siempre quiera ir a un target, que por ahora será donde tengamos el
+      mouse.
+   5. Por ahora, dibujaremos el Agente como un círculo o point sencillo.
+   6. Realizad las funciones necesarias para mover y dibujar el Agente.
+      Éstas serán llamadas por el void draw() de nuestro código principal.
+   7. Debéis crear variables que modifiquen, multipliquen y limiten los
+      vectores, para conseguir un movimiento suave y con la velocidad
+      deseada. (Consultad documentación sobre PVectors)
+
+Al terminar esta primera parte deberíamos tener un Agente en forma de
+círculo que persigue nuestro mouse, con un ligero retraso y movimiento
+suave.
+
+Parte 2 – Comida:
+Hemos creado un objeto Agente, que modifica su aceleración y velocidad
+para seguir un target, que por ahora es nuestro mouse. En este nuevo
+paso, crearemos unos objetos “Comida” para que se conviertan en el nuevo
+target de nuestro Agente.
+
+   1. Crearemos una clase “Comida” que guardará su posición en X e Y en
+      forma de un solo PVector. Esta clase debe tener una función para
+      dibujar la Comida en forma de círculo verde.
+   2. Crearemos la estructura para posicionar y dibujar 100 objetos
+      “Comida” en nuestra pantalla.
+   3. Nuestro Agente ahora debe encontrar la Comida más cercana, de
+      entre todas las Comidas en la pantalla, y definirla como target.
+   4. Si el Agente colisiona con la Comida, ésta debe dejar de existir.
+
+
+
+
+                     Fundamentos de Programación 2026-27 - 1r GEDI - 4
+PISTA: utilizar la estructura ArrayList para facilitaros la vida. Es
+como un array, pero de dimensión variable. Consultad la
+documentación de Processing.org
+
+   5. Haremos que nuestro Agente tenga una variable “salud”, y que ésta
+      se vaya deteriorando con el tiempo, y aumente cuando “coma”.
+      Representaremos la salud del Agente mediante su color (Verde =
+      100% salud, Rojo = 0% salud).
+   6. Introduciremos una distancia máxima de percepción: el Agente sólo
+      “detecta” la Comida si está más cerca que esa distancia máxima.
+   7. Crearemos una función que compruebe si el Agente está a cierta
+      distancia de los márgenes de la pantalla, y si lo está, cambie su
+      aceleración para apuntarla al centro de la pantalla.
+
+Al terminar esta parte, deberíamos tener un Agente que se va moviendo por
+el mundo persiguiendo unas bolitas de Comida, si no come a menudo, va
+perdiendo salud. Si come se recupera.
+
+
+Parte 3 – Veneno:
+Ahora añadiremos nuevos objetos “Veneno”. Estos objetos harán la función
+opuesta a la Comida: si el Agente los consume, pierde salud.
+
+   1. Crearemos una clase “Veneno” que guardará su posición en X e Y en
+      forma de un solo Pvector. Esta clase debe tener una función para
+      dibujar el Veneno en forma de círculo rojo.
+   2. Crearemos la estructura para posicionar y dibujar 20 objetos
+      “Veneno” en nuestra pantalla.
+   3. Nuestro Agente ahora debe encontrar el Veneno más cercano, de
+      entre todos los Venenos en la pantalla, y definirlo como target.
+
+ATENCIÓN: El Agente debe esquivar al Veneno. Por tanto, el PVector
+aceleración resultante de la detección del Veneno debe tener un
+valor negativo. Este PVector debe sumarse con el de la Comida de
+alguna forma en el vector acceleración, para obtener una dirección
+final en función de ambos.
+
+Usaremos dos variables que multipliquen los respectivos vectores
+de Comida y Veneno para ayudarnos a controlar la fuerza de
+atracción y repulsión en la Comida y Veneno, respectivamente.
+
+   4. Si el Agente colisiona con un Veneno, pierde salud y el Veneno deja
+      de existir.
+   5. Introduciremos una distancia máxima de percepción del Veneno
+      diferente a la distancia de percepción de la Comida.
+
+Con esta parte, deberíamos tener un Agente que se mueve por el mundo
+persiguiendo unos objetos Comida y esquivando unos objetos Veneno.
+
+Jugad con diferentes valores multiplicadores de velocidad y aceleración,
+también con diferentes valores de pérdida y ganancia de salud, y diferentes
+valores de distancias máximas de percepción, así como diferentes valores
+
+                 Fundamentos de Programación 2026-27 - 1r GEDI - 5
+del “peso” (multiplicadores) de los vectores de atracción en la Comida y
+repulsión en el Veneno. Pensad de forma conceptual qué configuración de
+valores sería óptima para coger Comida y esquivar Veneno, y probadla en el
+código.
+
+
+
+
+Parte 4 – Regeneración del Ecosistema:
+A medida que el Agente va consumiendo Comida y Veneno, su ecosistema
+se va degradando y cada vez le será más difícil encontrar Comida.
+
+   1. Cread dos funciones que, de forma aleatoria, siguiendo una
+      probabilidad definida, vayan creando e inicializando nuevos objetos
+      Comida y Veneno. Pensad bien en la probabilidad de aparición de
+      cada uno, para que no se sature el mapa de Veneno demasiado
+      rápido.
+   2. Implementar una probabilidad es tan sencillo como preguntar si un
+      valor aleatorio entre 0 y 1 está por debajo de un valor concreto. Si
+      queremos un 1% de probabilidad de que ocurra algo, debemos
+      preguntar if ( random (1) < 0.01 ).
+
+
+
+
+Parte 5 – Parámetros de configuración del juego:
+En este apartado se plantea reunir todos los parámetros del juego en
+variables globales declaradas al principio del sketch principal, en
+lugar de escribir los números directamente dentro del código. Así,
+para cambiar el comportamiento del ecosistema solo habrá que tocar
+un único sitio. Por convención, escribid sus nombres en MAYÚSCULAS
+y utilizadlas tanto en el setup() como dentro de las clases (p.e. el
+constructor del Agente puede usar AGENT_SIZE para definir su
+tamaño). Por ejemplo:
+       int NUM_AGENTS = 50;
+       float AGENT_HUNGER = 0.005;
+
+*Nota*: Si un parámetro no debe cambiar durante la ejecución,
+podéis declararlo como constante con final (p.e. final int NUM_AGENTS
+= 50;). Algunos parámetros que se podrían definir:
+
+      Número de Agentes
+      Número de Comida
+
+
+                 Fundamentos de Programación 2026-27 - 1r GEDI - 6
+      Número de Veneno
+      Factor de hambre para los Agentes
+      Factor de velocidad para los Agentes
+      Tamaño de los Agentes
+      Tamaño de la Comida
+      Tamaño del Veneno
+
+Parte 6 – Menú y gráfica de evolución:
+ATENCIÓN: esta parte se hace después de las Partes 7, 8 y 9,
+cuando ya tengáis una población con ADN.
+En esta parte crearemos un menú para empezar una partida nueva o
+continuar la que está en marcha, y una gráfica que muestre cómo
+evoluciona la población. Para el menú, usad una variable de estado,
+como en el Proyecto 1: según su valor, el void draw() dibuja el menú
+o actualiza y dibuja el mundo.
+Para la gráfica, cada cierto tiempo (por ejemplo, cada 60 fotogramas)
+guardad la media de algunos genes de la población en un
+ArrayList<Float>: como mínimo, la fuerza de atracción a la Comida y
+la fuerza de atracción al Veneno. Podéis añadir el número de Agentes
+u otros genes. Al pulsar una tecla, dibujad cada lista como una línea:
+un segmento (line) entre cada par de valores seguidos. Usad la
+función map para convertir cada valor en una posición de la pantalla,
+tanto en el eje horizontal (el tiempo) como en el vertical (el valor).
+Añadid una leyenda para saber qué es cada línea.
+Si todo funciona, la gráfica es la prueba de que vuestra
+población evoluciona: la fuerza de atracción al Veneno debería
+ir bajando y la de la Comida, subiendo.
+
+II – Algoritmos Genéticos
+En el apartado anterior hemos creado un Agente que es capaz de detectar
+Comida y Veneno en su mundo, y moverse. Todo esto en función de unos
+parámetros que hemos tocado de forma manual. Difícilmente
+encontraremos el equilibrio óptimo a base de prueba y error manual, y es
+ahí donde introducimos el concepto de los algoritmos evolutivos.
+
+                             Los algoritmos genéticos se inspiran en la
+                             naturaleza y la teoría de la evolución; tenemos
+                             un contexto en concreto con una población de
+                             individuos con rasgos particulares y ligeramente
+                             distintos entre sí. Aquellos individuos más
+                             adaptados sobreviven, pasando su genética a
+                             sus sucesores.
+
+                             Nosotros utilizaremos una forma simplificada de
+                             algoritmo genético: un algoritmo de mutaciones
+                             continuadas. Las ”mutaciones” las
+
+                   Fundamentos de Programación 2026-27 - 1r GEDI - 7
+representaremos con pequeñas variaciones en los parámetros de nuestros
+Agentes cada vez que son inicializados. Y "continuada" porque nuestros
+Agentes harán copias de sí mismos, mientras estén vivos (Reproducción
+Asexual, como una esponja de mar).
+
+
+Figura 3: Partenogénesis. Adaptado de Oporto, JP, & Gardey, A. (2015, December 9). Reproducción
+asexual - Qué es, definición y concepto. Definición.de. https://definicion.de/reproduccion-asexual/
+
+Parte 7 – Población
+Para poder observar una evolución, necesitamos primero a una población de
+individuos expuestos a un entorno. Debemos crear una población de
+nuestros Agentes.
+
+    1. Cread una estructura que contenga nuestra población de Agentes.
+    2. Inicializad los objetos Agente con posiciones aleatorias.
+    3. En el void draw() invocad las funciones necesarias para cada Agente,
+       y observad cómo se mueven por el mapa. Pero hasta ahora, todos los
+       Agentes son iguales… Vamos a introducir algo de aleatoriedad.
+
+Parte 8 - Aleatoriedad, ADN y Muerte.
+    4. Modificad la clase Agente para que acepte los siguientes parámetros:
+         a. Velocidad Máxima.
+         b. Fuerza de Atracción en la Comida.
+         c. Fuerza de Atracción en el Veneno.
+         d. Rango máximo de detección de la Comida.
+         e. Rango máximo de detección del Veneno.
+
+    5. Añadid las variables en los cálculos y funciones pertinentes si aún no
+       lo habéis hecho. La idea es que Velocidad Máxima limite al PVector
+       velocidad a la que pueden ir los Agentes. Que ambas fuerzas de
+       Atracción multipliquen sus vectores Comer y Veneno,
+       respectivamente. Y que los Rangos máximos determinen la distancia
+       a la que los Agentes "ven" cada objeto . Podríamos considerar estos
+       parámetros como el ADN de nuestro Agente.
+    6. Haced que a estos parámetros se les añada un valor aleatorio
+       pequeño en la función constructora (constructor) del objeto. Esto
+       significa que cada vez que "nazca" un Agente, sufrirá unas pequeñas
+       mutaciones en su ADN.
+       Por ejemplo, a las fuerzas de atracción se les suma un random (-0.1,
+       0.1).
+    7. Programad una variable booleana dentro del Agente que se active si
+       su salud llega a 0. Esta variable se leerá por cada Agente en cada
+       loop del void draw(), y si es true el Agente debe desaparecer (debe
+       retirarse de la población para que no vuelva a ser ni actualizado ni
+       dibujado).
+    8. Inicializad los Agentes con los parámetros aleatorios, dentro de un
+       rango, por ejemplo:
+           a. Velocidad Máxima. (Ejemplo: entre 1 y 5)
+
+                        Fundamentos de Programación 2026-27 - 1r GEDI - 8
+         b. Fuerza de Atracción en la Comida. (Ejemplo: entre -5 y 5)
+         c. Fuerza de Atracción en el Veneno. (Ejemplo: entre -5 y 5)
+         d. Rango máximo de detección de la Comida. (Ejemplo: entre 10
+            y 200)
+         e. Rango máximo de detección del Veneno. (Ejemplo: entre 10 y
+            200)
+
+Parte 9 – Descendencia (Copias de los Agentes) :
+   1. Añadid una función dentro del Agente, la cual, de forma aleatoria en
+      función de una probabilidad (baja,  ̴̴ 0.5%), cree e inicialice un nuevo
+      Agente y lo añada a la población.
+   2. Este Agente debe ser inicializado con los propios parámetros del
+      Agente que lo está creando. Con esto estamos representando la
+      transferencia del material genético a la descendencia. Es decir, el
+      nuevo Agente recibirá como parámetros "el ADN" de su progenitor, y
+      al nacer, sufrirá pequeñas mutaciones.
+
+Y Voilà ! Ya tendríamos un mundo con una población de Agentes
+“inteligentes” que va evolucionando en función del tiempo, siendo cada vez
+más eficientes en su trabajo. Es seguro que tengáis que ir tocando
+ligeramente algunos parámetros para encontrar el equilibrio de vuestro
+ecosistema. (Proporción de Comida-Veneno-Agentes, cantidad de
+regeneración, envejecimiento, envenenamiento, probabilidad de
+reproducción, etc.).
+
+
+
+FINAL - Vuestro Mundo:
+A partir de aquí recae en vuestras manos hacer de este ejercicio algo
+vuestro. Hay muchas cosas mejorables en todo el código que habeis creado,
+pensad cómo optimizarlas. Añadid imágenes, textos, interactividad con
+Mouse. Pensad en nuevos comportamientos emergentes; como la
+introducción de depredadores que persiguen a los Agentes, y los Agentes
+huyen de ellos (como si fuese un Veneno que se mueve), o que la
+reproducción o velocidad vaya vinculada a la salud. Y muchas otras cosas
+creativas que se pueden hacer con esta base. Otras ideas por ejemplo
+cargar un entorno con obstáculos, agentes con otros comportamientos, etc.
+
+
+
+
+Extra:
+
+
+
+                  Fundamentos de Programación 2026-27 - 1r GEDI - 9
+Añadid la opción de visualizar la media de los parámetros de toda la
+población (velocidad, atracción a Comida, atracción a Veneno, rango
+visibilidad Comida y Veneno), pulsando una tecla de teclado.
+
+Añadid también una opción para visualizar los rangos de visibilidad de cada
+Agente.
+
+En vez de utilizar figuras geométricas (rect, circ, ellipse, etc.) podeis
+representar los Agentes, Comida y Veneno utilizado imágenes (si es posible,
+transparentes o sin fondo), a partir de la definición de una variable tipo
+PImage, leyendo las imágenes con la función loadImage.
+
+(HARD) Podríais generar un espacio con obstáculos (maze/laberinto) y
+definir diferentes comportamientos con el entorno según el tipo de agente.
+
+
+
+
+     Figura 4: Izquierda: Ejemplo de entorno con obstáculos (https://www.youtube.com/watch?
+ v=rZZKQfm9m8I). Derecha: Tang & Michmizos (2018). Gridbot: An autonomous robot controlled by a
+          Spiking Neural Network mimicking the brain's navigational system. ICONS 2018.
+                                    10.1145/3229884.3229888.
+
+
+
+
+                    Fundamentos de Programación 2026-27 - 1r GEDI - 10
+

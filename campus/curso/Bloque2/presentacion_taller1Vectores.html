@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller 1: vectores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#E9EBF0;--paper:#FFFFFF;--ink:#14161B;--muted:#5B6272;--line:#D6DAE3;--accent:#1E58C8;--act:#B86E00;--act-soft:#FBF0DC;--code:#F1F3F7;--yes:#0F8A5F;--yes-soft:#E1F3EC;--no:#C23B2E;--console:#1B1E25;--console-ink:#E8EAF0}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:5.5% 6% 7%;display:flex;flex-direction:column;gap:3%}
+.eyebrow{font-size:.62em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.eyebrow.act{color:var(--act)}
+h2{font-size:1.45em;line-height:1.12;margin:0;text-wrap:balance}
+p{font-size:1em;line-height:1.4;margin:0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:5%;align-items:stretch;flex:1 1 0;min-height:0}
+.col{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.7em}
+.fix{flex:0 0 auto}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:.3em;padding:.6em .8em;font-family:"IBM Plex Mono",monospace;font-size:.7em;line-height:1.45;white-space:pre;width:fit-content;max-width:100%}
+pre .cm{color:#8C93A3}
+pre .new{background:#FFE7A8;border-radius:.15em}
+.console{background:var(--console);color:var(--console-ink);border-radius:.3em;padding:.6em .9em;font-family:"IBM Plex Mono",monospace;font-size:.66em;line-height:1.45;white-space:pre;min-width:8em;width:fit-content;max-width:100%}
+.console .lab{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:.62em;letter-spacing:.08em;text-transform:uppercase;color:#8C93A3;margin-bottom:.3em}
+.why{font-size:.66em;color:var(--muted);line-height:1.4;max-width:30em}
+.answer{font-weight:700;color:var(--yes);font-size:.85em;line-height:1.3}
+.hide{visibility:hidden}
+.divider{justify-content:center;background:var(--code)}
+.big{font-size:1.2em;line-height:1.3;font-weight:600;text-wrap:balance}
+.claro{display:flex;flex-direction:column;gap:.9em;justify-content:center;flex:1}
+.claro p{font-size:1.02em;line-height:1.35;font-weight:500;max-width:28em;text-wrap:pretty}
+.claro p code,.why code,.qs code,td code{font-family:"IBM Plex Mono",monospace;font-size:.9em}
+/* fotogramas */
+table.fr{border-collapse:separate;border-spacing:.25em;font-size:.66em}
+table.fr th{font-weight:600;color:var(--muted);text-align:right;padding-right:.6em;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+table.fr td{width:3.3em;height:2.1em;text-align:center;border-radius:.3em;background:var(--code);border:1px solid var(--line);font-weight:600}
+table.fr td.si{background:var(--act-soft);border-color:#E7C489;color:var(--act)}
+table.fr td.ok{background:var(--yes-soft);border-color:var(--yes);color:var(--yes)}
+table.fr td.e{background:#fff;border:1px dashed var(--line);color:transparent}
+table.fr thead th{text-align:center;padding:0}
+/* fichero */
+.file{flex:0 0 auto;border:1px solid var(--line);border-radius:.3em;overflow:hidden;width:fit-content}
+.file .name{background:var(--code);font-family:"IBM Plex Mono",monospace;font-size:.6em;padding:.35em .8em;border-bottom:1px solid var(--line);color:var(--muted)}
+.file .body{font-family:"IBM Plex Mono",monospace;font-size:.72em;line-height:1.5;padding:.5em .9em;white-space:pre}
+.tab{color:#B9BFCC}
+ol.pasos{margin:0;padding-left:1.2em;font-size:.78em;line-height:1.45;display:flex;flex-direction:column;gap:.45em}
+ol.pasos code{font-family:"IBM Plex Mono",monospace;font-size:.9em}
+/* split */
+.flow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.78em}
+.chip{background:var(--code);border:1px solid var(--line);border-radius:.3em;padding:.35em .6em;white-space:pre}
+.chip.s{background:var(--act-soft);border-color:#E7C489}
+.chip.n{background:var(--yes-soft);border-color:var(--yes);color:var(--yes);font-weight:600}
+.arrow{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-size:1.3em;line-height:1}
+.arrow small{font-family:"IBM Plex Mono",monospace;font-size:.5em;color:var(--accent);margin-top:.2em}
+/* comparativa */
+table.cmp{border-collapse:collapse;font-size:.72em;width:100%}
+table.cmp th{text-align:left;font-size:.85em;color:var(--muted);font-weight:600;padding:.3em .6em;border-bottom:2px solid var(--line)}
+table.cmp td{padding:.45em .6em;border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.92em}
+table.cmp td:first-child{font-family:"IBM Plex Sans",sans-serif;color:var(--muted);font-size:.9em}
+.qs{display:flex;flex-direction:column;gap:.8em;font-size:.72em;line-height:1.35}
+.qs .q{display:flex;gap:.6em;align-items:baseline}
+.qs .q b{font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.qs .a{display:block;color:var(--yes);font-weight:600;margin-top:.2em}
+svg.dia{display:block;width:100%;height:auto}
+pre.anot span{display:block;border-radius:.15em}
+pre.anot .hl-d{background:#DCE7FB}
+pre.anot .hl-c{background:#FBE7C8}
+pre.anot .hl-m{background:#D6F0E4}
+.sw{display:inline-block;width:.9em;height:.9em;border-radius:.2em;margin-right:.6em;vertical-align:-.1em}
+.sw-d{background:#DCE7FB;border:1px solid #9DB8EE}.sw-c{background:#FBE7C8;border:1px solid #E7C489}.sw-m{background:#D6F0E4;border:1px solid #8CCDAF}
+table.pf{border-collapse:separate;border-spacing:.35em;font-family:"IBM Plex Mono",monospace;font-size:.62em}
+table.pf th{text-align:right;font-family:"IBM Plex Sans",sans-serif;font-weight:600;color:var(--muted);padding-right:.6em;white-space:nowrap}
+table.pf td{padding:.4em .7em;border-radius:.3em;text-align:center;border:1px solid var(--line);white-space:nowrap}
+table.pf td.v{background:var(--code)}table.pf td.p{background:#FBE7C8;border-color:#E7C489}table.pf td.a{background:#DCE7FB;border-color:#9DB8EE}
+table.pf td.e{color:transparent;border-style:dashed}
+table.nw td:last-child{white-space:nowrap}
+/* pasos de la pantalla 9 */
+.paso{padding:.25em .55em;border-radius:.3em;background:var(--code);border:1px solid var(--line)}
+.paso.on{background:var(--act-soft);border-color:#E7C489}
+.paso .c{font-family:"IBM Plex Mono",monospace;font-size:.5em;white-space:nowrap}
+.paso .v{font-size:.5em;color:var(--muted)}
+.paso .v b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink)}
+#hud{position:absolute;left:0;right:0;bottom:0;height:.35em;background:var(--line)}
+#bar{height:100%;background:var(--accent);width:0}
+#num{position:absolute;right:1.2em;bottom:.9em;font-size:.5em;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="slides"></div>
+  <div id="num"></div>
+  <div id="hud"><div id="bar"></div></div>
+</div>
+
+
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function code(s){return esc(s).replace(/(\/\/.*)$/gm,'<span class="cm">$1</span>')}
+function vis(on){return on?'':'hide'}
+
+/* frases que aparecen una a una */
+function C(eb,frases){return {steps:frases.length,r:s=>`${eb?`<div class="eyebrow">${eb}</div>`:''}
+  <div class="claro">${frases.map((f,i)=>`<p class="${vis(s>=i)}">${f}</p>`).join('')}</div>`}}
+function PROC(){return {steps:1,bg:true,r:s=>`<p class="big">Vamos a Processing</p>`}}
+
+/* ---------- diagramas ---------- */
+const COL={ink:'#14161B',blue:'#1E58C8',act:'#B86E00',yes:'#0F8A5F',muted:'#8C93A3'};
+function defs(){return `<defs>${Object.entries(COL).map(([k,c])=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>`}
+function arrow(x1,y1,x2,y2,k,show=true,dash=false){return show?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[k]}" stroke-width="2.6" ${dash?'stroke-dasharray="6 4"':''} marker-end="url(#m-${k})"/>`:''}
+function lab(x,y,t,k,show=true,anchor='start'){return show?`<text x="${x}" y="${y}" font-size="11" font-family="IBM Plex Mono,monospace" fill="${COL[k]}" text-anchor="${anchor}" font-weight="600">${t}</text>`:''}
+function ventana(){let g='';for(let v=50;v<300;v+=50)g+=`<line x1="${v}" y1="0" x2="${v}" y2="200" stroke="#E6E8EE"/>`;for(let v=50;v<200;v+=50)g+=`<line x1="0" y1="${v}" x2="300" y2="${v}" stroke="#E6E8EE"/>`;
+  return `<rect x="0" y="0" width="300" height="200" fill="#fff" stroke="#14161B"/>${g}<text x="0" y="-6" font-size="9" fill="#8C93A3" font-family="IBM Plex Mono,monospace">(0, 0)</text>`}
+function svg(body,w){return `<svg viewBox="-20 -20 340 240" style="display:block;width:${w}em;min-width:${w}em">${defs()}${ventana()}${body}</svg>`}
+function agente(x,y){return `<circle cx="${x}" cy="${y}" r="9" fill="#9FE3B0" stroke="#14161B"/>`}
+function raton(x,y){return `<path d="M${x} ${y}l0 16l4 -4l3 7l3 -1l-3 -7l6 0z" fill="#fff" stroke="#14161B" stroke-width="1.2"/>`}
+
+function vecDia(s){return svg(
+  arrow(0,0,171,114,'blue')+lab(98,38,'position','blue')+lab(98,51,'(180, 120)','blue')+
+  agente(180,120)+arrow(189,116,240,90,'yes',s>=1)+lab(222,70,'velocity','yes',s>=1)+lab(222,83,'(3, -1)','yes',s>=1),17)}
+
+/* agente en (70, 150), ratón en (240, 50): sub = (170, -100), longitud 197.
+   Pasos: 1 sub, 2 normalize (longitud 1), 3 mult(2) (longitud 2).
+   Las flechas verdes se dibujan 30 veces más grandes para que se vean. */
+function subDia(s){
+  const dx=0.862,dy=-0.507,x0=77.8,y0=145.4,k=30,L=s>=3?2:1;
+  return svg(agente(70,150)+raton(240,50)+
+  lab(70,176,'(70, 150)','muted',s>=1,'middle')+lab(250,84,'(240, 50)','muted',s>=1,'middle')+
+  arrow(78,145,232,55,s>=2?'muted':'act',s>=1,s>=2)+
+  arrow(x0,y0,(x0+k*L*dx).toFixed(1),(y0+k*L*dy).toFixed(1),'yes',s>=2),15)}
+
+/* velocidad actual hacia la derecha; objetivo arriba a la derecha */
+function steerDia(s){
+  const ax=70,ay=150,vx=ax+110,vy=ay; const dx=ax+79,dy=ay-77;
+  return svg(agente(ax,ay)+`<circle cx="245" cy="35" r="6" fill="#2BB34F"/>`+lab(245,22,'objetivo','ink',true,'middle')+
+  arrow(ax+9,ay,vx,vy,'blue')+lab(ax+20,ay+20,'velocidad actual','blue')+
+  arrow(ax+6,ay-6,dx,dy,'yes',s>=1)+lab(dx-70,dy-10,'velocidad deseada','yes',s>=1)+
+  arrow(vx,vy,dx+4,dy+5,'act',s>=2,true)+lab(vx+8,vy-40,'fuerza de giro','act',s>=2)+lab(vx+8,vy-27,'deseada − actual','act',s>=2),18)}
+
+/* ---------- código ---------- */
+const PERS=`void update() {
+  float distanceX = mouseX - myX;
+  float distanceY = mouseY - myY;
+  myX += distanceX / vx;
+  myY += distanceY / vy;
+}`;
+const PV=`PVector position = new PVector(180, 120);
+PVector velocity = new PVector(3, -1);
+
+println(position.x);      // 180.0
+position.add(velocity);   // ahora (183, 119)`;
+const MOV=`velocity.add(acceleration);
+velocity.limit(maxSpeed);
+position.add(velocity);
+acceleration.mult(0);`;
+const FOODS=`Food[] foods = new Food[100];
+
+void setup() {
+  size(1600, 1000);
+  for (int i = 0; i < foods.length; i++) {
+    foods[i] = new Food(random(width), random(height));
+  }
+}`;
+const FOODS2=`Food[] foods = new Food[100];
+
+void setup() {
+  size(1600, 1000);
+  for (int i = 0; i < foods.length; i++) {
+    foods[i] = new Food(random(width), random(height));
+  }
+}
+
+void draw() {
+  for (int i = 0; i < foods.length; i++) {
+    foods[i].display();
+  }
+}`;
+function cajas(s){return `<table class="fr"><thead><tr>${[0,1,2,3].map(i=>`<th>${i}</th>`).join('')}<th></th><th>99</th></tr></thead><tbody><tr>${[0,1,2,3].map(()=>s>=1?`<td class="ok">Food</td>`:`<td>null</td>`).join('')}<td style="background:none;border:none">…</td>${s>=1?`<td class="ok">Food</td>`:`<td>null</td>`}</tr></tbody></table>`}
+const MAL=`PVector desired = target.sub(position);`;
+const BIEN=`PVector desired = PVector.sub(target, position);`;
+
+/* pantalla 9: los tres pasos con sus números */
+const SUBP=[
+ ['d = PVector.sub(raton, position);','(170, −100)','197'],
+ ['d.normalize();','(0.86, −0.51)','1'],
+ ['d.mult(2);','(1.72, −1.01)','2']];
+const SUBWHY=['',
+ 'Va del agente al ratón: 240 − 70 = 170 y 50 − 150 = −100.',
+ 'normalize() divide x e y por la longitud (197): la misma dirección, longitud 1.',
+ 'mult(2) multiplica x e y por 2: el doble de larga. Con mult(maxSpeed), mide maxSpeed esté el ratón lejos o cerca.'];
+
+const OPS=[
+ ['a.add(b)','Suma b a la flecha a. Es lo que mueve: position.add(velocity).'],
+ ['PVector.sub(a, b)','Crea la flecha que va de b hasta a.'],
+ ['a.mult(n)','La flecha, n veces más larga.'],
+ ['a.normalize()','La misma dirección, con longitud 1.'],
+ ['a.limit(n)','Si es más larga que n, la recorta a n.'],
+ ['a.mag()','Su longitud.']];
+
+const CAL=[['Taller 1','Partes 1 y 2 (puntos 1–3)','Un agente persigue al ratón; va hacia la comida más cercana.'],
+ ['Taller 2','Partes 2, 3, 4 y 5','Come, tiene salud, esquiva el veneno; el ecosistema se regenera.'],
+ ['Taller 3','Partes 7, 8 y 9','Una población con ADN que muta, muere y se reproduce.'],
+ ['Taller 4','Parte 6 y ajustes','Menú y gráfica de evolución.'],
+ ['Entrega','Retoques','Se entrega al acabar la sesión.']];
+
+const DIST=[230,85,140,60,300,95];
+function minTabla(s){let m=Infinity;const best=DIST.map(d=>m=Math.min(m,d));
+  return `<table class="fr"><thead><tr><th></th>${DIST.map((_,i)=>`<th>${i}</th>`).join('')}</tr></thead><tbody>
+  <tr><th>distancia</th>${DIST.map(d=>`<td>${d}</td>`).join('')}</tr>
+  <tr><th>la menor hasta ahora</th>${best.map((b,i)=>s>=1?`<td class="${i===3?'ok':''}">${b}</td>`:`<td class="e">0</td>`).join('')}</tr>
+  </tbody></table>`}
+
+/* ---------- pantallas ---------- */
+const S=[
+/* 1 */
+ {steps:1,bg:true,r:s=>`<p class="big">Proyecto 2: Braitenberg y algoritmos genéticos</p><p class="muted" style="margin-top:.6em">Taller 1: vectores</p>`},
+/* 2 */
+ {steps:2,r:s=>`<div class="eyebrow">Proyecto 2</div><h2>Un ecosistema en el que los agentes aprenden solos a comer y a esquivar el veneno</h2>
+  <div class="row"><div class="col" style="justify-content:center;gap:1.1em;font-size:.8em">
+   <p class="${vis(s>=1)}"><svg viewBox="0 0 20 20" style="width:1em;vertical-align:-.1em;margin-right:.6em"><circle cx="10" cy="10" r="6" fill="#2BB34F"/></svg>Comida: da salud.</p>
+   <p class="${vis(s>=1)}"><svg viewBox="0 0 20 20" style="width:1em;vertical-align:-.1em;margin-right:.6em"><circle cx="10" cy="10" r="6" fill="#E0453A"/></svg>Veneno: quita salud.</p>
+   <p class="${vis(s>=1)}"><svg viewBox="0 0 20 20" style="width:1em;vertical-align:-.1em;margin-right:.6em"><circle cx="10" cy="10" r="8" fill="#9FE3B0" stroke="#14161B"/></svg>Agentes: se mueven solos, envejecen, se reproducen y mueren.</p>
+  </div></div>`},
+/* 3 */
+ PROC(),
+/* 4 */
+ {steps:1,r:s=>`<div class="eyebrow">Calendario</div><h2>Cuatro talleres y una sesión de entrega</h2>
+  <div class="row"><div class="col"><table class="cmp"><tbody>${CAL.map((c,i)=>`<tr style="${i===0?'background:var(--act-soft)':''}"><td>${c[0]}</td><td style="font-family:'IBM Plex Sans',sans-serif">${c[1]}</td><td style="font-family:'IBM Plex Sans',sans-serif">${c[2]}</td></tr>`).join('')}</tbody></table>
+  <p class="why" style="margin-top:.8em">Al final de cada taller, cada grupo enseña lo que tiene funcionando.</p></div></div>`},
+/* 5 */
+ {steps:2,r:s=>`<div class="eyebrow act">Pregunta</div><h2>El perseguidor (ejercicio 7 de la colección), ¿puede dar una curva?</h2>
+  <div class="row"><div class="col fix"><pre style="font-size:.62em">${code(PERS)}</pre></div>
+  <div class="col"><p class="answer ${vis(s>=1)}">No: siempre va en línea recta hacia el ratón.</p>
+  <p class="why ${vis(s>=1)}" style="font-size:.74em">Cada fotograma avanza un trozo de la distancia que le falta. No guarda su velocidad: no recuerda hacia dónde iba.</p></div></div>`},
+/* 6 */
+ {steps:2,r:s=>`<div class="eyebrow">Vectores</div><h2>Un vector es una flecha: cuánto en x y cuánto en y</h2>
+  <div class="row"><div class="col fix">${vecDia(s)}</div>
+  <div class="col" style="justify-content:center;gap:1em">
+   <p class="why" style="font-size:.76em"><b style="color:#1E58C8">position</b>: dónde está el agente.</p>
+   <p class="why ${vis(s>=1)}" style="font-size:.76em"><b style="color:#0F8A5F">velocity</b>: cuánto se mueve en cada fotograma.</p></div></div>`},
+/* 7 */
+ {steps:1,r:s=>`<div class="eyebrow">PVector</div><h2>Con PVector, x e y van juntas en una sola variable</h2>
+  <div class="row"><div class="col fix"><pre style="font-size:.66em">${code(PV)}</pre></div></div>`},
+/* 8 */
+ {steps:OPS.length,r:s=>`<div class="eyebrow">PVector</div><h2>Lo que se puede hacer con un PVector</h2>
+  <div class="row"><div class="col"><table class="cmp"><tbody>${OPS.map((o,i)=>`<tr class="${vis(s>=i)}"><td style="font-family:'IBM Plex Mono',monospace;color:var(--ink);white-space:nowrap">${o[0]}</td><td style="font-family:'IBM Plex Sans',sans-serif">${o[1]}</td></tr>`).join('')}</tbody></table></div></div>`},
+/* 9 */
+ {steps:4,r:s=>`<div class="eyebrow act">Pregunta</div><h2>${['¿Qué flecha da PVector.sub(raton, position)?','La que va del agente al ratón','normalize(): la misma dirección, longitud 1','mult(2): la misma dirección, longitud 2'][s]}</h2>
+  <div class="row"><div class="col fix">${subDia(s)}</div>
+  <div class="col" style="justify-content:center;gap:.35em">
+   ${SUBP.map((r,i)=>`<div class="paso ${s===i+1?'on':''} ${vis(s>=i+1)}"><div class="c">${r[0]}</div><div class="v">d = <b>${r[1]}</b> · longitud <b>${r[2]}</b></div></div>`).join('')}
+   <p class="why" style="font-size:.56em;margin-top:.3em">${SUBWHY[s]}</p>
+   <p class="why ${vis(s>=2)}" style="font-size:.46em">Flechas verdes dibujadas 30 veces más grandes: a escala real medirían 1 y 2 píxeles.</p></div></div>`},
+/* 10 */
+ {steps:2,r:s=>`<div class="eyebrow">Movimiento</div><h2>La aceleración cambia la velocidad, y la velocidad cambia la posición</h2>
+  <div class="row"><div class="col fix"><pre style="font-size:.7em">${code(MOV)}</pre></div>
+  <div class="col" style="justify-content:center"><p class="why ${vis(s>=1)}" style="font-size:.76em">La aceleración vuelve a 0 porque se calcula de nuevo en cada fotograma.</p></div></div>`},
+/* 11 */
+ PROC(),
+/* 12 */
+ {steps:3,r:s=>`<div class="eyebrow">Steering (Craig Reynolds)</div><h2>${['Hacia dónde va: la velocidad actual','Hacia dónde quiere ir: la velocidad deseada','Lo que hay que corregir: la fuerza de giro'][s]}</h2>
+  <div class="row"><div class="col fix">${steerDia(s)}</div>
+  <div class="col" style="justify-content:center"><p class="why ${vis(s>=2)}" style="font-size:.76em">La fuerza de giro se suma a la aceleración. Si es pequeña, el agente gira poco a poco, en curva.</p></div></div>`},
+/* 13 */
+ {steps:4,r:s=>`<div class="eyebrow">Steering (Craig Reynolds)</div><h2>La fórmula de Reynolds, paso a paso</h2>
+  <div class="row"><div class="col"><ol class="pasos" style="font-size:.86em;gap:.8em">
+   <li class="${vis(s>=0)}">Velocidad deseada: la flecha de la posición al objetivo (<code>PVector.sub</code>).</li>
+   <li class="${vis(s>=1)}">Le damos la longitud maxSpeed (<code>normalize</code> y <code>mult</code>).</li>
+   <li class="${vis(s>=2)}">Fuerza de giro = deseada − velocity, recortada a maxForce (<code>limit</code>).</li>
+   <li class="${vis(s>=3)}">La sumamos a la aceleración.</li></ol></div></div>`},
+/* 14 */
+ C('',[
+  'Un PVector guarda x e y juntas: la posición, la velocidad y la aceleración son flechas.',
+  'En cada fotograma, la aceleración cambia la velocidad, la velocidad cambia la posición y la aceleración vuelve a 0.',
+  'La fuerza de giro es la diferencia entre adónde quiere ir el agente y adónde va.',
+  'maxSpeed limita la velocidad; maxForce, lo rápido que puede girar.']),
+/* 15 */
+ {steps:1,r:s=>`<div class="eyebrow act">Ahora vosotros</div><h2>Parte 1: un agente que persigue al ratón</h2>
+  <div class="row" style="gap:6%;font-size:.86em"><div class="col">
+   <p class="muted" style="font-size:.62em;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Datos</p>
+   <table class="cmp nw"><tbody><tr><td>Posición, velocidad, aceleración</td><td>PVector</td></tr><tr><td>Velocidad máxima</td><td>float maxSpeed</td></tr><tr><td>Fuerza máxima de giro</td><td>float maxForce</td></tr></tbody></table></div>
+  <div class="col">
+   <p class="muted" style="font-size:.62em;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Métodos</p>
+   <table class="cmp nw"><tbody><tr><td>Calcular la fuerza de giro</td><td>seek(PVector target)</td></tr><tr><td>Moverse</td><td>update()</td></tr><tr><td>Dibujarse</td><td>display()</td></tr></tbody></table>
+   <p class="why" style="margin-top:.6em">El objetivo, por ahora: <code>new PVector(mouseX, mouseY)</code></p></div></div>`},
+/* 16 */
+{steps:3,r:s=>`<div class="eyebrow">Parte 2</div><h2>${['Un array de objetos: 100 casillas, una para cada comida','El for crea una comida en cada casilla con new','Cada casilla se usa como un objeto, con el punto'][s]}</h2>
+  <div class="row"><div class="col fix"><pre style="font-size:.47em">${code(FOODS2)}</pre></div>
+  <div class="col" style="justify-content:center;gap:1em">${cajas(s)}
+  <p class="why ${vis(s>=1)}" style="font-size:.72em">Sin el new, las casillas están vacías (null): NullPointerException, como un objeto sin crear.</p></div></div>`},
+/* 17 */
+ {steps:2,r:s=>`<div class="eyebrow act">Pregunta</div><h2>¿Cuál es la comida más cercana? Hay que recorrerlas una sola vez</h2>
+  <div class="row" style="flex-direction:column;gap:1.2em"><div>${minTabla(s)}</div>
+  <p class="answer ${vis(s>=1)}">La 3: guardamos la menor distancia vista hasta ahora y de qué comida es.</p>
+  <p class="why ${vis(s>=1)}">Antes de empezar, la menor distancia tiene que ser enorme, para que la primera comida ya la mejore.</p></div>`},
+/* 18 */
+ {steps:2,r:s=>`<div class="eyebrow act">Pregunta</div><h2>El objetivo es la posición de una comida. ¿Qué le pasa con esta línea?</h2>
+  <div class="row" style="flex-direction:column;gap:1em"><pre style="font-size:.66em">${code(MAL)}</pre>
+  <p class="answer ${vis(s>=1)}">La comida se mueve: target.sub() cambia el vector que va delante del punto.</p>
+  <pre class="${vis(s>=1)}" style="font-size:.66em">${code(BIEN)}</pre>
+  <p class="why ${vis(s>=1)}">PVector.sub(a, b) crea un vector nuevo y no toca ninguno de los dos.</p></div>`},
+/* 19 */
+ {steps:1,r:s=>`<div class="eyebrow">Al acabar el taller</div><h2>Lo que tiene que funcionar hoy</h2>
+  <div class="row"><div class="col"><ol class="pasos" style="font-size:.9em;gap:.8em">
+   <li>Un agente persigue al ratón con un movimiento suave, en curva.</li>
+   <li>Hay 100 comidas verdes en la pantalla.</li>
+   <li>El agente va hacia la comida más cercana.</li></ol></div></div>`},
+/* 20 */
+ {steps:1,bg:true,r:s=>`<p class="big">La fuerza de giro es la diferencia entre adónde quiere ir el agente y adónde va.</p>`}
+];
+
+/* ---------- navegación ---------- */
+let si=0,st=0;
+const slidesEl=document.getElementById('slides'),deck=document.getElementById('deck');
+function fit(){deck.style.fontSize=(deck.clientWidth/34)+'px'}
+function show(){
+  const sl=S[si];
+  slidesEl.innerHTML=`<div class="slide${sl.bg?' divider':''}">${sl.r(st)}</div>`;
+  document.getElementById('num').textContent=si+1;
+  document.getElementById('bar').style.width=((si+1)/S.length*100)+'%';
+  try{localStorage.setItem('taller1Deck',si)}catch(e){}
+}
+function next(){const n=S[si].steps||1;if(st<n-1)st++;else if(si<S.length-1){si++;st=0}show()}
+function prev(){if(st>0)st--;else if(si>0){si--;st=0}show()}
+let jump='';
+document.addEventListener('keydown',e=>{
+  if(/^[0-9]$/.test(e.key)){jump+=e.key;document.getElementById('num').textContent='ir a '+jump;return}
+  if(e.key==='Enter'&&jump){const n=+jump;jump='';if(n>=1&&n<=S.length){si=n-1;st=0}show();return}
+  jump='';
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='f'||e.key==='F'){(document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():Promise.reject()).catch(()=>{})}
+  else if(e.key==='Home'){si=0;st=0;show()}
+});
+slidesEl.addEventListener('click',()=>next());
+try{const v=+localStorage.getItem('taller1Deck');if(v>0&&v<S.length)si=v}catch(e){}
+(function(){const m=location.hash.match(/^#(\d+)(?:\.(\d+))?$/);if(m){si=Math.min(+m[1]-1,S.length-1);st=+(m[2]||0)}})();
+addEventListener('resize',fit);fit();show();
+</script>
+</body>
+</html>

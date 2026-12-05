@@ -1,0 +1,257 @@
+    Estudios                       Año académico                Curso/Semestre                       Equipo docente
+
+    Grado en Ingeniería            2026-2027                    1º/1º                                *Julia Múgica Gallart,
+    de Diseño Industrial                                                                             Anna del Corral González,
+                                                                                                     Pau Benazet.
+
+                                                                                                     *profesor responsable de asignatura
+
+
+
+
+    Fundamentos de
+    Programación
+    Con la llegada de nuevas tecnologías y la integración de servicios al
+    producto, la programación es una herramienta necesaria para el ingeniero de
+    diseño industrial. Esta asignatura hace de punto de entrada a los lenguajes
+    de programación proporcionado los básicos fundamentales: creación de
+    variables, sentencias condicionales, estructuras de control, definición de
+    funciones y orientación a objetos. Esta asignatura proporciona las bases
+    teóricas y prácticas que se aplicarán, y ampliarán, posteriormente en otras
+    asignaturas como Tecnología Eléctrica y Electrónica, Métodos Estadísticos y
+    Tecnología e Interacción
+
+
+    Plan de Trabajo
+Sesión                   Sesión lectiva (trabajo presencial)                                                  Trabajo Autónomo
+
+1                        Bloque 1: Introducción a la Programación. Tipos de variables                         Repaso de los materiales
+                                                                                                              facilitados en el aula para asimilar
+                         Teoría:                                                                              los conceptos básicos planteados
+                         Sesión de introducción a la programación. ¿Por qué necesita programar un             en el aula.
+Consultar día, hora y    ingeniero? Ejemplos aplicados: Modelar / simular, control digital de
+aula en el horario del   fabricación, control línea de fabricación, instalaciones interactivas,               Descarga e instalación del
+campus.                  visualización de datos, prototipado, diseño de servicios.                            programa Processing.
+
+                         Introducción a las variables. Tipos básicos como int, float, char y bool.            Actividad de Evaluación
+                         Compuestos como: String. Conversión de tipos.                                        Resolución de problemas y
+                                                                                                              ejercicios para asimilar los
+                         Taller:                                                                              conceptos básicos.
+                         Resolución de ejercicios y aplicaciones ejemplo.
+
+                         Introducción al editor de programación en Processing.
+
+2                        Bloque 1: Introducción a la Programación. Funciones de dibujo                        Repaso de los materiales
+                                                                                                              facilitados en el aula para asimilar
+                         Teoría:                                                                              los conceptos básicos planteados
+Consultar día, hora y    Introducción a las funciones de dibujo:                                              en el aula.
+aula en el horario del
+campus.                  Ejes de referencia                                                                   Actividad de Evaluación
+                                                                                                              Resolución de problemas y
+                         Función para modificar el tamaño del canvas: size                                    ejercicios para asimilar los
+                                                                                                              conceptos básicos.
+                         Funciones para trabajar el color background, stroke, noStroke, fill, noFill
+                                                                                                              Challenge de variables.
+                         Funciones para trabajar formas: ellipse, rect, triangle, beginShape, Vertex.
+
+                         Taller:
+                         Resolución de ejercicios y aplicaciones de las variables.
+                         Challenge de variables (entrega al finalizar taller).
+
+
+
+3                        Bloque 1: Introducción a la Programación. Estructuras de control condicional     Repaso de los materiales
+                                                                                                          facilitados en el aula para asimilar
+                         Teoría                                                                           los conceptos básicos planteados
+                         Introducción a los booleanos y operadores lógicos.                               en el aula.
+Consultar día, hora y
+aula en el horario del   Estructuras de control condicional: if, if-else, If-else-if y if anidados.       Actividad de Evaluación
+campus.                                                                                                   Resolución de problemas y
+                         Estructura tipo switch.                                                          ejercicios para asimilar los
+                                                                                                          conceptos básicos.
+                         Taller:
+                         Resolución de ejercicios y aplicaciones de dibujo.                               Challenge de funciones de dibujo.
+
+                         Challenge de funciones de dibujo (entregar al finalizar taller).
+
+
+4                        Bloque 1: Introducción a la Programación. Datos estructurados e iniciación a     Repaso de los materiales
+                         las estructuras de control iterativas                                            facilitados en el aula para asimilar
+Consultar día, hora y                                                                                     los conceptos básicos planteados
+aula en el horario del   Teoría:                                                                          en el aula.
+campus.                  Introducción a datos estructurados de 1 dimensión.
+                                                                                                          Actividad de Evaluación
+                         Declaración i formas de inicialización.                                          Resolución de problemas y
+                                                                                                          ejercicios para asimilar los
+                         Estructuras de control iterativas tipo for.                                      conceptos básicos.
+
+                         Taller:                                                                          Challenge de estructuras de
+                         Resolución de ejercicios y aplicaciones de estructuras de control                control condicional.
+                         condicional.
+
+                         Challenge de estruturas de control condicional (entregar al finalizar taller).
+5                        Bloque 1: Introducción a la Programación. Estructuras de control iterativas      Repaso de los materiales
+                         anidadas y datos estructurados en 2 dimensiones                                  facilitados en el aula para asimilar
+                                                                                                          los conceptos básicos planteados
+Consultar día, hora y    Teoría:                                                                          en el aula.
+aula en el horario       Estructuras iterativas: for-for.
+del campus.                                                                                               Actividad de Evaluación
+                         Estructuras de datos en 2 dimensiones.                                           Resolución de problemas y
+                                                                                                          ejercicios para asimilar los
+                         Estructuras iterativas anidadas.                                                 conceptos básicos.
+
+                         Taller:                                                                          Challenge de estructuras iterativas
+                         Resolución de ejercicios y aplicaciones de estructuras iterativas y datos        y datos estructurados.
+                         estructurados.
+
+                         Challenge de estructuras iterativas y datos estructurados (entregar al
+                         finalizar el taller).
+6                        Bloque 1: Introducción a la Programación. Estructuras de control iterativas      Repaso de los materiales
+                         anidadas                                                                         facilitados en el aula para asimilar
+                                                                                                          los conceptos básicos planteados
+Consultar día, hora y    Teoría:                                                                          en el aula.
+aula en el horario       Examen Parcial 1
+del campus.                                                                                               Actividad de Evaluación
+                         Funciones simples (void y sin retorno).                                          Resolución de problemas y
+                                                                                                          ejercicios para asimilar los
+                         Introducción al modo dinámico (Draw+Setup)                                       conceptos básicos.
+
+                         Taller:                                                                          Examen Parcial Bloque 1.
+                         Resolución de ejercicios y aplicaciones de estructuras iterativas anidadas y
+                         datos estructurados en 2 dimensiones.                                            Elaboración del entregable
+                                                                                                          asociado al proyecto 1
+                         Enunciado Proyecto 1
+7                       Bloque 2: Algorítmica. Programación Funcional y lectura de ficheros        Repaso de los materiales
+                                                                                                   facilitados en el aula para asimilar
+                        Teoría:                                                                    los conceptos básicos planteados
+                        Resolución Parcial 1                                                       en el aula.
+Consultar día, hora y
+aula en el horario      Funciones con paso de parámetro y con retorno                              Actividad de Evaluación
+del campus.                                                                                        Resolución de problemas y
+                        Funciones aplicadas para la lectura de ficheros                            ejercicios para asimilar los
+                                                                                                   conceptos básicos.
+                        Taller 1:
+                        Resolución de ejercicios y aplicaciones de funciones simples.              Elaboración del entregable
+                                                                                                   asociado al proyecto 1
+                        Trabajo en Proyecto 1
+
+8                       Bloque 2: Algorítmica. Cambios de estado y entrada salida de datos.        Repaso de los materiales
+                                                                                                   facilitados en el aula para asimilar
+                        Teoría:                                                                    los conceptos básicos planteados
+Consultar día, hora y                                                                              en el aula.
+aula en el horario      Cambios de estado
+del campus.                                                                                        Actividad de Evaluación
+                        Entrada y salida de datos.                                                 Resolución de problemas y
+                                                                                                   ejercicios para asimilar los
+                        Taller 1:                                                                  conceptos básicos.
+                        Resolución de ejercicios y aplicaciones de cambios de estado y entrada y
+                        salida de datos.                                                           Elaboración del entregable
+                                                                                                   asociado al proyecto 1.
+                        Trabajo en Proyecto 1
+9                                                                                                  Repaso de los materiales
+                        Bloque 2: Algorítmica. Programación orientada a objetos                    facilitados en el aula para asimilar
+                                                                                                   los conceptos básicos planteados
+Consultar día, hora y   Teoría:                                                                    en el aula.
+aula en el horario      Introducción a la Programación orientada a objetos
+del campus.             Parámetros                                                                 Actividad de Evaluación
+                        Constructores                                                              Resolución de ejercicios y
+                        Setters/Getters                                                            aplicaciones de programación
+                                                                                                   orientada a objetos.
+                        Taller:
+                        Resolución de ejercicios y aplicaciones de programación orientada a        Elaboración del entregable
+                        objetos.                                                                   asociado al proyecto 1 + prueba
+                                                                                                   oral.
+                        Entrega del Proyecto 1
+                        Enunciado Proyecto 2
+
+10                                                                                                 Repaso de los materiales
+                        Bloque 2: Algorítmica. Programación orientada a objetos                    facilitados en el aula para asimilar
+                                                                                                   los conceptos básicos planteados
+Consultar día, hora y   Teoría:                                                                    en el aula.
+aula en el horario      Programación orientada a objetos
+del campus.             Parámetros                                                                 Actividad de Evaluación
+                        Constructores                                                              Resolución de ejercicios y
+                        Setters/Getters                                                            aplicaciones de programación
+                                                                                                   orientada a objetos.
+
+                        Taller:                                                                    Elaboración del entregable
+                        Resolución de ejercicios y aplicaciones de programación orientada a        asociado al proyecto 2
+                        objetos.
+
+                        Trabajo en Proyecto 2
+
+11                                                                                                 Repaso de los materiales
+                        Bloque 3: Programación aplicada a la ingeniería.                           facilitados en el aula para asimilar
+                                                                                                   los conceptos básicos planteados
+Consultar día, hora y   Teoría:                                                                    en el aula.
+aula en el horario      Teoría y conceptos básicos para trabajar el proyecto
+del campus.                                                                                        Actividad de Evaluación
+                        Taller:                                                                    Resolución de ejercicios y
+                        Resolución de ejercicios y aplicaciones de programación orientada a        aplicaciones de programación
+                        objetos.                                                                   orientada a objetos.
+
+                        Trabajo en Proyecto 2                                                      Elaboración del entregable
+                                                                                                   asociado al proyecto 2
+12                      Bloque 3: Programación aplicada a la ingeniería.       Repaso de los materiales
+                                                                               facilitados en el aula para asimilar
+                        Teoría:                                                los conceptos básicos planteados
+                        Teoría y conceptos básicos para trabajar el proyecto   en el aula.
+Consultar día, hora y
+aula en el horario      Taller:                                                Actividad de Evaluación
+del campus.             Trabajo en Proyecto 2                                  Elaboración del entregable
+                                                                               asociado al proyecto 2
+
+
+13                      Bloque 3: Programación aplicada a la ingeniería.       Repaso de los materiales
+                                                                               facilitados en el aula para asimilar
+                        Teoría:                                                los conceptos básicos planteados
+Consultar día, hora y                                                          en el aula.
+aula en el horario      Teoría y conceptos básicos para trabajar el proyecto
+del campus.                                                                    Actividad de Evaluación
+                        Taller:                                                Elaboración del entregable
+                        Trabajo en Proyecto 2.                                 asociado al proyecto 2
+
+
+
+
+14                      Bloque 3: Programación aplicada a la ingeniería.       Repaso de los materiales
+                                                                               facilitados en el aula para asimilar
+                        Teoría:                                                los conceptos básicos planteados
+Consultar día, hora y   Examen Parcial 2.                                      en el aula.
+aula en el horario
+del campus.             Repaso de teoría y conceptos básicos                   Actividad de Evaluación
+                        Resolución Parcial 2                                   Examen Parcial Bloque 2
+
+                        Taller:                                                Elaboración del entregable
+                        Trabajo en Proyecto 2.                                 asociado al proyecto 2 + prueba
+                                                                               oral.
+
+15                      Bloque 3: Programación aplicada a la ingeniería.       Repaso de los materiales
+                                                                               facilitados en el aula para asimilar
+                        Teoría:                                                los conceptos básicos planteados
+Consultar día, hora y   Repaso de teoría y conceptos básicos                   en el aula.
+aula en el horario      Repaso de ejercicios para el Examen Final
+del campus.
+                        Taller:
+                        Entrega Proyecto 2.
+
+16                      Examen final
+
+Consultar día, hora y
+aula en el horario
+del campus.
+
+
+
+17                      Revisión notas
+
+Consultar día, hora y
+aula en el horario
+del campus.
+
+18                      Recuperación
+
+Consultar día, hora y
+aula en el horario
+del campus.
+

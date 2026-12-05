@@ -1,0 +1,535 @@
+Bloque 2. Programación Funcional
+Tema 6.PLUS Programación Funcional
+6.1 Funciones básicas PLUS
+  1. Define con tus palabras qué es una función porqué es necesaria en programación.
+     Explica además qué problema solucionan.
+      Una función es una sección de un programa que realiza unas determinadas
+      operaciones, cerradas y que tienen un objetivo concreto, de manera independiente al
+      resto del programa.
+
+
+  2. Escribe qué es un parámetro en una función y para qué sirven.
+      Los parámetros son los valores que recibe la función como entrada.
+
+  3. Escribe como sería la definición de las funciones ellipse y rect que hemos utilizado para
+     dibujar. No te olvides de incluir los argumentos necesarios.
+      void ellipse (float x, float y, float ejeVert, float ejeHor); // para ellipseMode CENTER
+      void rect (float x, float y, float ancho, float alto);       // para rectMode CORNER
+
+  4. Algunas funciones como fill pueden funcionar con un número diferente de argumentos
+     o incluso a veces tienen diferente tipo de argumento de entrada: numérica o código
+     hexadecimal de color. Como por ejemplo fill(#CCFFAA), fill(255), fill(255,0), fill(255,0,0)
+     o fill(255,0,0,125). Define como seria la cabecera de cada uno de estos casos.
+
+
+      fill(#CCFFAA)            void fill(color valor)
+      fill(255)                void fill(int valorGris)
+      fill(255,0)              void fill(int valorGris, int valorOpacidad)
+      fill(255,0,0)            void fill(int valorR, int valorG, int valoB)
+      fill(255,0,0,125)        void fill(int valorR, int valorG, int valoB, nt valorOpacidad)
+
+
+  5. Explica qué hace la función muestra y qué se vería por pantalla. Explica además si hay
+     algún error.
+     int a = 5, b = 7, c = 9;
+     float d = 6, e = 8, f = 10;
+     char g = 'a', h = 'b', i = 'c';
+
+     void draw() {
+       muestra(a);
+       muestra(b);
+       muestra(c);
+       muestra(d);
+       muestra(e);
+                                                           Fundamentos de Programación
+                                                                                      1º GEDI
+      muestra(f);
+      muestra(g);
+      muestra(h);
+   }
+   void muestra (int a) {
+     println("El valor entero es " + a);
+   }
+   void muestra (float a) {
+     println("El valor decimal es " + a);
+   }
+   void muestra (char a) {
+     println("El caracter es " + a);
+   }
+     Cada una de las funciones muestra escribe en pantalla el tipo de la variable y su
+     valor.
+
+
+6. Explica qué hacen las diferentes funciones calcula y qué se vería por pantalla. Explica
+   además si hay algún error.
+   void draw() {
+     calcula(4,5);
+     calcula(4,7,4,5);
+     calcula(3,8,9);
+   }
+   void calcula (int a, int b) {
+     println(a*b);
+   }
+   void calcula (int a, int b, int c) {
+     calcula (a*b, c);
+   }
+      void calcula (int a, int b, int c, int d) {
+        calcula(a*b, c, d);
+      }
+     La función calcula de dos parámetros números enteros realiza la multiplicación de
+     estos dos números y lo escribe en pantalla.
+     La función calcula de tres parámetros números enteros a, b y c llama a la función
+     calcula de dos parámetros, pasándole como primer parámetro la multiplicación de a
+     y b, y como segundo parámetro c.
+     La función calcula de cuatro parámetros números enteros a, b, c y d llama a la
+     función calcula de tres parámetros, pasándole como primer parámetro la
+     multiplicación de a y b, como segundo parámetro c y como cuarto parámetro d.
+     En pantalla se verá la multiplicación de 4x5, es decir 20, en la siguiente línea se verá
+     la multiplicación de 4x7x4x5 es decir 560, y en la última línea se verá 3x8x9 es decir
+     216.
+
+
+7. Completa el programa siguiente, sabiendo que puedes usar la función
+   buscaValorMinimo que realizaste en el problema 7 del apartado 6.1 PLUS, y que debes
+   hacer una función para inicializar los vectores que deberían contener números azar
+   entre 0 y 999.
+
+                                                                                 Page 2 of 10
+                                                              Fundamentos de Programación
+                                                                                    1º GEDI
+
+      int[] listado1 = new int[20];
+      int[] listado2 = new int[100];
+      int[] listado3 = new int[1000];
+
+      void setup(){
+           fillLists(listado1);
+           fillLists(listado2);
+           fillLists(listado3);
+      }
+
+      void draw() {
+           buscaValorMinimo(listado1);
+           buscaValorMinimo(listado2);
+           buscaValorMinimo(listado2);
+      }
+
+
+     void fillLists(int[] lista) {
+               for (int i=0; i<lista.length; i++) {
+                                lista[i]=int(random(999));
+               }
+     }
+
+
+8. Escribe una función en Processing que muestre por pantalla todos los números primos
+   hasta un número dado. Por ejemplo, si se le da el número 5 debe decir que 1, 3 y 5 son
+   números primos. Para ello puedes utilizar una estructura de control iterativa que
+   compruebe si los números son divisibles por todos los anteriores a ese número. Si es
+   divisible, no será un número primo.
+
+     /*
+     Por ejemplo, si usamos la función con el numero 25 deben
+         aparecer por pantalla los siguientes números:
+                1      2      3      5     7     11      13     17   19    23
+     */
+
+
+     int lim = 25;
+     boolean prime = true;
+     for (int i = 1; i< lim; i++) {
+      prime = true;
+      for (int j = 2; (j < i)&&(prime); j++) {
+        if (i%j==0) {
+          prime = false;
+        }
+      }
+      if (prime) println(i);
+
+                                                                                Page 3 of 10
+                                                          Fundamentos de Programación
+                                                                                       1º GEDI
+       }
+
+
+
+6.2 Funciones avanzadas PLUS
+
+  9. Escribe en PROCESSING la función que calcule el 4% de un número que se le pasa como
+     parámetro, de forma que el setup () del fragmento de programa mostrado a
+     continuación funcione correctamente:
+     ¿Qué se escribirá en la consola de programación?
+
+
+     El 4% es: 4.0
+     El 4% es: 8.0
+     El 4% es: 0.16
+
+       void setup()
+       {
+              float numero;
+          numero = cuatro_porciento (100.0);
+          println("El 4% es: " + numero);
+          println("El 4% es: " + cuatro_porciento (200.0) );
+          println("El 4% es: " + cuatro_porciento (numero) );
+       }
+
+       float cuatro_porciento(float n) {
+         return 0.04*n;
+       }
+
+
+
+
+  10. Lee el programa que aparece en el siguiente recuadro y contesta las preguntas:
+     a) ¿Por qué la función está definida como float? Parámetros son decimales
+     b) ¿Qué se escribirá en la consola de programación si ejecutamos el siguiente
+        programa? No existe la función “cub”
+     c) Añade una función que se llame volumen y calcule el volumen de un cubo
+     d) Añade una función que se llame volumen y calcule el volumen de un ortoedro (el
+        número de parámetros cambiará respecto el punto anterior).
+
+
+
+       float areaCubo (float num1, float num2, float num3)
+       {
+             return num1*num2*num3;
+       }
+
+
+                                                                               Page 4 of 10
+                                                          Fundamentos de Programación
+                                                                                  1º GEDI
+     void setup()
+     {
+           float b;
+           b = cub(2.0, 3.4, 5.4);
+           println(“El cubo hace: “+b);
+     }
+
+
+     float volumen (float num1, float num2, float num3)
+     {
+       return num1*num2*num3;
+     }
+
+     float volumen (float num1)
+     {
+       return num1*num1*num1;
+     }
+     void setup()
+     {
+       float b;
+       b = volumen (2.0, 3, 5);
+       println("El cubo hace: "+b);
+       b = volumen (2.0);
+       println("El cubo hace: "+b);
+     }
+
+
+
+11. Escribid una función en Processing que diga si los números de un vector son capicúas.
+    Además, solo, debe comprobar si es capicúa si el número es de 3 cifras. La función que
+    defináis debe hacer que el siguiente código funcione.
+     int[] numeros = {77, 121, 484, 333, 1991, 757, 203, 777};
+     void setup() {
+       for (int i=0; i<numeros.length; i++) {
+         println(numeros[i] + ": " + capicua(numeros[i]));
+       }
+     }
+     String capicua(int numero) {
+       String tipoNumero;
+       int unidades;
+       float centenas;
+       if ((numero > 99) && (numero < 1000))
+       {
+         unidades = numero%10;
+         centenas = int(numero/100);
+         if (unidades == centenas)
+         tipoNumero = "El número es capicúa";
+         else
+           tipoNumero = "El número no es capicúa";
+         return tipoNumero;
+       } else
+         return "El número no es de tres cifras";
+
+                                                                             Page 5 of 10
+                                                               Fundamentos de Programación
+                                                                                      1º GEDI
+       }
+
+
+
+  12. En el código que facilitamos, hay una variable y una función que tienen el mismo
+      nombre. Razona si esto es posible. En caso negativo justifica porqué. En caso afirmativo
+      justifica como diferencia una variable de una función.
+      int[] numeros = {77, 121, 484, 333, 1991, 757, 202, 777};
+      void setup() {
+        int totalDePrimos = 0;
+        boolean esPrimo = false;
+        for (int i = 0; i < numeros.length; i++) {
+          esPrimo = esPrimo(numeros[i]);
+        }
+      }
+
+      Si es posible, la función se distingue por los paréntesis.
+
+
+
+
+6.3 Cambio de estado PLUS
+
+  13. Dado el siguiente programa:
+  int estado;
+  int posXRect = 200, posYRect = 200, wRect = 100, hRect = 80;
+  int posXEllipse = 400, posYEllipse =240, wEllipse = 80, hEllipse = 80 ;
+
+  void setup() {
+    size(800, 600);
+    estado = 0;
+    stroke(5);
+  }
+
+  void draw() {
+    background(0);
+
+      if ( estado == 0 ) {
+        pantalla1();
+      } else if ( estado == 1 ) {
+        pantalla2();
+      }
+  }
+
+  void pantalla1() {
+    fill(255, 0, 0);
+    rect(posXRect, posYRect, wRect, hRect);
+  }
+
+
+                                                                                 Page 6 of 10
+                                                                       Fundamentos de Programación
+                                                                                           1º GEDI
+void pantalla2() {
+  fill(0, 255, 0);
+  ellipse(posXEllipse, posYEllipse, wEllipse, hEllipse);
+}
+
+void mouseClicked()
+{
+   println(mouseX, mouseY);
+   println(posXEllipse, posYEllipse, hEllipse, wEllipse);
+   if (estado == 0) {
+     if ( (mouseX > posXRect) && (mouseX < (posXRect+wRect)) && (mouseY >
+  posYRect) && (mouseY < (posYRect+hRect)) ) {
+       estado = 1;
+     }
+   } else if (estado == 1) {
+     if   (   (mouseX    >   posXEllipse-(wEllipse/2))    &&  (mouseX   <
+  (posXEllipse+(wEllipse/2))) && (mouseY > (posYEllipse-hEllipse/2)) &&
+  (mouseY < (posYEllipse+hEllipse/2)) ) {
+       estado = 0;
+     }
+   }
+}
+
+
+
+
+Contesta a las siguientes preguntas:
+
+    •   ¿Qué hace el programa? Cambia entre rectángulo y circulo cuando hacemos click
+        en ellos.
+    •   ¿Cómo pasamos del estado 0 al estado 1? Click en rectangulo
+    •   ¿Cómo pasamos del estado 1 al estado 0? Click en ellipse
+    •   Añade una función pantalla 3 que dibuje un triangulo a continuación de la ellipse.
+        Y el código necesario dentro de la función mouseclick para incluir un nuevo estado
+        2. Ahora del estado 1 iremos al estado 2, en vez de al estado 0 como está ahora. Y
+        añade el código necesario para que cuando el usuario haga click dentro del
+        triangulo pase al estado 0.
+
+        int estado;
+        int posXRect = 200, posYRect = 200, wRect = 100, hRect = 80;
+        int posXEllipse = 400, posYEllipse =240, wEllipse = 80, hEllipse = 80 ;
+        int posXtrongle = 300, posYtrongle =400, wtrongle=40;
+
+        void setup() {
+          size(800, 600);
+          estado = 0;
+          stroke(5);
+        }
+
+
+
+        void draw() {
+
+
+                                                                                       Page 7 of 10
+                                                           Fundamentos de Programación
+                                                                                            1º GEDI
+    background(0);
+
+    if ( estado == 0 ) {
+      pantalla1();
+    } else if ( estado == 1 ) {
+      pantalla2();
+    }else if ( estado == 2 ) {
+      pantalla3();
+    }
+}
+
+void pantalla1() {
+  fill(255, 0, 0);
+  rect(posXRect, posYRect, wRect, hRect);
+}
+
+void pantalla2() {
+  fill(0, 255, 0);
+  ellipse(posXEllipse, posYEllipse, wEllipse, hEllipse);
+}
+
+void pantalla3() {
+  fill(255, 0, 120);
+  triangle(posXtrongle, posYtrongle-wtrongle, posXtrongle-wtrongle, posYtrongle+wtrongle,
+          posXtrongle+wtrongle, posYtrongle+wtrongle);
+}
+
+void mouseClicked()
+{
+  println(mouseX, mouseY);
+  //println(posXEllipse, posYEllipse, hEllipse, wEllipse);
+  if (estado == 0) {
+    if ( (mouseX > posXRect) && (mouseX < (posXRect+wRect)) && (mouseY > posYRect) && (mouseY <
+           (posYRect+hRect)) ) {
+      estado = 1;
+    }
+  } else if (estado == 1) {
+    if ( (mouseX > posXEllipse-(wEllipse/2)) && (mouseX < (posXEllipse+(wEllipse/2))) && (mouseY >
+           (posYEllipse-hEllipse/2)) && (mouseY < (posYEllipse+hEllipse/2)) ) {
+      estado = 2;
+    }
+  } else if (estado == 2) {
+    if ( (mouseX > posXtrongle-wtrongle) && (mouseX < posXtrongle+wtrongle) && (mouseY >
+           posYtrongle-wtrongle) && (mouseY < posYtrongle+wtrongle) ) {
+      estado = 0;
+    }
+  }
+}
+
+
+
+
+                                                                                    Page 8 of 10
+                                                                 Fundamentos de Programación
+                                                                                           1º GEDI
+  6.4 Lectura de Ficheros PLUS
+      14. Explica con tus palabras qué es una librería en programación. Pon 3 ejemplos de librerías
+          y para qué se usan.
+
+           Conjunto de implementaciones funcionales, codificadas en un lenguaje de
+           programación, que ofrece una interfaz bien definida para la funcionalidad que se invoca.
+
+           Librerías de vídeo, sonido, pdf, dxf, puerto serie, red y entradas y salidas desde
+           ampliaciones de hardware como Arduino o RaspberryPi.
+
+
+
+      15. Dado el siguiente programa:
+       PImage foto;
+       final int ancho = 200, alto = 200;
+
+       final static color RED = #FF0000;
+       final static color GREEN = #00FF00;
+       final static color BLUE = #0000FF;
+       final static color YELLOW = #FFFF00;
+
+       void setup() {
+         size(200, 200);
+         foto = loadImage("Foto.png");
+       }
+
+       void draw() {
+         int contaR = 0, contaG = 0, contaB = 0;
+
+           image(foto, 0, 0);
+
+           println("El total de pixels rojos es: " + contaR);
+           println("El total de pixels verdes es: " + contaG);
+           println("El total de pixels azules es: " + contaB);
+       }
+
+
+
+
+Contesta a las siguientes preguntas:
+
+           •   ¿Qué hace el programa? Carga una imagene y en teoria cuenta los pixeles de un
+               determinado color
+           •   ¿Qué son las palabras final y static? ¿Explica cómo deben usarse y remarca si se
+               pueden usar de forma separadas?. Final significa que no se puede cambiar la
+               variable en el programa
+           •   ¿Busca en processing como funciona el tipo de variable PImage? ¿Qué funciones
+               se pueden utilizar con PImage?
+
+
+                                                                                      Page 9 of 10
+                                                             Fundamentos de Programación
+                                                                                    1º GEDI
+•            ¿Busca en processing como funciona el tipo de variable color? ¿Qué funciones se
+             pueden utilizar con color?
+•            Para que el programa funcione debes añadir una imagen Foto.png que encontraras
+             en el campus dentro de la carpeta data. ¿Dónde está esta carpeta? (Quizá debas
+             crearla). Carpeta Data o en la misma carpeta del programa
+•            Añade el código necesario para que el programa funcione. Deber mirar para cada
+             pixel de la imagen si el color es rojo, verde o azul. AMARILLO NO?
+
+PImage foto;
+final int ancho = 200, alto = 200;
+
+final static color RED = #FF0000;
+final static color GREEN = #00FF00;
+final static color BLUE = #0000FF;
+final static color YELLOW = #FFFF00;
+
+void setup() {
+  size(200, 200);
+  foto = loadImage("B7-FotoPunts.png");
+}
+
+void draw() {
+ int contaR = 0, contaG = 0, contaB = 0, contaY = 0;
+
+    image(foto, 0, 0);
+
+    for (int j=0; j<height; j++) {
+     for (int i=0; i<width; i++) {
+      color c = foto.get(i, j);
+
+            switch(c) {
+            case RED:
+              contaR++;
+              break;
+            case GREEN:
+              contaG++;
+              break;
+            case BLUE:
+              contaB++;
+              break;
+            case YELLOW:
+              contaY++;
+              break;
+            }
+        }
+    }
+
+    println("El total de pixels rojos es: " + contaR);
+    println("El total de pixels verdes es: " + contaG);
+    println("El total de pixels azules es: " + contaB);
+    println("El total de pixels amarillos es: " + contaY);
+    noLoop();
+}
+
+
+
+
+                                                                               Page 10 of 10
+
