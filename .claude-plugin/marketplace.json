@@ -13,7 +13,16 @@
       "name": "model-router",
       "source": "./mods/model-router",
       "description": "Reparte cada mensaje entre Haiku y Opus según la dificultad de la tarea"
+    },
+    {
+      "name": "skills-joan",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "description": "Todas las skills de joanmarti2007 (diseño, animación, navegador, vídeo, Elisava...)"
     }
   ],
-  "description": "Mods de Claude Code de joanmarti2007"
+  "description": "Mods y skills de Claude Code de joanmarti2007"
 }
