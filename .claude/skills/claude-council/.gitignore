@@ -1,0 +1,3 @@
+journal/*.jsonl
+journal/*.lock
+journal/.append.lock.d/
