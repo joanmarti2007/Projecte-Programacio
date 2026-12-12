@@ -1,0 +1,602 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe de Metodologías</title>
+<style>@page { size: 420mm 297mm; margin: 0; }
+:root {
+  --rosa: #F4A6A0; --terra: #E0694F; --rojo: #C8102E; --burdeos: #7A1F2B;
+  --ink: #2A1A1C; --muted: #7C6466; --line: #E8D6D3; --wash: #FBF1EF; --paper: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 400 10.8pt/1.55 "Inter", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, h4, h5 { margin: 0; font-family: "Inter Display", "Inter", sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+p { margin: 0 0 3mm; text-wrap: pretty; }
+b { font-weight: 600; }
+.page { width: 420mm; height: 297mm; position: relative; overflow: hidden; break-after: page; padding: 14mm 16mm 16mm; }
+.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3mm; background: var(--rojo); }
+.etq { font: 600 7.6pt/1.3 "Inter"; letter-spacing: .12em; text-transform: uppercase; color: var(--rojo); }
+.num { position: absolute; right: 16mm; bottom: 9mm; font: 700 30pt/1 "Inter Display"; color: var(--rojo); letter-spacing: -.03em; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; border-bottom: .3mm solid var(--ink); margin-bottom: 9mm; font: 600 7.6pt "Inter"; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.stages { display: flex; gap: 1.2mm; }
+.stages span { padding: 1.2mm 3mm; border-radius: 10mm; background: var(--wash); color: var(--muted); font-size: 6.8pt; letter-spacing: .08em; }
+.stages span.on { background: var(--rojo); color: #fff; }
+
+/* Ficha */
+.cols { display: grid; grid-template-columns: 92mm 108mm 1fr; gap: 0 11mm; height: 238mm; grid-template-rows: 238mm; }
+.c1, .c2 { min-width: 0; }
+.c1 h2 { font-size: 34pt; font-weight: 700; line-height: 1; color: var(--burdeos); margin: 3mm 0 2mm; }
+.c1 .en { font-style: italic; color: var(--muted); margin-bottom: 9mm; padding-bottom: 5mm; border-bottom: 1.2mm solid var(--rosa); width: 100%; }
+h4 { font: 700 8pt/1.3 "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); margin: 0 0 1.6mm; }
+.c1 p { margin-bottom: 8mm; font-size: 11.2pt; }
+.c2 { border-left: .3mm solid var(--line); padding-left: 11mm; display: flex; flex-direction: column; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 8mm; }
+.steps li { counter-increment: s; position: relative; padding: 3.6mm 0 3.6mm 11mm; font-size: 11pt; border-bottom: .25mm solid var(--line); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 3.1mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--rojo); color: #fff; font: 700 8.5pt/7mm "Inter"; text-align: center; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.pc ul { margin: 0; padding-left: 4mm; font-size: 10.2pt; }
+.pc li { margin-bottom: 1.5mm; }
+.pc li::marker { color: var(--terra); }
+.src { margin-top: auto; padding-top: 4mm; border-top: .25mm solid var(--line); font-size: 8.6pt; color: var(--muted); }
+.src b { color: var(--burdeos); text-transform: uppercase; letter-spacing: .1em; font-size: 7.4pt; margin-right: 2mm; }
+.c3 { background: var(--wash); border-radius: 4mm; padding: 8mm 9mm 8mm; display: flex; flex-direction: column; min-width: 0; }
+.c3 h3 { font-size: 15pt; color: var(--rojo); margin-bottom: 4mm; }
+.proj { font-size: 9.8pt; }
+.proj p:last-child { margin-bottom: 0; }
+
+/* Figuras */
+figure { margin: 5mm 0 0; display: flex; gap: 4mm; justify-content: center; align-items: center; flex-wrap: wrap; flex: 1 1 auto; min-height: 0; }
+figure img { max-height: 92mm; max-width: 100%; object-fit: contain; border-radius: 2mm; }
+figure.g1 img { max-height: 84mm; }
+figure.g2 img { max-height: 84mm; max-width: 48%; }
+figure.mood { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; align-items: stretch; flex: none; }
+figure.mood img { width: 100%; height: 42mm; object-fit: cover; max-height: none; }
+figcaption { flex-basis: 100%; grid-column: 1 / -1; font-size: 7.8pt; color: var(--muted); text-align: center; }
+
+/* Reflexión */
+.reflex { margin-top: auto; padding-top: 5mm; }
+.reflex .lbl { font: 700 8pt "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--burdeos); margin-bottom: 2mm; }
+.todo { border: .5mm dashed var(--rojo); background: #fff; border-radius: 2mm; padding: 4mm 5mm; color: var(--rojo); font-size: 9pt; margin: 0; min-height: 24mm; }
+.todo-inline { color: var(--rojo); font-weight: 600; }
+
+/* Bloques del proyecto */
+.mini { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 1mm 0 4mm; background: #fff; }
+.mini th { text-align: left; font: 700 6.8pt/1.3 "Inter"; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--burdeos); padding: 1.8mm 2.2mm; }
+.mini td { padding: 1.6mm 2.2mm; border-bottom: .25mm solid var(--line); vertical-align: top; }
+.mini td:first-child { font-weight: 600; }
+.jm td.low { background: var(--rosa); }
+.sc td:not(:first-child) { color: var(--rojo); letter-spacing: .08em; text-align: center; }
+.sc th:not(:first-child) { text-align: center; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin: 2mm 0 4mm; }
+.kv div { background: #fff; border-left: 1.2mm solid var(--terra); padding: 2.2mm 3mm; font-weight: 600; font-size: 9.4pt; }
+.kv span { display: block; font: 600 6.6pt "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .6mm; }
+.bignum { display: flex; align-items: center; gap: 5mm; background: #fff; border-radius: 3mm; padding: 4mm 6mm; margin: 2mm 0 5mm; }
+.bignum b { font: 700 54pt/1 "Inter Display"; color: var(--rojo); }
+.bignum span { font-size: 12pt; font-weight: 600; color: var(--burdeos); max-width: 90mm; }
+.pts { padding-left: 5mm; margin: 0 0 4mm; } .pts li { margin-bottom: 1.6mm; } .pts li::marker { color: var(--rojo); font-weight: 700; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-bottom: 4mm; }
+.cards div { background: #fff; padding: 2.8mm 3.2mm; border-radius: 2mm; border-top: 1mm solid var(--rojo); }
+.cards b { display: block; font-size: 9.6pt; color: var(--ink); }
+.cards span { font-size: 7.2pt; text-transform: uppercase; letter-spacing: .08em; color: var(--terra); font-weight: 600; }
+.hmw { list-style: none; counter-reset: h; padding: 0; margin: 0 0 4mm; }
+.hmw li { counter-increment: h; position: relative; background: #fff; margin-bottom: 1.8mm; padding: 2.4mm 3mm 2.4mm 12mm; border-radius: 2mm; font-weight: 600; }
+.hmw li::before { content: counter(h, decimal-leading-zero); position: absolute; left: 3mm; color: var(--rojo); font-weight: 700; }
+.vp { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 4mm; }
+.vp > div { background: #fff; border-radius: 2mm; padding: 3.5mm 4mm; }
+.vp h5 { font-size: 10.5pt; color: var(--burdeos); margin-bottom: 2mm; }
+.vp p { font-size: 9pt; margin-bottom: 2mm; }
+.vp i { display: block; font-style: normal; font: 700 6.8pt "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); }
+.quote { border-left: 1.5mm solid var(--rojo); padding: 1mm 0 1mm 5mm; font-size: 11.5pt; font-weight: 500; color: var(--burdeos); line-height: 1.45; }
+.fn { display: grid; grid-template-columns: 1fr 6mm 1.2fr 6mm 1fr; align-items: stretch; margin: 1mm 0 5mm; }
+.fn div { background: #fff; padding: 3mm; border-radius: 2mm; font-weight: 600; font-size: 9.2pt; }
+.fn div.p { background: var(--rojo); color: #fff; }
+.fn div.p span { color: var(--rosa); }
+.fn span { display: block; font: 600 6.6pt "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .8mm; }
+.fn i { display: grid; place-items: center; font-style: normal; color: var(--rojo); font-weight: 700; }
+.bars { margin: 2mm 0 5mm; }
+.bars div { display: grid; grid-template-columns: 52mm 1fr 8mm; gap: 3mm; align-items: center; margin-bottom: 1.6mm; font-size: 9pt; }
+.bars i { display: block; height: 4.5mm; background: var(--terra); border-radius: 1mm; }
+.bars div:nth-child(-n+2) i { background: var(--rojo); }
+.bars b { color: var(--burdeos); text-align: right; }
+.kv4 { grid-template-columns: 1fr 1fr; }
+
+/* Portada */
+.cover { padding: 0; background: var(--paper); }
+.cover::before { display: none; }
+.cv-top { position: absolute; left: 16mm; right: 16mm; top: 16mm; border-top: .5mm solid var(--ink); }
+.cv-main { position: absolute; left: 16mm; right: 16mm; top: 34mm; display: grid; grid-template-columns: 1.15fr 1fr; gap: 14mm; align-items: end; }
+.im { font: 800 380pt/0.8 "Inter Display"; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.2mm var(--rojo); }
+.cv-txt h1 { font-size: 62pt; font-weight: 700; line-height: .98; color: var(--burdeos); margin: 5mm 0 7mm; }
+.cv-txt .sub { font-size: 15pt; color: var(--terra); font-weight: 500; max-width: 140mm; }
+.cv-meta { position: absolute; left: 16mm; right: 16mm; bottom: 34mm; display: grid; grid-template-columns: 1fr .4fr 1.6fr .8fr; gap: 8mm; border-top: .5mm solid var(--ink); padding-top: 5mm; font-size: 12pt; font-weight: 600; }
+.cv-meta span { display: block; font: 600 7.4pt "Inter"; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5mm; }
+.cv-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 18mm; background: linear-gradient(90deg, var(--rosa) 0 25%, var(--terra) 25% 50%, var(--rojo) 50% 75%, var(--burdeos) 75%); }
+
+/* Índice */
+.idx-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20mm; }
+.idx h2, .bib h2 { font-size: 34pt; color: var(--burdeos); margin: 3mm 0 8mm; }
+.lead { font-size: 12.5pt; line-height: 1.5; max-width: 140mm; }
+.toc { list-style: none; padding: 0; margin: 0; border-top: .3mm solid var(--ink); }
+.toc li { display: grid; grid-template-columns: 14mm 1fr auto; align-items: baseline; padding: 3.1mm 0; border-bottom: .25mm solid var(--line); font-size: 13pt; font-weight: 600; }
+.toc b { color: var(--rojo); font-weight: 700; }
+.toc i { font-style: normal; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: var(--terra); }
+
+/* Bibliografía */
+.bib-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18mm; }
+.refs { list-style: none; padding: 0; margin: 0; font-size: 9.4pt; }
+.refs li { padding-left: 8mm; text-indent: -8mm; margin-bottom: 2.4mm; }
+.bib p { font-size: 10.5pt; }
+.bib h4 { margin-top: 6mm; }
+
+.anno { position: relative; display: inline-block; height: 100mm; }
+.anno img { height: 100%; max-height: none; }
+.anno b { position: absolute; width: 8mm; height: 8mm; margin: -4mm 0 0 -4mm; border-radius: 50%; background: var(--rojo); color: #fff; font: 700 9pt/8mm "Inter"; text-align: center; box-shadow: 0 0 0 .8mm #fff; }
+
+figure { flex: none; align-content: flex-start; } figure figcaption { margin-top: 1mm; }
+</style></head><body>
+<section class="page cover">
+  <div class="cv-top"></div>
+  <div class="cv-main">
+    <div class="im">IM</div>
+    <div class="cv-txt">
+      <div class="etq">Metodologías del Diseño · GEDI 1.º · ELISAVA · 2026-27</div>
+      <h1>Informe de<br>Metodologías</h1>
+      <p class="sub">14 herramientas de diseño aplicadas al proyecto «Audífonos bajo la lluvia»</p>
+    </div>
+  </div>
+  <div class="cv-meta">
+    <div><span>Autor</span>Joan Martí Muñoz</div>
+    <div><span>Grupo</span>4</div>
+    <div><span>Tutoras</span>Ainoa Abella Garcia · Àngela Amorós Aparicio</div>
+    <div><span>Fecha</span>Diciembre de 2026</div>
+  </div>
+  <div class="cv-bar"></div>
+</section>
+<section class="page idx">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="idx-grid">
+    <div>
+      <div class="etq">Índice</div>
+      <h2>Contenido</h2>
+      <p class="lead">Cada ficha explica una herramienta (qué es, para qué sirve, cuándo se usa y cómo se hace) y muestra cómo la aplicamos en el proyecto del Brief: un accesorio para que Paula, de 15 años, pueda llevar sus audífonos cuando llueve.</p>
+      <p class="lead">Las fichas siguen el orden en que usamos las herramientas y se sitúan en las etapas del proceso proyectual de ELISAVA (Del Corral et al. 2016): investigación, definición, conceptualización, validación, representación técnica y comunicación.</p>
+    </div>
+    <ol class="toc"><li><b>01</b><span>Perfil de usuario</span><i>Investigación</i></li><li><b>02</b><span>Entrevista</span><i>Investigación</i></li><li><b>03</b><span>Diario de usuario</span><i>Investigación</i></li><li><b>04</b><span>Análisis del objeto</span><i>Investigación</i></li><li><b>05</b><span>Estudio de mercado</span><i>Investigación</i></li><li><b>06</b><span>User journey map</span><i>Investigación</i></li><li><b>07</b><span>Insights</span><i>Definición</i></li><li><b>08</b><span>¿Cómo podríamos…?</span><i>Definición</i></li><li><b>09</b><span>Propuesta de valor</span><i>Definición</i></li><li><b>10</b><span>Requisitos de diseño</span><i>Definición</i></li><li><b>11</b><span>Brainstorming</span><i>Conceptualización</i></li><li><b>12</b><span>Brain drawing</span><i>Conceptualización</i></li><li><b>13</b><span>Moodboard</span><i>Conceptualización</i></li><li><b>14</b><span>Matriz de evaluación</span><i>Validación</i></li><li><b>—</b><span>Bibliografía y declaración de uso de IA</span><i></i></li></ol>
+  </div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 01 · Investigación</div>
+      <h2>Perfil de usuario</h2>
+      <div class="en">User profile · Persona</div>
+      <h4>Qué es</h4><p>Una ficha que resume quién es la persona para la que diseñamos: sus datos, su contexto, lo que hace, lo que le cuesta y lo que valora. Se construye con información real, no con suposiciones.</p>
+      <h4>Para qué sirve</h4><p>Poner cara al problema y tener una referencia común para todo el equipo. Cada decisión se puede contrastar con una pregunta: ¿le sirve esto a ella?</p>
+      <h4>Cuándo se usa</h4><p>Al principio del proyecto, después de los primeros contactos con la persona. Se revisa cada vez que aprendemos algo nuevo.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Reunir los datos que tenemos de la persona: entrevista, observación, fotos.</li><li>Anotar sus datos básicos y su contexto: edad, rutina, trayectos, entorno.</li><li>Describir sus características permanentes, temporales o situacionales.</li><li>Listar lo que hace, lo que le frustra y lo que le gusta.</li><li>Marcar lo que todavía es una hipótesis y validarlo con ella.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Centra al equipo en una persona concreta.</li><li>Hace visibles las barreras de uso.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Si se rellena con suposiciones, se convierte en un estereotipo.</li><li>Una sola persona no representa a todo un colectivo.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Cooper 1999; Hanington y Martin 2012; Microsoft 2016.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Nuestra persona usuaria es <b>Paula, de 15 años</b>. Tiene una <b>pérdida auditiva bilateral parcial</b> y lleva dos audífonos miniRITE de pila. Cada día va de Sabadell a Barcelona en FGC y metro.</p>
+<div class="kv"><div><span>Característica permanente</span>Pérdida auditiva</div><div><span>Barrera situacional</span>La lluvia</div><div><span>Contextos</span>Calle, andén, patio, comida</div><div><span>Norma de la clínica</span>Lluvia, playa o piscina: sin audífonos</div></div>
+<p>El perfil nos hizo ver que el problema no es la pérdida auditiva en sí, sino lo que pasa cuando se suma la lluvia: se quita los audífonos y deja de oír en la calle. Los nota raros e incómodos, pero no le dan vergüenza.</p></div>
+      <figure class="g1"><img src="fotos/audifono_1.jpg" alt=""><figcaption>Los audífonos de Paula y su estuche. Foto del equipo, con su permiso.</figcaption></figure>
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">01</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 02 · Investigación</div>
+      <h2>Entrevista</h2>
+      <div class="en">Interview</div>
+      <h4>Qué es</h4><p>Una conversación preparada con la persona usuaria para entender cómo vive el problema. Se sigue un guion de preguntas abiertas, con libertad para profundizar en lo que surge.</p>
+      <h4>Para qué sirve</h4><p>Conocer de primera mano sus hábitos, sus motivos y sus emociones. Sirve para descubrir lo que no aparece en ninguna fuente secundaria.</p>
+      <h4>Cuándo se usa</h4><p>En la fase de investigación. Se puede repetir más adelante para enseñar propuestas y pedir feedback.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Definir qué queremos saber y escribir un guion por bloques.</li><li>Preparar el consentimiento informado (con menores, también lo firma el tutor legal).</li><li>Empezar con preguntas generales y pasar después a las concretas.</li><li>Preguntar «¿por qué?» y pedir ejemplos reales, sin sugerir respuestas.</li><li>Grabar o tomar notas literales y ordenarlas el mismo día.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Da información rica y matizada.</li><li>Aparecen temas que no habíamos previsto.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Lo que la persona dice no siempre coincide con lo que hace.</li><li>Depende mucho de cómo se formulen las preguntas.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> IDEO.org 2015; Hanington y Martin 2012.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Preparamos un guion de <b>50 minutos en cinco bloques</b>:</p>
+<table class="mini"><tr><th>Bloque</th><th>Min</th><th>Contenido</th></tr>
+<tr><td>Arranque</td><td>5</td><td>Explicar el proyecto y firmar el consentimiento.</td></tr>
+<tr><td>Contexto</td><td>10</td><td>Qué hace cuando empieza a llover y qué trayectos hace.</td></tr>
+<tr><td>A fondo</td><td>20</td><td>Qué falló con los audífonos mojados, qué modelo lleva, cómo cambia la pila.</td></tr>
+<tr><td>Reacción</td><td>10</td><td>Ordenar los bocetos de más a menos útil y decir por qué.</td></tr>
+<tr><td>Cierre</td><td>5</td><td>¿Nos hemos dejado algo?</td></tr></table>
+<p>Dos respuestas cambiaron el enfoque: <b>el problema es la lluvia, no el agua en general</b> (en la playa o la piscina no se los pondría), y <b>el sudor no le preocupa</b>. Por eso la protección puede dejar pasar algo de humedad.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">02</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 03 · Investigación</div>
+      <h2>Diario de usuario</h2>
+      <div class="en">Diary study</div>
+      <h4>Qué es</h4><p>La persona usuaria anota durante un tiempo lo que hace, dónde está y cómo se siente en relación con el problema. Recoge datos en el momento en que pasan.</p>
+      <h4>Para qué sirve</h4><p>Ver el problema en su contexto real y a lo largo del tiempo, algo que una entrevista puntual no capta. Permite contar cuántas veces ocurre algo.</p>
+      <h4>Cuándo se usa</h4><p>En la fase de investigación, sobre todo si el problema depende de un momento concreto (en nuestro caso, un día de lluvia).</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Decidir qué tiene que anotar la persona y durante cuánto tiempo.</li><li>Darle una plantilla sencilla: hora, lugar, qué hace, cómo se siente.</li><li>Pedirle que anote en el momento, no al final del día.</li><li>Recoger el diario y hablar con ella para aclarar las entradas.</li><li>Buscar patrones: momentos que se repiten, picos de frustración.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Datos reales, en el contexto y en el momento.</li><li>Muestra frecuencias y rutinas.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Exige constancia a la persona usuaria.</li><li>Si llueve poco, hay pocos días que registrar.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Hanington y Martin 2012.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Paula registró un día de lluvia, el <b>3 de noviembre</b>.</p>
+<div class="bignum"><b>6</b><span>veces se puso y se quitó los audífonos en un solo día de lluvia</span></div>
+<p>Cada vez que salía al aire libre dejaba de oír: en el <b>trayecto en FGC y metro</b>, en el <b>patio</b> y en la <b>comida</b>. Ella misma se quejaba de estar «todo el rato así».</p>
+<p>El diario nos dio el dato que más pesa en el proyecto: los momentos en los que no los lleva son justo <b>los momentos sociales del día</b>. Sin audífonos le cuesta seguir una conversación tranquila con sus amigos.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">03</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 04 · Investigación</div>
+      <h2>Análisis del objeto</h2>
+      <div class="en">Product analysis</div>
+      <h4>Qué es</h4><p>Estudiar a fondo el objeto que ya existe: sus partes, cómo funciona y por dónde falla. Munari lo llama descomponer el problema en sus componentes.</p>
+      <h4>Para qué sirve</h4><p>Encontrar los puntos críticos antes de diseñar. Un problema grande se vuelve manejable cuando se divide en partes pequeñas.</p>
+      <h4>Cuándo se usa</h4><p>En la investigación, en cuanto tenemos acceso al objeto o a fotos detalladas.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Fotografiar el objeto desde varios ángulos.</li><li>Identificar y numerar sus partes sobre la foto.</li><li>Explicar qué hace cada parte y qué pasa si falla.</li><li>Buscar la ficha técnica del fabricante y contrastarla.</li><li>Marcar los datos que hay que confirmar con un experto.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Señala dónde actuar con precisión.</li><li>Evita diseñar sobre suposiciones técnicas.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Sin la ficha técnica, algunas medidas son estimadas.</li><li>No dice nada de la experiencia de la persona.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Munari 1983.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Sobre una foto del audífono numeramos cuatro puntos:</p>
+<ol class="pts"><li><b>Micrófonos.</b> Dos orificios arriba. Una gota encima tapa o distorsiona el sonido.</li>
+<li><b>Tapa de la pila.</b> La junta más grande. La pila de zinc-aire toma oxígeno por agujeros diminutos; si se tapan, deja de dar corriente.</li>
+<li><b>Molde y receptor.</b> Dentro del canal auditivo, bastante protegido.</li>
+<li><b>Hilo de retención.</b> No es un punto crítico.</li></ol>
+<p>Conclusión: <b>proteger no puede ser tapar</b>. Una funda estanca ahogaría el sonido y la pila. Necesitamos frenar el agua y dejar pasar aire y sonido.</p></div>
+      <figure class="g1"><div class="anno"><img src="fotos/audifono_3.jpg" alt=""><b style="left:31%;top:37%">1</b><b style="left:37%;top:50%">2</b><b style="left:57%;top:41%">3</b><b style="left:55%;top:55%">4</b></div><figcaption>Audífono de Paula con la tapa de la pila abierta y los cuatro puntos numerados (posiciones aproximadas). Foto del equipo, con permiso.</figcaption></figure>
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">04</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 05 · Investigación</div>
+      <h2>Estudio de mercado</h2>
+      <div class="en">Benchmark</div>
+      <h4>Qué es</h4><p>Comparar los productos que ya existen para resolver el mismo problema con unas variables comunes. Las variables salen de nuestro problema, no de una lista genérica.</p>
+      <h4>Para qué sirve</h4><p>Saber qué está resuelto, qué no y dónde hay un hueco. Evita reinventar algo que ya existe y da argumentos para justificar la propuesta.</p>
+      <h4>Cuándo se usa</h4><p>Durante la investigación y otra vez al tener las propuestas, para ver qué existe para cada una.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Buscar productos, patentes y conceptos que respondan al problema.</li><li>Definir las variables de comparación a partir de nuestros requisitos.</li><li>Rellenar una tabla con datos verificables y citar la fuente.</li><li>Leer la tabla por columnas: qué cumple todo el mercado y qué no cumple nadie.</li><li>Redactar el hueco de mercado en una frase.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Muestra el hueco con datos.</li><li>Aporta referencias de material y precio.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Los precios cambian y hay que fecharlos.</li><li>Algunos productos no publican datos técnicos.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Ulrich y Eppinger 2012.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Comparamos <b>7 productos</b> con 8 variables: precio, forma, ergonomía de uso, protección con lluvia, si deja oír, si deja respirar la pila, si es reutilizable y material.</p>
+<table class="mini"><tr><th>Producto</th><th>Lluvia</th><th>Deja oír</th><th>Pila respira</th></tr>
+<tr><td>Ear Gear Mini</td><td>Baja</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>MED-EL WaterWear</td><td>Total</td><td>Atenúa</td><td>No</td></tr>
+<tr><td>Super Seals</td><td>Media</td><td>Sin datos</td><td>Sin datos</td></tr>
+<tr><td>Cinta de neopreno</td><td>Alta</td><td>No</td><td>Poco</td></tr>
+<tr><td>Recubrimiento de fábrica</td><td>Salpicaduras</td><td>Sí</td><td>Sí</td></tr></table>
+<p><b>Ningún producto protege de la lluvia y deja oír a la vez.</b> Nuestro nicho: un accesorio reutilizable, que no tape el sonido ni ahogue la pila, que se ponga con una mano y cueste menos de 20 €.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">05</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="on">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 06 · Investigación</div>
+      <h2>User journey map</h2>
+      <div class="en">Mapa del recorrido de usuario</div>
+      <h4>Qué es</h4><p>Un mapa que sigue a la persona paso a paso durante una experiencia. Para cada etapa recoge qué hace, qué siente y qué oportunidad de diseño aparece.</p>
+      <h4>Para qué sirve</h4><p>Ver el problema en el tiempo y localizar el momento exacto en el que falla la experiencia. La curva emocional señala dónde intervenir.</p>
+      <h4>Cuándo se usa</h4><p>Después de la entrevista o del diario, cuando ya conocemos la rutina de la persona.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Elegir la experiencia que queremos mapear y dónde empieza y acaba.</li><li>Dividirla en etapas ordenadas en el tiempo.</li><li>Para cada etapa, anotar acciones, emociones y puntos de contacto.</li><li>Dibujar la curva emocional.</li><li>Convertir los puntos bajos en oportunidades de diseño.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Visual y fácil de compartir.</li><li>Conecta emociones con momentos concretos.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Si se hace antes de hablar con la persona, es solo una hipótesis.</li><li>Simplifica experiencias que no son lineales.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Stickdorn y Schneider 2011; Kalbach 2016.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Mapeamos un trayecto con lluvia en <b>seis etapas</b>. Lo hicimos antes de la entrevista, así que era una hipótesis que validamos después.</p>
+<table class="mini jm"><tr><th></th><th>Antes de salir</th><th>Empieza a llover</th><th>Se los quita</th><th>Camina sin oír</th><th>Llega</th><th>Por la noche</th></tr>
+<tr><td>Siente</td><td>Incertidumbre</td><td>Prisa, miedo a romperlos</td><td>Resignación</td><td class="low">Aislamiento, menos seguridad</td><td>Alivio</td><td>Cansancio</td></tr>
+<tr><td>Oportunidad</td><td>Saber si lloverá</td><td>Proteger sin quitarlos</td><td>Guardarlos rápido</td><td class="low">Seguir oyendo bajo la lluvia</td><td>Comprobar que funcionan</td><td>Secado sin esfuerzo</td></tr></table>
+<p>El punto más bajo es <b>caminar sin oír</b>: pierde audición justo en la calle, entre coches y conversaciones. Ahí centramos el proyecto.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">06</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="on">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 07 · Definición</div>
+      <h2>Insights</h2>
+      <div class="en">Hallazgos clave</div>
+      <h4>Qué es</h4><p>Un insight es un hallazgo no evidente sobre las necesidades o los motivos de la persona. Nessler lo define como «la verdad latente detrás de los hechos».</p>
+      <h4>Para qué sirve</h4><p>Pasar de muchos datos sueltos a pocas ideas que orientan el diseño. Cada insight abre una oportunidad.</p>
+      <h4>Cuándo se usa</h4><p>Al terminar la investigación, antes de idear. Es el paso de Descubrir a Definir en el doble diamante.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Poner en común todo lo recogido: entrevista, diario, análisis, mercado.</li><li>Agrupar los datos por temas.</li><li>Preguntarse qué hay detrás de cada grupo: ¿por qué pasa esto?</li><li>Escribir cada insight en una frase corta y anotar de qué fuente sale.</li><li>Descartar los que son obvios o no abren ninguna oportunidad.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Resume la investigación en ideas accionables.</li><li>Indica de dónde sale cada idea.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Es fácil confundir un dato con un insight.</li><li>Exige contrastarlos con la persona.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> IDEO.org 2015; Nessler 2018.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><div class="cards">
+<div><b>El problema es la lluvia, no el agua.</b><span>Entrevista</span></div>
+<div><b>Quitárselos es un ritual repetido.</b><span>Diario, 3 nov</span></div>
+<div><b>Sin audífonos le cuesta seguir una conversación.</b><span>Diario</span></div>
+<div><b>El sudor no es un problema.</b><span>Entrevista</span></div>
+<div><b>No puede añadir más molestia.</b><span>Perfil</span></div>
+<div><b>Proteger no puede ser tapar.</b><span>Análisis del objeto</span></div>
+<div><b>Tiene que convencer a la clínica.</b><span>Perfil</span></div>
+<div><b>El hueco de mercado existe.</b><span>Estudio de mercado</span></div></div>
+<p>Sacamos <b>8 insights</b> y anotamos la fuente de cada uno. Los más decisivos fueron el ritual de las 6 veces y «proteger no puede ser tapar».</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">07</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="on">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 08 · Definición</div>
+      <h2>¿Cómo podríamos…?</h2>
+      <div class="en">How might we</div>
+      <h4>Qué es</h4><p>Convertir cada insight o problema en una pregunta abierta que empieza por «¿Cómo podríamos…?». Es el puente entre definir el problema e idear.</p>
+      <h4>Para qué sirve</h4><p>Formular el reto de forma que invite a generar ideas. «Cómo» supone que hay solución, «podríamos» deja abiertas varias y «nosotros» lo hace un trabajo de equipo.</p>
+      <h4>Cuándo se usa</h4><p>Entre los insights y el brainstorming. Nessler la sitúa en el centro del doble diamante.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Partir de un insight o de un punto bajo del journey map.</li><li>Reescribirlo como pregunta «¿Cómo podríamos…?».</li><li>Comprobar que no sea ni demasiado amplia ni demasiado concreta.</li><li>No meter la solución dentro de la pregunta.</li><li>Elegir las preguntas que guiarán el brainstorming.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Abre el problema a muchas soluciones.</li><li>Ordena la sesión de ideación.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Si es demasiado amplia, las ideas se dispersan.</li><li>Si es demasiado concreta, ya trae la solución.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> IDEO.org 2015; Nessler 2018.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Escribimos <b>seis preguntas</b> a partir de los insights:</p>
+<ol class="hmw"><li>¿Cómo podríamos mantener secos los micrófonos y la pila sin tapar el sonido?</li>
+<li>¿Cómo podríamos desviar el agua antes de que llegue al audífono?</li>
+<li>¿Cómo podríamos hacer que no tenga que quitárselos cada vez que sale al patio?</li>
+<li>¿Cómo podríamos hacer que guardarlos y ponérselos cueste un solo gesto?</li>
+<li>¿Cómo podríamos ayudarla a seguir una conversación las veces que no los lleva?</li>
+<li>¿Cómo podríamos hacer que la protección no se note más que el propio audífono?</li></ol>
+<p>Con ellas definimos el reto: <b>un accesorio para llevar los audífonos puestos cuando llueve, sin mojar micrófonos ni pila, sin tapar el sonido y sin añadir molestia.</b></p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">08</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="on">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 09 · Definición</div>
+      <h2>Propuesta de valor</h2>
+      <div class="en">Value Proposition Canvas</div>
+      <h4>Qué es</h4><p>Un lienzo de dos partes. A la derecha, el perfil de la persona: sus trabajos, frustraciones y alegrías. A la izquierda, el mapa de valor: el producto, los aliviadores de frustraciones y los creadores de alegrías.</p>
+      <h4>Para qué sirve</h4><p>Comprobar que lo que proponemos encaja con lo que la persona necesita. Si un aliviador no responde a ninguna frustración, sobra.</p>
+      <h4>Cuándo se usa</h4><p>Después de los insights, para fijar qué valor tiene que dar el producto antes de idear.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Rellenar el perfil: trabajos, frustraciones y alegrías.</li><li>Ordenar las frustraciones y alegrías por importancia.</li><li>Rellenar el mapa de valor: producto, aliviadores y creadores.</li><li>Unir cada aliviador con la frustración a la que responde.</li><li>Escribir la declaración de valor en una frase.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Obliga a justificar cada función.</li><li>Conecta la investigación con el diseño.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Nació para negocio y no siempre encaja en un objeto.</li><li>Con poca investigación, se rellena con suposiciones.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Osterwalder et al. 2014.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><div class="vp"><div><h5>Perfil de Paula</h5><p><i>Trabajos</i> Ir en FGC y metro, seguir conversaciones, cuidar unos audífonos caros.</p><p><i>Frustraciones</i> Quitárselos 6 veces, no oír a sus amigos, miedo a que se mojen.</p><p><i>Alegrías</i> Llevarlos todo el día sin pensar en el tiempo; que la protección no se note.</p></div>
+<div><h5>Mapa de valor</h5><p><i>Producto</i> Un accesorio que protege los audífonos puestos con lluvia.</p><p><i>Aliviadores</i> No tiene que quitárselos; protege micrófonos y pila; se pone con un gesto.</p><p><i>Creadores</i> Sigue oyendo aunque llueva; discreto o con un diseño que elija ella.</p></div></div>
+<p class="quote">Para Paula, que lleva audífonos de pila y se los tiene que quitar cada vez que llueve, diseñamos un accesorio que mantiene secos los micrófonos y la pila sin tapar el sonido, para que pueda llevarlos puestos todo el día.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">09</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="on">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 10 · Definición</div>
+      <h2>Requisitos de diseño</h2>
+      <div class="en">Design requirements</div>
+      <h4>Qué es</h4><p>La lista de condiciones que tiene que cumplir el producto. Se ordenan en tres niveles: la función, los requisitos externos (la relación con la persona) y los internos (cómo está construido).</p>
+      <h4>Para qué sirve</h4><p>Convertir los insights en criterios medibles. Sirven para idear con un objetivo claro y, después, para evaluar y elegir propuestas.</p>
+      <h4>Cuándo se usa</h4><p>Después de la propuesta de valor y antes de elegir propuestas. Se ajustan con las pruebas.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Definir la función principal como entrada → producto → salida.</li><li>Listar las funciones secundarias.</li><li>Escribir los requisitos externos: comunicación (semántica y sintáctica) y ergonomía (física y cognitiva).</li><li>Escribir los internos: macroestructura y microestructura.</li><li>Asignar a cada requisito un indicador y un método de prueba.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Hace medible lo que antes era una intuición.</li><li>Es la base de la matriz de evaluación.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Los valores objetivo al principio son estimaciones.</li><li>Demasiados requisitos frenan la creatividad.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Cross 2008; Ulrich y Eppinger 2012.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><div class="fn"><div><span>Entrada</span>Audífono puesto bajo la lluvia</div><i>→</i><div class="p"><span>Producto</span>Accesorio que separa el agua del aire y del sonido</div><i>→</i><div><span>Salida</span>Audífono seco que sigue funcionando</div></div>
+<table class="mini"><tr><th>Requisito</th><th>Indicador</th><th>Método</th></tr>
+<tr><td>Se mantiene seco</td><td>Papel indicador seco tras 5 min</td><td>Réplica y pulverizador, de arriba y de lado</td></tr>
+<tr><td>Deja oír</td><td>Pérdida en dB con y sin accesorio</td><td>Móvil con sonómetro en la réplica</td></tr>
+<tr><td>Ergonomía física</td><td>Se pone en menos de 10 s</td><td>Cronometrar a Paula</td></tr>
+<tr><td>Ergonomía cognitiva</td><td>Lo pone bien a la primera</td><td>Prueba sin explicación</td></tr>
+<tr><td>Comunicación</td><td>Palabras con que lo describe</td><td>Enseñarle los prototipos</td></tr></table>
+<p>Los valores (1,5 mm de grosor máximo, 10 s, 5 min) son propuestas del equipo y se ajustarán con la primera prueba.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">10</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="on">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 11 · Conceptualización</div>
+      <h2>Brainstorming</h2>
+      <div class="en">Lluvia de ideas</div>
+      <h4>Qué es</h4><p>Una sesión en grupo para generar muchas ideas en poco tiempo. Primero se busca cantidad y después se agrupa y se selecciona.</p>
+      <h4>Para qué sirve</h4><p>Abrir el abanico de soluciones antes de decidir. Separar el momento de generar del de juzgar evita descartar ideas demasiado pronto.</p>
+      <h4>Cuándo se usa</h4><p>Después de definir el reto con las preguntas «¿Cómo podríamos…?».</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Escribir el reto a la vista de todo el grupo.</li><li>Fijar un tiempo y un objetivo de cantidad.</li><li>Generar ideas sin criticar y construyendo sobre las de los demás.</li><li>Agrupar las ideas por temas.</li><li>Marcar las que mejor encajan con los requisitos.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Rápido y participativo.</li><li>Salen ideas que nadie tendría solo.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Hablan más los que más hablan.</li><li>Muchas ideas son variantes de la misma.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Osborn 1953; IDEO.org 2015.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>La sesión tenía un objetivo de 60 ideas en 15 minutos. Salieron <b>23 ideas</b>, que agrupamos en <b>siete temas</b> en 10 minutos.</p>
+<div class="bars">
+<div><span>Fundas</span><i style="width:100%"></i><b>5</b></div>
+<div><span>Complementos para la oreja</span><i style="width:100%"></i><b>5</b></div>
+<div><span>Complementos para vestir</span><i style="width:80%"></i><b>4</b></div>
+<div><span>Complementos de uso diario</span><i style="width:60%"></i><b>3</b></div>
+<div><span>Recubrimientos</span><i style="width:40%"></i><b>2</b></div>
+<div><span>Tecnología</span><i style="width:40%"></i><b>2</b></div>
+<div><span>Rediseño</span><i style="width:40%"></i><b>2</b></div></div>
+<p>Al agruparlas vimos que <b>casi todo protege desde fuera</b> y que tapar la oreja tapa el sonido. Pasaron a la siguiente fase la funda 3D, la funda hidrofóbica, el caparazón de tortuga, el mini paraguas para la oreja, la diadema y las gafas paraguas.</p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">11</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="on">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 12 · Conceptualización</div>
+      <h2>Brain drawing</h2>
+      <div class="en">Brainwriting visual</div>
+      <h4>Qué es</h4><p>Una variante individual y dibujada del brainstorming. Cada persona dibuja varias ideas en silencio en un tiempo fijo y después las explica al grupo.</p>
+      <h4>Para qué sirve</h4><p>Dar voz a todo el equipo por igual y pensar con las manos. Un dibujo muestra forma, posición y tamaño mejor que una palabra.</p>
+      <h4>Cuándo se usa</h4><p>Justo después del brainstorming, para concretar las ideas en formas.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Dividir una hoja en tantas casillas como ideas.</li><li>Dibujar en silencio una idea por casilla en el tiempo fijado.</li><li>Explicar cada hoja al grupo en un minuto por persona.</li><li>Contar las ideas que se repiten entre hojas.</li><li>Anotar los insights que salen de la explicación.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Todo el mundo participa igual.</li><li>Las ideas que se repiten señalan consenso.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Sin explicación, algunos dibujos no se entienden.</li><li>Ocho minutos dan bocetos muy rápidos.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Rohrbach 1969 (principio del brainwriting).</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p><b>4 integrantes × 8 dibujos en 8 minutos = 32 dibujos.</b></p>
+<table class="mini"><tr><th>Idea</th><th>Veces</th></tr>
+<tr><td>Paraguas manos libres (cabeza, mochila, dron)</td><td>8</td></tr>
+<tr><td>Gorra o sombrero de ala ancha</td><td>7</td></tr>
+<tr><td>Gafas con aleros en las patillas</td><td>4</td></tr>
+<tr><td>Orejeras o cascos</td><td>4</td></tr>
+<tr><td>Funda sobre el audífono</td><td>4</td></tr>
+<tr><td>Mini tejadillo encima de cada oreja</td><td>2</td></tr></table>
+<p>Lo más repetido no era lo mejor: el dron-paraguas hace ruido y no sirve en el metro. <b>La funda es la que mejor cumple los requisitos</b>, porque protege micrófonos y pila directamente.</p></div>
+      <figure class="g1"><img src="fotos/brain_drawing.jpg" alt=""><figcaption>Las cuatro hojas de brain drawing del grupo.</figcaption></figure>
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">12</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="on">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 13 · Conceptualización</div>
+      <h2>Moodboard</h2>
+      <div class="en">Panel de inspiración</div>
+      <h4>Qué es</h4><p>Un panel de imágenes, materiales, colores y palabras que fija el carácter que tiene que transmitir el producto. Las fotos son referencias de sensación, no productos que copiar.</p>
+      <h4>Para qué sirve</h4><p>Pasar de requisitos abstractos («discreto», «fiable») a referencias visuales compartidas por el equipo.</p>
+      <h4>Cuándo se usa</h4><p>Antes de bocetar la forma final, cuando ya tenemos los requisitos de comunicación.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Sacar las palabras clave de los requisitos.</li><li>Agruparlas por temas.</li><li>Buscar una imagen para cada palabra y citar su licencia.</li><li>Definir una paleta de color.</li><li>Revisar que el panel cuente una sola idea.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Alinea al equipo en el aspecto del producto.</li><li>Comunica rápido una intención.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Puede quedarse en decoración si no sale de los requisitos.</li><li>Las imágenes necesitan licencia.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> McDonagh y Storer 2004.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Las palabras clave salen de los requisitos y se agrupan igual que ellos:</p>
+<div class="kv kv4"><div><span>Comunicación</span>discreto · personal · fiable · no médico</div><div><span>Ergonomía</span>a medida · ligero · una mano · intuitivo</div><div><span>Estructura</span>envolvente · dos piezas · unión magnética</div><div><span>Función</span>hidrófugo · transpirable · escurre · deja oír</div></div></div>
+      <figure class="mood"><img src="fotos/m5.jpg" alt=""><img src="fotos/m7.jpg" alt=""><img src="fotos/m3.jpg" alt=""><img src="fotos/m6.jpg" alt=""><img src="fotos/m4.jpg" alt=""><img src="fotos/m2.jpg" alt=""><img src="fotos/m1.jpg" alt=""><img src="fotos/m8.jpg" alt=""><figcaption>Discreto, personal, a medida, integrado, unión magnética, membrana, hidrófugo y escurre. Fotos de Wikimedia Commons (CC BY, CC BY-SA y dominio público).</figcaption></figure>
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">13</div>
+</section>
+<section class="page ficha">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="on">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="cols">
+    <div class="c1">
+      <div class="etq">Ficha 14 · Validación</div>
+      <h2>Matriz de evaluación</h2>
+      <div class="en">Weighted objectives</div>
+      <h4>Qué es</h4><p>Una tabla que puntúa cada propuesta con los mismos criterios. Los criterios más importantes pesan más. La suma ayuda a elegir de forma razonada.</p>
+      <h4>Para qué sirve</h4><p>Comparar propuestas con criterios explícitos en lugar de por gusto, y poder justificar la elección.</p>
+      <h4>Cuándo se usa</h4><p>Con varias propuestas bocetadas, antes de prototipar. Se vuelve a rellenar con el feedback de la persona usuaria.</p>
+    </div>
+    <div class="c2">
+      <h4>Cómo se hace</h4><ol class="steps"><li>Tomar los criterios de los requisitos de diseño.</li><li>Dar un peso a cada criterio según su importancia.</li><li>Puntuar cada propuesta, por ejemplo de 1 a 3.</li><li>Multiplicar por el peso y sumar.</li><li>Discutir el resultado: la tabla apoya la decisión, no la sustituye.</li></ol>
+      <div class="pc"><div><h4>Ventajas</h4><ul class=""><li>Hace explícitos los criterios de decisión.</li><li>Deja rastro de por qué se eligió.</li></ul></div><div><h4>Límites</h4><ul class=""><li>Los números dan una falsa sensación de precisión.</li><li>Depende de quién puntúa.</li></ul></div></div>
+      <div class="src"><b>Fuentes</b> Cross 2008; Pugh 1991.</div>
+    </div>
+    <div class="c3">
+      <h3>En nuestro proyecto</h3>
+      <div class="proj"><p>Valoración inicial del equipo, de 1 a 3:</p>
+<table class="mini sc"><tr><th>Propuesta</th><th>Protege</th><th>Deja oír</th><th>Pila respira</th><th>Reutilizable</th><th>Un gesto</th><th>Prototipable</th></tr>
+<tr><td>P1 · Funda hidrofóbica</td><td>●●●</td><td>●●○</td><td>●●●</td><td>●●●</td><td>●●○</td><td>●●○</td></tr>
+<tr><td>P2 · Funda 3D con imanes</td><td>●●○</td><td>●●○</td><td>●●○</td><td>●●●</td><td>●●●</td><td>●●●</td></tr>
+<tr><td>P3 · Recubrimiento hidrófugo</td><td>●○○</td><td>●●●</td><td>●●○</td><td>●●○</td><td>●●●</td><td>●●○</td></tr>
+<tr><td>P4 · Funda de látex</td><td>●●●</td><td>●○○</td><td>●○○</td><td>●○○</td><td>●○○</td><td>●●○</td></tr>
+<tr><td>P5 · Diadema con malla</td><td>●●○</td><td>●●○</td><td>●●●</td><td>●●●</td><td>●●●</td><td>●●●</td></tr></table>
+<p>Para elegir la propuesta final, la función principal y la ergonomía física cuentan <b>doble</b>. P3 funciona mejor como tratamiento de otra propuesta que sola. <span class="todo-inline">Falta añadir la puntuación final después de hablar con Paula.</span></p></div>
+      
+      <div class="reflex"><div class="lbl">Reflexión personal</div><p class="todo">PENDIENTE · Escribe aquí tu experiencia con esta herramienta: qué aprendiste, qué te costó y qué harías distinto. No la he redactado para no inventar lo que viviste.</p></div>
+    </div>
+  </div>
+  <div class="num">14</div>
+</section>
+<section class="page bib">
+  <header class="top"><span>IM · Informe de Metodologías</span><div class="stages"><span class="">Investigación</span><span class="">Definición</span><span class="">Conceptualización</span><span class="">Validación</span><span class="">Representación técnica</span><span class="">Comunicación</span></div></header>
+  <div class="bib-grid">
+    <div><div class="etq">Referencias · Chicago autor-fecha</div><h2>Bibliografía</h2>
+    <ol class="refs"><li>Brown, Tim. 2008. «Design Thinking». <i>Harvard Business Review</i> 86 (6): 84-92.</li><li>Cooper, Alan. 1999. <i>The Inmates Are Running the Asylum</i>. Indianapolis: Sams.</li><li>Cross, Nigel. 2008. <i>Engineering Design Methods: Strategies for Product Design</i>. 4.ª ed. Chichester: Wiley.</li><li>Del Corral, Anna M.ª, et al. 2016. «Una mirada a l'Enginyeria de Disseny Industrial d'ELISAVA». <i>Temes de Disseny</i> 32: 81-97.</li><li>Hanington, Bruce, y Bella Martin. 2012. <i>Universal Methods of Design</i>. Beverly, MA: Rockport.</li><li>IDEO.org. 2015. <i>The Field Guide to Human-Centered Design</i>. San Francisco: IDEO.org.</li><li>Kalbach, Jim. 2016. <i>Mapping Experiences</i>. Sebastopol, CA: O'Reilly.</li><li>McDonagh, Deana, e Ian Storer. 2004. «Mood Boards as a Design Catalyst and Resource: Researching an Under-Researched Area». <i>The Design Journal</i> 7 (3).</li><li>Microsoft. 2016. <i>Inclusive Design Toolkit</i>. Consultado el 9 de diciembre de 2026. https://inclusive.microsoft.design.</li><li>Munari, Bruno. 1983. <i>¿Cómo nacen los objetos? Apuntes para una metodología proyectual</i>. Barcelona: Gustavo Gili.</li><li>Nessler, Dan. 2018. «How to Apply a Design Thinking, HCD, UX or Any Creative Process from Scratch». <i>UX Collective</i> (Medium), 6 de febrero. Consultado el 9 de diciembre de 2026.</li><li>Osborn, Alex F. 1953. <i>Applied Imagination</i>. Nueva York: Scribner.</li><li>Osterwalder, Alexander, Yves Pigneur, Gregory Bernarda y Alan Smith. 2014. <i>Value Proposition Design</i>. Hoboken, NJ: Wiley.</li><li>Pugh, Stuart. 1991. <i>Total Design</i>. Wokingham: Addison-Wesley.</li><li>Rohrbach, Bernd. 1969. «Kreativ nach Regeln: Methode 635». <i>Absatzwirtschaft</i> 12 (19).</li><li>Stickdorn, Marc, y Jakob Schneider. 2011. <i>This Is Service Design Thinking</i>. Ámsterdam: BIS.</li><li>Ulrich, Karl T., y Steven D. Eppinger. 2012. <i>Product Design and Development</i>. 5.ª ed. Nueva York: McGraw-Hill.</li><li>Van Boeijen, Annemiek, Jaap Daalhuizen, Jelle Zijlstra y Roos van der Schoor. 2014. <i>Delft Design Guide</i>. Ámsterdam: BIS.</li></ol></div>
+    <div><div class="etq">Créditos</div><h2>Fuentes del proyecto e IA</h2>
+    <p>Los datos de la columna «En nuestro proyecto» salen del trabajo del Grupo 4 en el Brief: la entrevista y el diario de usuario de Paula, el análisis del audífono, el estudio de mercado, el brainstorming y el brain drawing. Las fotos de los audífonos son del equipo, con permiso. Las del moodboard son de Wikimedia Commons, con su licencia indicada en la ficha 13.</p>
+    <h4>Declaración de uso de IA</h4>
+    <p>He usado Claude (Anthropic) para ordenar los datos del proyecto, redactar un primer borrador de la parte teórica de las fichas y maquetar el documento. He revisado el contenido y lo he contrastado con las fuentes citadas. Las reflexiones personales son mías.</p></div>
+  </div>
+</section></body></html>

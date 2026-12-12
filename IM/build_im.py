@@ -4,7 +4,12 @@ import html
 
 ETAPAS = ["Investigación", "Definición", "Conceptualización", "Validación", "Representación técnica", "Comunicación"]
 
+FULL = os.environ.get("IM_FULL") == "1"  # versión completa: portada, índice y diseño original
+
 def stagebar(active):
+    if FULL:
+        return '<div class="stages">' + "".join(
+            f'<span class="{ "on" if e == active else "" }">{e}</span>' for e in ETAPAS) + "</div>"
     return f'<span>{active}</span>' if active else ""
 
 def steps(items):
@@ -427,7 +432,10 @@ bib = f"""
 </section>"""
 
 css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "im.css")).read()
+if FULL:  # quitar el bloque de la versión simplificada
+    a = css.index("/* ---- Versión simplificada ---- */"); b = css.index("figure { flex: none")
+    css = css[:a] + css[b:]
 doc = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe de Metodologías</title>
-<style>{css}</style></head><body>{"".join(ficha(f) for f in F)}{bib}</body></html>"""
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "IM.html"), "w").write(doc)
+<style>{css}</style></head><body>{cover + index if FULL else ""}{"".join(ficha(f) for f in F)}{bib}</body></html>"""
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "IM_completo.html" if FULL else "IM.html"), "w").write(doc)
 print("ok", len(F), "fichas")
