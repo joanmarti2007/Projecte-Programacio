@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Álgebra y Cálculo · Examen final</title>
+<meta name="claude:search" content="Página de estudio para el examen final de Álgebra y Cálculo: resumen por temas, formulario, problemas resueltos paso a paso, test y simulacros cronometrados con criterios de corrección. Matrices, transformaciones, curvas, superficies, optimización e integración.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday: una mesa de estudio para un examen concreto
+   IDEA el editor de Processing (PDE): pestañas como las de un sketch, botón ▶, consola y sus colores de sintaxis
+   PICTURE el sketch de los coches (Car[] del Tema 7 PLUS) corriendo en una ventana del PDE junto a su código
+   COLOUR lienzo crema #f7f7f4, tinta cálida #26251e, naranja #f54e00 solo para acciones (DESIGN.md de Cursor); un tono por tema
+   TYPE Geist 400 con tracking negativo + JetBrains Mono para todo el código
+   LAYOUT portátil: título y cuenta atrás a la izquierda, la ventana del PDE a la derecha; móvil: título, ventana, botones */
+:root{color-scheme:light;
+  --bg:#f7f7f4;--bg2:#fafaf7;--card:#ffffff;--ink:#26251e;--body:#5a5852;--muted:#807d72;--line:#e6e5e0;--line2:#efeee8;--line3:#cfcdc4;
+  --acc:#f54e00;--acc2:#d04200;--on-acc:#ffffff;--acc-soft:#fde9df;
+  --ok:#1f8a65;--ok-soft:#dff1e8;--bad:#cf2d56;--bad-soft:#fbe4ea;--warn:#9a6400;--warn-soft:#f8efd9;
+  --ed:#ffffff;--ed-gut:#f3f2ed;--ed-ln:#a8a59b;--tk-type:#e2661a;--tk-kw:#33997e;--tk-fn:#006699;--tk-var:#d94a7a;--tk-str:#5f7a50;--tk-com:#7b796f;--tk-num:#26251e;
+  --con:#26251e;--con-ink:#ecebe4;
+  --t-fun:#dfa88f;--t-ret:#e3c46a;--t-est:#9fbbe0;--t-fic:#9fc9a2;--t-poo:#c08532;--t-bus:#b9b5a8;--t-vec:#e9b8a6;
+  --f-d:"Geist",system-ui,"Helvetica Neue",Arial,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-d);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--acc)}
+code,kbd{font-family:var(--f-m);font-size:.88em}
+p code,li code,td code,.box code,.q-stem code,.f-nota code{background:var(--line2);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;padding-block:2px}
+.brand .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 .78rem var(--f-m)}
+.brand span.sub{color:var(--muted);font-weight:400}
+.sync{margin-left:auto;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--line3)}
+.sync.on i{background:var(--ok)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin-top:4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;position:relative;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;padding:10px 12px 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:8px 8px 0 0;transition:color .15s,background-color .15s}
+nav.tabs a:hover{color:var(--ink);background:var(--line2)}
+nav.tabs a[aria-current="page"]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--card)}
+nav.tabs a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;background:var(--acc);border-radius:2px}
+nav.tabs .n{font:500 .7rem var(--f-m);background:var(--bad);color:var(--card);border-radius:999px;padding:0 6px}
+nav.tabs .n:empty{display:none}
+main{padding-block:28px 72px}
+section.view{display:none}
+section.view.on{display:block}
+/* botones */
+button,.btn{font:500 .94rem var(--f-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line3);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,background-color .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:active,.btn:active{transform:translateY(1px)}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button.pri:hover,.btn.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+button.chip{min-height:36px;padding:6px 12px;border-radius:999px;font-size:.86rem}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.lbl{font-size:.82rem;color:var(--muted);font-weight:500}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.ttag{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--tc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 70%,var(--card));border-radius:999px;padding:2px 10px}
+.ttag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.t-fun{--tc:var(--t-fun)}.t-ret{--tc:var(--t-ret)}.t-est{--tc:var(--t-est)}.t-fic{--tc:var(--t-fic)}.t-poo{--tc:var(--t-poo)}.t-bus{--tc:var(--t-bus)}.t-vec{--tc:var(--t-vec)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px;align-items:stretch}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.035em;line-height:1.04;margin:6px 0 14px}
+.hero .lead{color:var(--body);font-size:1.05rem;max-width:44ch;margin:0 0 22px}
+.count{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.count .big{font-size:clamp(4rem,10vw,6.2rem);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.count .when{color:var(--body)}
+.count .when b{display:block;color:var(--ink);font-weight:500}
+.date-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--muted)}
+input[type=date]{font:500 16px var(--f-m);color:var(--ink);background:var(--card);border:1px solid var(--line3);border-radius:8px;padding:6px 8px;min-height:40px}
+/* ventana del PDE */
+.pde{background:var(--ed);border:1px solid var(--line3);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.pde-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#26251e;color:#f7f7f4}
+.pde-bar .cb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;border:1.5px solid #807d72}
+.pde-bar .cb.run{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pde-bar .ttl{font:500 .85rem var(--f-m);opacity:.85;margin-left:4px}
+.pde-bar .ver{margin-left:auto;font:400 .75rem var(--f-m);opacity:.6}
+.pde-tabs{display:flex;gap:2px;padding:0 12px;background:var(--ed-gut);border-bottom:1px solid var(--line)}
+.pde-tabs span{font:500 .8rem var(--f-m);padding:8px 12px;color:var(--muted)}
+.pde-tabs span.on{color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom-color:var(--ed);border-radius:8px 8px 0 0;margin-bottom:-1px}
+.pde-body{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.pde-body .code{order:2;border:0;border-top:1px solid var(--line);border-radius:0;max-height:210px;overflow:auto;font-size:.76rem}
+.pde-cv{order:1;display:grid;place-items:center;background:var(--bg2);padding:14px;position:relative;min-height:200px}
+.pde-cv canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.pde-cv .still{position:absolute;inset:14px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+/* editor de código */
+.ed{margin:16px 0;background:var(--ed);border:1px solid var(--line3);border-radius:var(--r);overflow:hidden}
+.ed-h{background:var(--ed-gut);border-bottom:1px solid var(--line);padding:0 10px;display:flex}
+.ed-tab{font:500 .78rem var(--f-m);color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;padding:6px 11px;margin-top:6px;margin-bottom:-1px}
+pre.code{margin:0;padding:12px 0;overflow-x:auto;font:400 .82rem/1.6 var(--f-m);color:var(--tk-num);background:var(--ed);counter-reset:ln}
+pre.code code{font-size:inherit;display:block;min-width:max-content}
+pre.code .l{display:block;padding:0 16px 0 0;white-space:pre}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;padding-right:1em;margin-right:4px;text-align:right;color:var(--ed-ln);background:var(--ed-gut);user-select:none}
+.tk-type{color:var(--tk-type)}.tk-kw{color:var(--tk-kw)}.tk-fn{color:var(--tk-fn)}.tk-var{color:var(--tk-var)}.tk-str{color:var(--tk-str)}.tk-com{color:var(--tk-com);font-style:italic}
+.ed .run-btn{margin:0 12px 12px;min-height:40px;padding:8px 14px;background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ed-out{border-top:1px solid var(--line);background:var(--con);color:var(--con-ink);padding:8px 14px 10px}
+.ed-out span{font:500 .72rem var(--f-m);opacity:.6;display:block;margin-bottom:2px}
+.ed-out pre{margin:0;font:400 .82rem/1.5 var(--f-m);white-space:pre-wrap}
+.stage{border-top:1px solid var(--line);background:var(--bg2);padding:14px}
+.stage canvas{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px var(--line);touch-action:manipulation}
+.stage .console{margin:10px 0 0;background:var(--con);color:var(--con-ink);border-radius:8px;padding:8px 12px;font:400 .8rem/1.5 var(--f-m);min-height:2.4em;white-space:pre-wrap}
+.stage .console:empty::before{content:"Consola (vacía)";opacity:.5}
+.stage .note{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.stage .files{display:grid;gap:6px;margin-bottom:10px}
+.stage textarea{font:400 .82rem/1.5 var(--f-m);width:100%;min-height:120px;resize:vertical;border:1px solid var(--line3);border-radius:8px;padding:8px 10px;background:var(--ed);color:var(--ink);tab-size:12}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}
+.two>.ed{margin:12px 0}
+/* cajas */
+.box{border-radius:10px;padding:12px 16px;margin:14px 0}
+.box>b:first-child{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+.box p{margin:.3em 0}
+.box.easy{background:var(--acc-soft)}
+.box.easy>b:first-child{color:var(--acc2)}
+.box.warn{background:var(--warn-soft)}
+.box.warn>b:first-child{color:var(--warn)}
+.box.tip{background:var(--card);border:1px dashed var(--line3)}
+/* tablas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.hit{background:var(--acc-soft);font-weight:600}
+/* apuntes */
+.notes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:130px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--body);font-size:.92rem;padding:7px 10px;border-radius:8px}
+.toc a:hover{background:var(--line2);color:var(--ink)}
+.toc a.cur{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.toc a i{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+article.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(16px,4vw,44px) 36px}
+section.ap{padding-block:26px 30px;border-bottom:1px solid var(--line)}
+section.ap:last-child{border-bottom:0}
+section.ap>h2{margin:12px 0 6px}
+section.ap p,section.ap li{max-width:72ch;color:var(--body)}
+section.ap b{color:var(--ink);font-weight:600}
+.src{font-size:.82rem;color:var(--muted);margin-top:22px}
+.anat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.anat code{display:block;font-size:1rem;overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+.anat .a1{color:var(--tk-type);border-bottom:2px solid var(--tk-type)}.anat .a2{border-bottom:2px solid var(--ink)}.anat .a3{color:var(--tk-fn);border-bottom:2px solid var(--tk-fn)}.anat .a4{color:var(--muted);border-bottom:2px dashed var(--line3)}
+.anat ol{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.steps4{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.steps4 li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.steps4 li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 .78rem var(--f-m);margin-bottom:6px}
+figure.states{margin:16px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
+figure.states svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.st-box{fill:var(--card);stroke:var(--line3)}.st-sq{fill:#e5483a}.st-ci{fill:#3f74d9}.st-t{font:500 22px var(--f-m);fill:var(--ink)}
+.st-ar{fill:none;stroke:currentColor;stroke-width:1.6}.st-l{font:400 13px var(--f-d);fill:var(--body);text-anchor:middle}
+figure.minrun{margin:16px 0}
+figure.minrun figcaption{font-size:.84rem;color:var(--muted)}
+/* formulario */
+.f-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.f-tools input{font:400 16px var(--f-d);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);color:var(--ink);width:min(100%,320px)}
+.f-grid{columns:3 330px;column-gap:16px}
+.f-card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.f-card h3{font-size:1rem;font-weight:500;margin:0;padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.f-card pre.code{font-size:.76rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.f-nota{font-size:.84rem;color:var(--body);padding:8px 14px 12px;margin:0}
+/* test */
+.quiz{max-width:820px;margin:0 auto}
+.qbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.progress span{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,28px)}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.84rem;color:var(--muted)}
+.q-stem{font-size:clamp(1.12rem,2.3vw,1.32rem);letter-spacing:-.01em;line-height:1.35;margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:12px 14px;line-height:1.45}
+.opts button .k{font:500 .82rem var(--f-m);color:var(--muted);padding-top:2px}
+.opts button .tx{white-space:pre-wrap}
+.opts button .tx.mono{font:400 .86rem/1.5 var(--f-m)}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opts button:disabled{opacity:1;cursor:default}
+.expl{margin-top:14px;border-top:1px dashed var(--line3);padding-top:12px;color:var(--body)}
+.expl .v{font-weight:600}
+.expl .v.ok{color:var(--ok)}.expl .v.ko{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.keyhint{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (hover:none){.keyhint{display:none}}
+.stats{margin-top:22px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,160px) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);font-size:.92rem}
+.stat:last-child{border-bottom:0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--tc,var(--acc))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.confirm.on{display:flex}
+/* calendario */
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.day.past{opacity:.6}
+.day.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.exam .dd{color:var(--bg)}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .dd{font-size:1.5rem;letter-spacing:-.03em;line-height:1}
+.day .dw{font-size:.82rem;color:var(--muted)}
+.day.exam .dw{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.day h4{margin:0;font-size:.98rem;font-weight:500}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.task input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.task a{color:inherit}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.dates{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:16px}
+.drow{display:grid;grid-template-columns:minmax(118px,max-content) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line2);align-items:baseline}
+.drow:last-child{border-bottom:0}
+.drow .dt{font:500 1.02rem var(--f-d);letter-spacing:-.01em;white-space:nowrap}
+.drow .dt small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.drow p{margin:0;color:var(--body);font-size:.94rem}
+.drow.key{background:var(--acc-soft)}
+.pill{display:inline-block;font-size:.74rem;font-weight:500;border-radius:999px;padding:1px 8px;border:1px solid var(--line3);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* exámenes */
+.sim-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.sim-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:stretch;min-height:0;font-weight:400}
+.sim-card:hover{border-color:var(--ink)}
+.sim-card h3{margin:0;font-size:1.12rem}
+.sim-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--body)}
+.sim-head{position:sticky;top:118px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:10px 0 16px}
+.timer{font:500 1.3rem var(--f-m);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px clamp(16px,3vw,26px);margin-bottom:16px}
+.ex h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ex .pts{font:500 .86rem var(--f-m);color:var(--muted)}
+.ex p,.ex li{color:var(--body);max-width:76ch}
+.ex textarea.ans{width:100%;min-height:220px;font:400 .86rem/1.55 var(--f-m);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;background:var(--ed);color:var(--ink);resize:vertical;tab-size:2}
+.sol{border-top:1px dashed var(--line3);margin-top:14px;padding-top:6px}
+.crit{display:grid;gap:6px;margin:10px 0}
+.crit label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.crit input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.crit .p{margin-left:auto;font:500 .82rem var(--f-m);color:var(--muted);white-space:nowrap}
+.score{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.score .big{font-size:2.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding-block:22px 32px;font-size:.84rem;color:var(--muted)}
+footer ul{margin:6px 0;padding-left:18px}
+/* chat con Claude */
+figure.ed{position:relative}
+.ask-code,.ask-inline,.ask-row{display:none}
+body.chat-on .ask-code,body.chat-on .ask-inline{display:inline-flex}
+body.chat-on .ask-row{display:flex}
+.ask-code{position:absolute;top:5px;right:8px;z-index:2;min-height:30px;padding:3px 10px;gap:5px;font-size:.78rem;border-radius:999px;background:var(--card);color:var(--body)}
+.ask-code:hover{color:var(--ink)}
+.ask-inline{min-height:38px;padding:6px 13px;gap:7px;font-size:.86rem;border-radius:999px;color:var(--acc2);background:var(--card);border-color:color-mix(in srgb,var(--acc) 45%,var(--line3))}
+.ask-inline:hover{border-color:var(--acc)}
+.ask-row{flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ask-card{margin:0 14px 12px}
+.ask-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;min-height:48px;padding:12px 18px;border-radius:999px;background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 0 0 4px var(--bg)}
+.ask-fab:hover{background:var(--acc2);border-color:var(--acc2)}
+.ask-fab[hidden]{display:none}
+.chat{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line3);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0}
+.chat[hidden]{display:none}
+.chat-h{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}
+.chat-h .tt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.chat-h .tt b{font-weight:500;letter-spacing:-.01em}
+.chat-h .tt span{font-size:.8rem;color:var(--muted)}
+.chat-h .chip{min-height:36px}
+.chat-h .x{min-width:44px;padding:0;font-size:1.35rem;line-height:1}
+.chat-ctx{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 18px;min-height:44px;font-size:.82rem;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--line)}
+.chat-ctx b{flex:1;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-ctx .chip{min-height:30px;padding:2px 10px;font-size:.78rem}
+.chat-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.chat-empty{color:var(--body);font-size:.92rem}
+.chat-empty p{margin:0 0 8px}
+.chat-empty b{color:var(--ink);font-weight:500}
+.msg-ctx{align-self:flex-end;font-size:.74rem;color:var(--muted);margin-bottom:-8px;max-width:88%;text-align:right}
+.msg.u{align-self:flex-end;max-width:88%;background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px;padding:8px 12px}
+.msg.u p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{color:var(--ink);font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
+.msg.a>p{margin:0 0 .6em}
+.msg.a ul,.msg.a ol{margin:0 0 .6em;padding-left:20px}
+.msg.a li{margin:.15em 0}
+.msg.a .mh{font-weight:600;margin:.8em 0 .3em}
+.msg.a figure.ed{margin:8px 0}
+.msg.a pre.code{font-size:.75rem}
+.msg.a code{background:var(--line2);border-radius:5px;padding:1px 4px}
+.msg.a pre.code code{background:none;padding:0}
+.msg.a .tbl{margin:8px 0}
+.msg-note{font-size:.84rem;color:var(--warn);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:.2em 0 0}
+.thinking{color:var(--muted);margin:0}
+.thinking span{animation:blink 1.2s infinite both}.thinking span:nth-child(2){animation-delay:.2s}.thinking span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.chat-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
+.chat-sug:empty{display:none}
+.chat-sug button{min-height:34px;padding:5px 11px;font-size:.82rem;font-weight:400;border-radius:999px;text-align:left}
+.chat-f{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 6px 18px;border-top:1px solid var(--line)}
+.chat-f textarea{flex:1;font:400 16px/1.4 var(--f-d);border:1px solid var(--line3);border-radius:12px;padding:10px 12px;background:var(--bg2);color:var(--ink);resize:none;min-height:44px;max-height:160px}
+.chat-f button[hidden]{display:none}
+.chat-note{font-size:.74rem;color:var(--muted);margin:0;padding:0 18px 10px}
+@media (min-width:1100px){body.chat-open{padding-right:420px}}
+@media (max-width:640px){.chat{border-left:0}.ask-fab span{display:inline}}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.pde{min-height:0}}
+@media (max-width:860px){.notes{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
+@media (max-width:640px){.brand span.sub{display:none}.sync span{display:none}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .stat{grid-template-columns:minmax(0,1fr) 70px max-content}.drow{grid-template-columns:1fr;gap:2px}.sim-head{top:112px}
+  table{font-size:13px}th,td{padding:7px 6px}.hero .row>.btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--t-mat:#c9c2e6;--t-ev:#a8d4cf;--t-al:#9fbbe0;--t-diag:#e3c46a;--t-tr:#f0b37e;--t-cur:#dfa88f;--t-sup:#b8cfa0;--t-opt:#e9b8a6;--t-int:#b9b5a8;}
+.t-mat{--tc:var(--t-mat)}.t-ev{--tc:var(--t-ev)}.t-al{--tc:var(--t-al)}.t-diag{--tc:var(--t-diag)}.t-tr{--tc:var(--t-tr)}.t-cur{--tc:var(--t-cur)}.t-sup{--tc:var(--t-sup)}.t-opt{--tc:var(--t-opt)}.t-int{--tc:var(--t-int)}
+.hero .pic{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;place-items:center;padding:18px;min-height:320px}
+.hero .pic svg{width:100%;height:auto;max-height:440px}
+.sum{display:grid;gap:16px}
+.sum article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px clamp(16px,3.5vw,36px) 24px;scroll-margin-top:130px}
+.sum article h2{margin:18px 0 6px}
+.sum article h3{margin-top:1.2em}
+.sum table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.94rem}
+.sum th,.sum td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.sum th{font-weight:500;color:var(--muted);font-size:.85rem}
+.tblw{overflow-x:auto}
+.fgrid{columns:3 320px;column-gap:16px}
+.fcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;padding:14px 16px}
+.fcard h3{font-size:1rem;font-weight:500;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fcard .fx{overflow-x:auto;padding:4px 0}
+.fcard p{margin:.4em 0;color:var(--body);font-size:.92rem}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:14px}
+.prob h3{margin:0 0 6px;font-size:1.08rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prob ol.steps{padding-left:22px;margin:10px 0}
+.prob ol.steps li{margin:6px 0}
+.prob ol.steps li[hidden]{display:none}
+.prob .res{background:var(--ok-soft);border-radius:10px;padding:10px 14px;margin-top:8px}
+.mx{overflow-x:auto;max-width:100%}
+.exam{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+.exam h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exam .pts{font:500 .82rem var(--f-m);color:var(--muted)}
+.exam textarea{width:100%;min-height:120px;font:15px/1.5 var(--f-d);padding:10px 12px;border:1px solid var(--line3);border-radius:10px;background:var(--bg2);color:var(--ink);margin-top:8px}
+.exam details{margin-top:10px}
+.exam .solx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:10px}
+.crit label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.crit input{width:18px;height:18px;margin-top:3px}
+.crit .p{font:500 .82rem var(--f-m);color:var(--muted)}
+.simh{position:sticky;top:112px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:14px}
+.simh .t{font:500 1.5rem var(--f-m);font-variant-numeric:tabular-nums}
+.simh .t.low{color:var(--bad)}
+.picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
+.pick{text-align:left;display:block;padding:18px 20px;border-radius:var(--r);min-height:0;background:var(--card)}
+.pick h3{margin:0 0 6px;font-size:1.1rem}
+.pick ul{margin:6px 0 8px;padding-left:18px;color:var(--body);font-weight:400}
+.pill{font:500 .75rem var(--f-m);background:var(--acc-soft);color:var(--acc2);border-radius:999px;padding:2px 8px;margin-left:8px}
+.plan2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.dayc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.dayc.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.dayc.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayc .dh{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.dayc.exam .dh{color:inherit;opacity:.75}
+.dayc h4{margin:8px 0 4px;font-weight:500;font-size:.95rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.task{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:3px 0}
+.task input{margin-top:4px}
+.task.done a{text-decoration:line-through;color:var(--muted)}
+.drows{display:grid;gap:0;border-top:1px solid var(--line)}
+.drow2{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drow2.key{background:var(--acc-soft);padding-inline:10px;border-radius:8px}
+.drow2 small{display:block;color:var(--muted)}
+.qwrap{max-width:820px;margin:0 auto}
+.lam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:130px}
+.lam .ej{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.lam .ej svg{width:100%;height:auto;display:block}
+.lam ul{padding-left:20px}
+.lam h2{margin:4px 0 8px}
+.chk li{list-style:none;margin-left:-20px;display:flex;gap:8px}
+.chk li::before{content:"□";color:var(--acc)}
+.fab[hidden],[hidden]{display:none!important}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:999px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.chatp{position:fixed;right:18px;bottom:18px;z-index:41;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 100px));background:var(--card);border:1px solid var(--line3);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.chatp[hidden]{display:none}
+.chatp header{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chatp header b{flex:1}
+.chatp .log{flex:1;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;font-size:.94rem;line-height:1.5}
+.msg.u{background:var(--acc-soft);justify-self:end}
+.msg.a{background:var(--bg2);border:1px solid var(--line)}
+.msg .note{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.chatp form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatp textarea{flex:1;resize:none;font:16px/1.4 var(--f-d);padding:9px 10px;border-radius:10px;border:1px solid var(--line3);background:var(--bg2);color:var(--ink);min-height:44px;max-height:140px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.ctxl{font-size:.78rem;color:var(--muted);padding:6px 12px 0}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.lam{grid-template-columns:1fr}.drow2{grid-template-columns:1fr;gap:2px}.simh{top:104px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="mk" aria-hidden="true" id="mk"></span><span id="bn"></span> <span class="sub" id="bs"></span></div>
+    <div class="sync" id="sync"><i></i><span id="sync-t">Guardado en este navegador</span></div>
+    <nav class="tabs" aria-label="Secciones" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="muted">Cargando…</p>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<button type="button" class="fab" id="fab" hidden>Preguntar a Claude</button>
+<aside class="chatp" id="chat" hidden aria-label="Preguntas a Claude">
+  <header><b>Pregunta a Claude</b><button type="button" class="chip" id="c-new">Nueva</button><button type="button" class="chip" id="c-x" aria-label="Cerrar">×</button></header>
+  <div class="ctxl" id="c-ctx"></div>
+  <div class="log" id="c-log" aria-live="polite"></div>
+  <div class="sugs" id="c-sug"></div>
+  <form id="c-f"><textarea id="c-in" rows="1" placeholder="Escribe tu duda…" aria-label="Tu pregunta"></textarea><button type="submit" class="pri" id="c-send">Enviar</button></form>
+</aside>
+<script>const DATA = {"asig": {"title": "Álgebra y Cálculo · Examen final", "key": "alg-final-v1", "mk": "AC", "nombre": "Álgebra y Cálculo", "sub": "Examen final · GEDI 1.º", "eyebrow": "Bloques I y II", "search": "Página de estudio para el examen final de Álgebra y Cálculo: resumen por temas, formulario, problemas resueltos paso a paso, test y simulacros cronometrados con criterios de corrección. Matrices, transformaciones, curvas, superficies, optimización e integración.", "h1": "Examen final de Álgebra y Cálculo", "lead": "Matrices, espacios vectoriales, aplicaciones lineales, diagonalización y transformaciones; curvas, superficies, optimización e integración. Resumen, formulario, 14 problemas resueltos paso a paso, 43 preguntas y dos simulacros.", "examDate": "2027-01-13", "examLbl": "el final", "examH": "Examen final (40 %)", "dateNote": "Según el calendario de la asignatura. Confirma día, hora y aula en el aula virtual.", "entraNota": "Todo el temario del plan docente. El parcial fue de Álgebra; el final suele pesar más el Cálculo, pero confírmalo en clase.", "formato": "\u003cp style=\"margin:6px 0 0\">Examen escrito de problemas: plantear, calcular y justificar. Los simulacros siguen ese estilo con 5 ejercicios y 10 puntos.\u003c/p>\u003cp class=\"small muted\" style=\"margin:8px 0 0\">El formato exacto del final no está publicado: es una suposición. Pregunta si se puede llevar calculadora o formulario.\u003c/p>", "evaluacion": "\u003cdiv class=\"grid g3\" style=\"margin-top:10px;gap:10px 24px\">\u003cp style=\"margin:0\">\u003cb>Examen final: 40 %\u003c/b>, recuperable (25–29 de enero).\u003c/p>\u003cp style=\"margin:0\">\u003cb>Mínimo un 4\u003c/b> de media ponderada entre parcial (20 %) y final para que se calcule la nota.\u003c/p>\u003cp style=\"margin:0\">Proyectos de laboratorio 25 %, prácticas Mathcad 5 %, ejercicios 10 %.\u003c/p>\u003c/div>", "planNota": "Un bloque al día hasta la víspera. Si cambia la fecha, ajústala en Inicio y el plan se reparte de nuevo.", "simNota": "Dos simulacros de 5 ejercicios y 10 puntos, con 2 horas orientativas. Hazlos en papel y después puntúate con los criterios.", "hero": "\u003csvg viewBox=\"0 0 420 320\" fill=\"none\" font-family=\"JetBrains Mono,monospace\" font-size=\"11\">\n\u003cg stroke=\"#e6e5e0\">\u003cpath d=\"M20 10V310\"/>\u003cpath d=\"M50 10V310\"/>\u003cpath d=\"M80 10V310\"/>\u003cpath d=\"M110 10V310\"/>\u003cpath d=\"M140 10V310\"/>\u003cpath d=\"M170 10V310\"/>\u003cpath d=\"M200 10V310\"/>\u003cpath d=\"M230 10V310\"/>\u003cpath d=\"M260 10V310\"/>\u003cpath d=\"M290 10V310\"/>\u003cpath d=\"M320 10V310\"/>\u003cpath d=\"M350 10V310\"/>\u003cpath d=\"M380 10V310\"/>\u003cpath d=\"M410 10V310\"/>\u003cpath d=\"M10 20H410\"/>\u003cpath d=\"M10 50H410\"/>\u003cpath d=\"M10 80H410\"/>\u003cpath d=\"M10 110H410\"/>\u003cpath d=\"M10 140H410\"/>\u003cpath d=\"M10 170H410\"/>\u003cpath d=\"M10 200H410\"/>\u003cpath d=\"M10 230H410\"/>\u003cpath d=\"M10 260H410\"/>\u003cpath d=\"M10 290H410\"/>\u003cpath d=\"M10 320H410\"/>\u003c/g>\n\u003cpath d=\"M10 230H410M110 10V310\" stroke=\"#807d72\" stroke-width=\"1.2\"/>\n\u003cpath d=\"M170 230L260 230L260 170L200 140L170 170Z\" fill=\"#c9c2e6\" fill-opacity=\".55\" stroke=\"#26251e\" stroke-width=\"2\"/>\n\u003cpath d=\"M170 230L170 140L230 140L260 200L230 230Z\" fill=\"#f54e00\" fill-opacity=\".22\" stroke=\"#f54e00\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n\u003ccircle cx=\"170\" cy=\"230\" r=\"5\" fill=\"#f54e00\"/>\n\u003cpath d=\"M226 230A56 56 0 0 0 170 174\" stroke=\"#f54e00\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n\u003cdefs>\u003cmarker id=\"ar\" viewBox=\"0 0 8 8\" refX=\"6\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\u003cpath d=\"M0 0L8 4L0 8Z\" fill=\"#f54e00\"/>\u003c/marker>\u003c/defs>\n\u003cpath d=\"M30 290C90 40 150 40 210 150S330 300 400 60\" stroke=\"#26251e\" stroke-width=\"2.2\"/>\n\u003ccircle cx=\"30\" cy=\"290\" r=\"4\" fill=\"#26251e\"/>\u003ccircle cx=\"400\" cy=\"60\" r=\"4\" fill=\"#26251e\"/>\n\u003ctext x=\"176\" y=\"252\" fill=\"#f54e00\">giro 90° desde un vértice\u003c/text>\n\u003ctext x=\"292\" y=\"92\" fill=\"#26251e\">curva\u003c/text>\n\u003crect x=\"14\" y=\"14\" width=\"200\" height=\"40\" rx=\"8\" fill=\"#fff\" stroke=\"#e6e5e0\"/>\n\u003ctext x=\"24\" y=\"31\" fill=\"#26251e\">T(a,b)·R(θ)·T(−a,−b)\u003c/text>\u003ctext x=\"24\" y=\"46\" fill=\"#807d72\">coordenadas homogéneas\u003c/text>\n\u003c/svg>", "sugs": ["¿Por dónde empiezo?", "Explícamelo más fácil", "Ponme un ejercicio parecido"], "rules": "Eres el tutor de Álgebra y Cálculo (1.º del Grado en Ingeniería de Diseño Industrial, Elisava) de un estudiante que prepara el examen final. Temario: matrices y sistemas (Rouché-Frobenius), espacios vectoriales, aplicaciones lineales, diagonalización, transformaciones ortogonales en R2 y R3 y coordenadas homogéneas; curvas paramétricas, cónicas, Lagrange, splines y Bézier; funciones de dos variables, gradiente, hessiana; optimización con y sin restricciones; integrales, áreas, integrales dobles y métodos numéricos. Se trabaja con Mathcad.", "fuentes": ["Página «Álgebra y Cálculo GEDI» (apuntes de la asignatura, plan docente y plan de trabajo).", "Calendario académico de grados 2026-27 y fechas del hub GEDI.ST.", "Todos los resultados numéricos de problemas, test y simulacros se han comprobado con sympy."]}, "temas": [{"id": "mat", "n": "Matrices y sistemas", "c": "#c9c2e6"}, {"id": "ev", "n": "Espacios vectoriales", "c": "#a8d4cf"}, {"id": "al", "n": "Aplicaciones lineales", "c": "#9fbbe0"}, {"id": "diag", "n": "Diagonalización", "c": "#e3c46a"}, {"id": "tr", "n": "Transformaciones", "c": "#f0b37e"}, {"id": "cur", "n": "Curvas", "c": "#dfa88f"}, {"id": "sup", "n": "Superficies", "c": "#b8cfa0"}, {"id": "opt", "n": "Optimización", "c": "#e9b8a6"}, {"id": "int", "n": "Integración", "c": "#b9b5a8"}], "resumen": [{"id": "r-mat", "t": "mat", "titulo": "Matrices, determinantes y sistemas", "html": "\n\u003cul>\u003cli>Producto \\(AB\\) solo si columnas de \\(A\\) = filas de \\(B\\). En general \\(AB\\neq BA\\).\u003c/li>\n\u003cli>\\(\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc\\). En 3×3: Sarrus o desarrollo por una fila.\u003c/li>\n\u003cli>\\(\\det(AB)=\\det A\\,\\det B\\), \\(\\det A^T=\\det A\\), \\(\\det(kA)=k^n\\det A\\) (\\(n\\) = orden).\u003c/li>\n\u003cli>\\(A^{-1}\\) existe \\(\\iff \\det A\\neq 0\\). En 2×2: \\(A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\).\u003c/li>\n\u003cli>Rango = número de filas independientes = pivotes al escalonar.\u003c/li>\u003c/ul>\n\u003ch3>Rouché-Frobenius\u003c/h3>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>Rangos (n incógnitas)\u003c/th>\u003cth>Sistema\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>\\(\\operatorname{rg}A\\neq\\operatorname{rg}[A|b]\\)\u003c/td>\u003ctd>Incompatible: no hay solución\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\\(\\operatorname{rg}A=\\operatorname{rg}[A|b]=n\\)\u003c/td>\u003ctd>Compatible determinado: una solución\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\\(\\operatorname{rg}A=\\operatorname{rg}[A|b]\u003cn\\)\u003c/td>\u003ctd>Compatible indeterminado: \\(n-\\operatorname{rg}A\\) parámetros\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cdiv class=\"box warn\">\u003cb>Lo que más se falla\u003c/b>\u003cp>\\(\\det(3A)\\) en 3×3 es \\(27\\det A\\), no \\(3\\det A\\). Y si \\(\\det A=0\\) no hay inversa ni regla de Cramer.\u003c/p>\u003c/div>"}, {"id": "r-ev", "t": "ev", "titulo": "Espacios vectoriales, bases y coordenadas", "html": "\n\u003cul>\u003cli>\u003cb>Subespacio\u003c/b>: contiene el \\(\\mathbf 0\\) y es cerrado por sumas y por escalares. Si no pasa por el origen, no lo es.\u003c/li>\n\u003cli>\u003cb>Combinación lineal\u003c/b>: \\(\\alpha_1v_1+\\dots+\\alpha_kv_k\\). \u003cb>span\u003c/b> = todas las combinaciones: en \\(\\mathbb R^3\\), un vector genera una recta y dos independientes un plano, siempre por el origen.\u003c/li>\n\u003cli>\u003cb>Independientes\u003c/b>: la única combinación que da \\(\\mathbf 0\\) es la de todos los coeficientes 0. Con \\(n\\) vectores de \\(\\mathbb R^n\\): independientes \\(\\iff\\) el determinante es \\(\\neq 0\\).\u003c/li>\n\u003cli>\u003cb>Base\u003c/b>: independientes y generan el espacio. En \\(\\mathbb R^n\\), cualquier base tiene \\(n\\) vectores (dimensión).\u003c/li>\n\u003cli>\u003cb>Coordenadas\u003c/b> de \\(v\\) en la base \\(B\\): los coeficientes \\((\\alpha_i)\\) con \\(v=\\sum\\alpha_i b_i\\). \u003cb>Cambio de base\u003c/b>: \\(v=P\\,[v]_B\\), donde las columnas de \\(P\\) son los vectores de \\(B\\); por tanto \\([v]_B=P^{-1}v\\).\u003c/li>\u003c/ul>\n\u003cdiv class=\"box easy\">\u003cb>En una frase\u003c/b>\u003cp>El punto no cambia: cambia la receta (las coordenadas) con la que lo describes.\u003c/p>\u003c/div>"}, {"id": "r-al", "t": "al", "titulo": "Aplicaciones lineales", "html": "\n\u003cp>\\(f\\) es lineal si \\(f(u+v)=f(u)+f(v)\\) y \\(f(\\lambda u)=\\lambda f(u)\\). Consecuencia: \\(f(\\mathbf 0)=\\mathbf 0\\) (una traslación \u003cb>no\u003c/b> es lineal).\u003c/p>\n\u003cul>\u003cli>\u003cb>Matriz asociada\u003c/b>: sus columnas son las imágenes de los vectores de la base: \\(A=[\\,f(e_1)\\;f(e_2)\\;\\cdots]\\).\u003c/li>\n\u003cli>\u003cb>Núcleo\u003c/b> \\(\\ker f=\\{v: Av=\\mathbf 0\\}\\). \u003cb>Imagen\u003c/b> = span de las columnas de \\(A\\).\u003c/li>\n\u003cli>\\(\\dim\\ker f+\\dim\\operatorname{Im}f=\\dim\\) del espacio de salida, y \\(\\dim\\operatorname{Im}f=\\operatorname{rg}A\\).\u003c/li>\n\u003cli>Inyectiva \\(\\iff \\ker f=\\{\\mathbf 0\\}\\). Si \\(A\\) es cuadrada: biyectiva \\(\\iff\\det A\\neq0\\).\u003c/li>\n\u003cli>\u003cb>Composición\u003c/b>: primero \\(f\\) y después \\(g\\) es \\(g\\circ f\\), con matriz \\(B\\,A\\). \u003cb>La primera que actúa va a la derecha.\u003c/b>\u003c/li>\u003c/ul>\n"}, {"id": "r-diag", "t": "diag", "titulo": "Valores y vectores propios. Diagonalización", "html": "\n\u003cp>\\(v\\neq\\mathbf 0\\) es vector propio de valor propio \\(\\lambda\\) si \\(Av=\\lambda v\\): la dirección no cambia.\u003c/p>\n\u003col>\u003cli>Polinomio característico: \\(p(\\lambda)=\\det(A-\\lambda I)=0\\). En 2×2: \\(\\lambda^2-\\operatorname{tr}(A)\\lambda+\\det A=0\\).\u003c/li>\n\u003cli>Para cada \\(\\lambda\\): resolver \\((A-\\lambda I)v=\\mathbf 0\\).\u003c/li>\n\u003cli>Si hay \\(n\\) vectores propios independientes: \\(A=PDP^{-1}\\), con los vectores propios en las columnas de \\(P\\) y los \\(\\lambda\\) en la diagonal de \\(D\\), \u003cb>en el mismo orden\u003c/b>.\u003c/li>\u003c/ol>\n\u003cul>\u003cli>\\(n\\) valores propios distintos \\(\\Rightarrow\\) diagonalizable.\u003c/li>\n\u003cli>\\(\\operatorname{tr}A=\\sum\\lambda_i\\), \\(\\det A=\\prod\\lambda_i\\). Sirve para comprobar.\u003c/li>\n\u003cli>Un giro del plano (\\(\\theta\\neq0,\\pi\\)) no tiene valores propios reales. Una simetría tiene \\(\\lambda=1\\) (el eje) y \\(\\lambda=-1\\) (la dirección perpendicular).\u003c/li>\n\u003cli>\\(A^k=PD^kP^{-1}\\): la potencia de una diagonal es elevar cada número.\u003c/li>\u003c/ul>\n"}, {"id": "r-tr", "t": "tr", "titulo": "Transformaciones ortogonales y coordenadas homogéneas", "html": "\n\u003cp>\u003cb>Ortogonal\u003c/b>: \\(A^TA=I\\), conserva distancias y ángulos, \\(\\det A=\\pm1\\).\u003c/p>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>\u003c/th>\u003cth>Matriz\u003c/th>\u003cth>det\u003c/th>\u003cth>Qué queda fijo\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>Giro \\(\\theta\\) (antihorario)\u003c/td>\u003ctd>\\(\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}\\)\u003c/td>\u003ctd>+1\u003c/td>\u003ctd>solo el origen\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Simetría respecto a la recta de ángulo \\(\\alpha\\)\u003c/td>\u003ctd>\\(\\begin{pmatrix}\\cos2\\alpha&\\sin2\\alpha\\\\\\sin2\\alpha&-\\cos2\\alpha\\end{pmatrix}\\)\u003c/td>\u003ctd>−1\u003c/td>\u003ctd>la recta (el espejo)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Escala \\(k_x,k_y\\)\u003c/td>\u003ctd>\\(\\begin{pmatrix}k_x&0\\\\0&k_y\\end{pmatrix}\\)\u003c/td>\u003ctd>\\(k_xk_y\\)\u003c/td>\u003ctd>(no es ortogonal)\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>En \\(\\mathbb R^3\\): giro alrededor de un eje (det +1, el eje fijo), simetría respecto a un plano (det −1, el plano fijo) y rotosimetría (giro + simetría, det −1, solo el origen fijo).\u003c/p>\n\u003ch3>Coordenadas homogéneas\u003c/h3>\n\u003cp>\\((x,y)\\to(x,y,1)\\). La traslación pasa a ser una matriz: \\(T(a,b)=\\begin{pmatrix}1&0&a\\\\0&1&b\\\\0&0&1\\end{pmatrix}\\).\u003c/p>\n\u003cp>Transformar respecto a un punto \\(P=(a,b)\\): \\(\\;M=T(a,b)\\cdot R\\cdot T(-a,-b)\\). Se lee de derecha a izquierda: llevar \\(P\\) al origen, girar, devolver.\u003c/p>\n\u003cdiv class=\"box warn\">\u003cb>Comprobación rápida\u003c/b>\u003cp>El punto respecto al que giras o escalas tiene que quedar fijo: \\(MP=P\\).\u003c/p>\u003c/div>\u003cp class=\"small muted\">Es exactamente lo que pide el Proyecto 1 (giro desde un vértice, simetría respecto a y = ax, escala y composición).\u003c/p>"}, {"id": "r-cur", "t": "cur", "titulo": "Curvas, cónicas e interpolación", "html": "\n\u003cul>\u003cli>\u003cb>Explícita\u003c/b> \\(y=f(x)\\); \u003cb>paramétrica\u003c/b> \\(\\mathbf r(t)=(x(t),y(t))\\). Vector tangente \\(\\mathbf r'(t)=(x'(t),y'(t))\\); recta tangente en \\(t_0\\): \\(\\mathbf r(t_0)+\\lambda\\,\\mathbf r'(t_0)\\).\u003c/li>\n\u003cli>Tangente horizontal: \\(y'(t)=0\\) (con \\(x'(t)\\neq0\\)); vertical: \\(x'(t)=0\\).\u003c/li>\n\u003cli>Cónicas: circunferencia \\((x-a)^2+(y-b)^2=r^2\\), elipse \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\) (\\((a\\cos t,b\\sin t)\\)), parábola \\(y=ax^2+bx+c\\), hipérbola \\(\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1\\).\u003c/li>\u003c/ul>\n\u003ch3>Interpolación\u003c/h3>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>\u003c/th>\u003cth>Pasa por\u003c/th>\u003cth>Cuidado\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Lagrange\u003c/b> (un polinomio de grado \\(n-1\\) para \\(n\\) puntos)\u003c/td>\u003ctd>todos los puntos\u003c/td>\u003ctd>oscila en los extremos con muchos puntos (Runge)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Spline\u003c/b> cúbico (trozos)\u003c/td>\u003ctd>todos los puntos\u003c/td>\u003ctd>suave: continuas \\(f, f', f''\\) en las uniones\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Bézier\u003c/b> grado \\(n\\)\u003c/td>\u003ctd>solo el primero y el último\u003c/td>\u003ctd>los intermedios «tiran»; tangente inicial \\(\\propto P_1-P_0\\)\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>Bézier cuadrática: \\(B(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2\\), \\(t\\in[0,1]\\). Cúbica: \\((1-t)^3P_0+3t(1-t)^2P_1+3t^2(1-t)P_2+t^3P_3\\).\u003c/p>\n"}, {"id": "r-sup", "t": "sup", "titulo": "Funciones de dos variables y superficies", "html": "\n\u003cul>\u003cli>\u003cb>Curvas de nivel\u003c/b>: \\(f(x,y)=k\\). Juntas = pendiente fuerte.\u003c/li>\n\u003cli>\u003cb>Derivadas parciales\u003c/b> \\(f_x,f_y\\): derivar respecto a una variable con la otra constante.\u003c/li>\n\u003cli>\u003cb>Gradiente\u003c/b> \\(\\nabla f=(f_x,f_y)\\): dirección de máxima subida, perpendicular a la curva de nivel. Derivada direccional: \\(D_uf=\\nabla f\\cdot u\\) con \\(|u|=1\\).\u003c/li>\n\u003cli>\u003cb>Plano tangente\u003c/b> en \\((a,b)\\): \\(z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\).\u003c/li>\u003c/ul>\n\u003ch3>Puntos críticos (\\(\\nabla f=\\mathbf 0\\)) y hessiana\u003c/h3>\n\u003cp>\\(H=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{xy}&f_{yy}\\end{pmatrix}\\), \\(\\;D=\\det H\\).\u003c/p>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>\\(D\\)\u003c/th>\u003cth>\\(f_{xx}\\)\u003c/th>\u003cth>Punto\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>> 0\u003c/td>\u003ctd>> 0\u003c/td>\u003ctd>mínimo\u003c/td>\u003c/tr>\u003ctr>\u003ctd>> 0\u003c/td>\u003ctd>\u003c 0\u003c/td>\u003ctd>máximo\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003c 0\u003c/td>\u003ctd>\u003c/td>\u003ctd>punto de silla\u003c/td>\u003c/tr>\u003ctr>\u003ctd>= 0\u003c/td>\u003ctd>\u003c/td>\u003ctd>no se puede decidir así\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n"}, {"id": "r-opt", "t": "opt", "titulo": "Optimización", "html": "\n\u003cp>\u003cb>Sin restricciones\u003c/b>: puntos críticos y hessiana (tema anterior). En una variable: \\(f'(x)=0\\) y signo de \\(f''\\).\u003c/p>\n\u003cp>\u003cb>Con una restricción\u003c/b> \\(g(x,y)=c\\):\u003c/p>\n\u003col>\u003cli>Despejar una variable de la restricción y sustituir (queda una variable), o\u003c/li>\n\u003cli>Multiplicadores de Lagrange: \\(\\nabla f=\\lambda\\nabla g\\) junto con \\(g=c\\).\u003c/li>\u003c/ol>\n\u003cp>Pasos de un problema de diseño: variables y dibujo → función a optimizar → restricción → derivar e igualar a 0 → comprobar que es máximo o mínimo → responder con unidades.\u003c/p>\n\u003cdiv class=\"box easy\">\u003cb>Resultado clásico\u003c/b>\u003cp>La lata cilíndrica de volumen fijo que gasta menos chapa tiene \\(h=2r\\): altura igual al diámetro.\u003c/p>\u003c/div>"}, {"id": "r-int", "t": "int", "titulo": "Integración", "html": "\n\u003cul>\u003cli>Regla de Barrow: \\(\\int_a^b f(x)\\,dx=F(b)-F(a)\\).\u003c/li>\n\u003cli>\u003cb>Área entre curvas\u003c/b>: \\(\\int_a^b\\big(f_{\\text{arriba}}-f_{\\text{abajo}}\\big)dx\\), con \\(a,b\\) los cortes.\u003c/li>\n\u003cli>\u003cb>Integral doble\u003c/b> sobre un rectángulo: integrar primero una variable (la otra constante) y después la otra. \\(\\iint_R 1\\,dA\\) = área; \\(\\iint_R f\\,dA\\) = volumen bajo la superficie.\u003c/li>\n\u003cli>Volumen de revolución (disco) alrededor del eje \\(x\\): \\(\\pi\\int_a^b f(x)^2dx\\).\u003c/li>\u003c/ul>\n\u003ch3>Integración numérica (\\(h=\\frac{b-a}{n}\\))\u003c/h3>\n\u003cul>\u003cli>\u003cb>Trapecios\u003c/b>: \\(\\frac h2\\,[f_0+2f_1+\\dots+2f_{n-1}+f_n]\\).\u003c/li>\n\u003cli>\u003cb>Simpson\u003c/b> (\\(n\\) par): \\(\\frac h3\\,[f_0+4f_1+2f_2+4f_3+\\dots+4f_{n-1}+f_n]\\). Exacto para polinomios de grado ≤ 3.\u003c/li>\u003c/ul>\n"}], "formulas": [{"t": "mat", "titulo": "Inversa 2×2", "html": "\\[\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\]", "nota": "Solo si \\(ad-bc\\neq0\\)."}, {"t": "mat", "titulo": "Determinante", "html": "\\[\\det(AB)=\\det A\\det B\\]\\[\\det(kA)=k^n\\det A\\]", "nota": "Una fila de ceros o dos filas proporcionales: det = 0."}, {"t": "mat", "titulo": "Rouché-Frobenius", "html": "\\[\\operatorname{rg}A=\\operatorname{rg}[A|b]=n\\Rightarrow\\text{SCD}\\]", "nota": "Menor que n: SCI con n − rg parámetros. Distintos: SI."}, {"t": "ev", "titulo": "Independencia en ℝⁿ", "html": "\\[\\det[v_1\\,\\cdots\\,v_n]\\neq0\\iff\\text{base}\\]", "nota": "Si det = 0, alguno es combinación de los otros."}, {"t": "ev", "titulo": "Cambio de base", "html": "\\[v=P\\,[v]_B\\]\\[[v]_B=P^{-1}v\\]", "nota": "Columnas de P = vectores de B."}, {"t": "al", "titulo": "Matriz de f", "html": "\\[A=\\big[\\,f(e_1)\\;\\;f(e_2)\\;\\;f(e_3)\\,\\big]\\]", "nota": "Las imágenes van en columnas."}, {"t": "al", "titulo": "Dimensiones", "html": "\\[\\dim\\ker f+\\operatorname{rg}A=n\\]", "nota": "Primera transformación a la derecha: \\(g\\circ f\\to BA\\)."}, {"t": "diag", "titulo": "Valores propios", "html": "\\[\\det(A-\\lambda I)=0\\]\\[\\lambda^2-\\operatorname{tr}A\\,\\lambda+\\det A=0\\]", "nota": "\\(\\sum\\lambda=\\operatorname{tr}A\\), \\(\\prod\\lambda=\\det A\\)."}, {"t": "diag", "titulo": "Diagonalizar", "html": "\\[A=PDP^{-1}\\]\\[ A^k=PD^kP^{-1}\\]", "nota": "Mismo orden en P y en D."}, {"t": "tr", "titulo": "Giro", "html": "\\[R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}\\]", "nota": "Antihorario. det = +1."}, {"t": "tr", "titulo": "Simetría (recta de ángulo α)", "html": "\\[S_\\alpha=\\begin{pmatrix}\\cos2\\alpha&\\sin2\\alpha\\\\\\sin2\\alpha&-\\cos2\\alpha\\end{pmatrix}\\]", "nota": "Para y = ax: \\(\\alpha=\\arctan a\\). det = −1."}, {"t": "tr", "titulo": "Respecto a un punto P = (a, b)", "html": "\\[M=T(a,b)\\,R\\,T(-a,-b)\\]", "nota": "Homogéneas: \\(T(a,b)\\) lleva a, b en la tercera columna."}, {"t": "cur", "titulo": "Tangente", "html": "\\[\\mathbf r(t_0)+\\lambda\\,\\mathbf r^{\\prime}(t_0)\\]", "nota": "Horizontal: \\(y^{\\prime}(t)=0\\)."}, {"t": "cur", "titulo": "Bézier cuadrática", "html": "\\[B(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2\\]", "nota": "B(0) = P₀, B(1) = P₂, \\(B^{\\prime}(0)=2(P_1-P_0)\\)."}, {"t": "sup", "titulo": "Gradiente y plano tangente", "html": "\\[\\nabla f=(f_x,f_y)\\]\\[ z=f_0+f_x\\,\\Delta x+f_y\\,\\Delta y\\]", "nota": "Máxima subida en la dirección de ∇f."}, {"t": "sup", "titulo": "Hessiana", "html": "\\[D=f_{xx}f_{yy}-f_{xy}^2\\]", "nota": "D > 0: extremo (signo de fₓₓ). D \u003c 0: silla."}, {"t": "opt", "titulo": "Lagrange", "html": "\\[\\nabla f=\\lambda\\nabla g,\\quad g(x,y)=c\\]", "nota": "O despejar y sustituir."}, {"t": "int", "titulo": "Área entre curvas", "html": "\\[\\int_a^b(f-g)\\,dx\\]", "nota": "a y b: puntos de corte; f la de arriba."}, {"t": "int", "titulo": "Simpson y trapecios", "html": "\\[S=\\tfrac h3[f_0+4f_1+2f_2+\\dots+f_n]\\]", "nota": "Trapecios: \\(\\frac h2[f_0+2f_1+\\dots+f_n]\\)."}], "problemas": [{"id": "p1", "t": "mat", "titulo": "Clasificar y resolver un sistema", "enunciado": "\u003cp>Clasifica y resuelve: \\(x+y+z=6,\\;x-y+2z=5,\\;2x+3z=11\\).\u003c/p>", "pasos": ["\\(A=\\begin{pmatrix}1&1&1\\\\1&-1&2\\\\2&0&3\\end{pmatrix}\\). La fila 3 es la suma de las dos primeras (también en \\(b\\): 6 + 5 = 11).", "\\(\\operatorname{rg}A=\\operatorname{rg}[A|b]=2\u003c3\\): compatible indeterminado con 1 parámetro.", "Tomamos \\(z=\\lambda\\). De la 3.ª: \\(x=\\frac{11-3\\lambda}{2}\\). De la 1.ª: \\(y=6-x-\\lambda=\\frac{1+\\lambda}{2}\\)."], "resultado": "\\((x,y,z)=\\left(\\frac{11-3\\lambda}{2},\\frac{1+\\lambda}{2},\\lambda\\right)\\). Comprobación con \\(\\lambda=1\\): (4, 1, 1) cumple las tres."}, {"id": "p2", "t": "mat", "titulo": "Inversa y determinante de kA", "enunciado": "\u003cp>a) Calcula la inversa de \\(A=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}\\). b) Si \\(B\\) es 3×3 con \\(\\det B=2\\), ¿cuánto vale \\(\\det(3B)\\)?\u003c/p>", "pasos": ["\\(\\det A=2\\cdot3-1\\cdot5=1\\neq0\\): tiene inversa.", "\\(A^{-1}=\\frac11\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}\\). Comprueba que \\(AA^{-1}=I\\).", "\\(\\det(3B)=3^3\\det B=27\\cdot2\\)."], "resultado": "a) \\(A^{-1}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}\\). b) \\(\\det(3B)=54\\)."}, {"id": "p3", "t": "ev", "titulo": "Independencia y base", "enunciado": "\u003cp>¿Son base de \\(\\mathbb R^3\\) los vectores \\((1,2,1),(0,1,1),(2,3,1)\\)? Si no, escribe uno como combinación de los otros.\u003c/p>", "pasos": ["Determinante con los vectores en columnas: \\(\\begin{vmatrix}1&0&2\\\\2&1&3\\\\1&1&1\\end{vmatrix}=0\\).", "Determinante 0: son dependientes (rango 2) y no forman base.", "Buscamos \\(\\alpha(1,2,1)+\\beta(0,1,1)=(2,3,1)\\): de la 1.ª coordenada \\(\\alpha=2\\), de la 2.ª \\(\\beta=-1\\); la 3.ª cumple \\(2-1=1\\)."], "resultado": "No son base: \\((2,3,1)=2(1,2,1)-(0,1,1)\\). Generan un plano por el origen."}, {"id": "p4", "t": "al", "titulo": "Núcleo e imagen", "enunciado": "\u003cp>Sea \\(f(x,y,z)=(x+2y,\\;y+z,\\;x+3y+z)\\). Halla su matriz, el núcleo y la imagen.\u003c/p>", "pasos": ["Imágenes de la base canónica en columnas: \\(A=\\begin{pmatrix}1&2&0\\\\0&1&1\\\\1&3&1\\end{pmatrix}\\).", "\\(\\det A=0\\) y \\(\\operatorname{rg}A=2\\). Núcleo: \\(Av=0\\Rightarrow y=-z,\\;x=-2y=2z\\). Con \\(z=1\\): \\((2,-1,1)\\).", "\\(\\dim\\ker f=3-2=1\\). La imagen la generan dos columnas independientes: \\((1,0,1)\\) y \\((2,1,3)\\)."], "resultado": "\\(\\ker f=\\operatorname{span}\\{(2,-1,1)\\}\\) (recta), \\(\\operatorname{Im}f=\\operatorname{span}\\{(1,0,1),(2,1,3)\\}\\) (plano). No es inyectiva."}, {"id": "p5", "t": "diag", "titulo": "Diagonalizar una matriz 2×2", "enunciado": "\u003cp>Diagonaliza \\(A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}\\).\u003c/p>", "pasos": ["\\(\\operatorname{tr}A=7\\), \\(\\det A=10\\): \\(\\lambda^2-7\\lambda+10=0\\Rightarrow\\lambda=5,\\;\\lambda=2\\).", "\\(\\lambda=5\\): \\((A-5I)v=0\\Rightarrow -x+y=0\\Rightarrow v_1=(1,1)\\).", "\\(\\lambda=2\\): \\(2x+y=0\\Rightarrow v_2=(1,-2)\\).", "Comprobación: \\(5+2=7=\\operatorname{tr}A\\) y \\(5\\cdot2=10=\\det A\\)."], "resultado": "\\(P=\\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix}\\), \\(D=\\begin{pmatrix}5&0\\\\0&2\\end{pmatrix}\\), \\(A=PDP^{-1}\\)."}, {"id": "p6", "t": "tr", "titulo": "Giro de 90° desde un vértice", "enunciado": "\u003cp>Gira 90° en sentido antihorario el triángulo \\(A=(2,1),B=(4,1),C=(3,3)\\) alrededor del vértice \\(A\\).\u003c/p>", "pasos": ["\\(M=T(2,1)\\,R_{90°}\\,T(-2,-1)\\), con \\(R_{90°}=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}\\).", "Multiplicando: \\(M=\\begin{pmatrix}0&-1&3\\\\1&0&-1\\\\0&0&1\\end{pmatrix}\\).", "\\(M(2,1,1)^T=(2,1,1)\\): A queda fija. \\(M(4,1,1)^T=(2,3,1)\\), \\(M(3,3,1)^T=(0,2,1)\\)."], "resultado": "\\(A^{\\prime}=(2,1),\\;B^{\\prime}=(2,3),\\;C^{\\prime}=(0,2)\\)."}, {"id": "p7", "t": "tr", "titulo": "Simetría respecto a una recta", "enunciado": "\u003cp>Halla la matriz de la simetría respecto a la recta \\(y=\\sqrt3\\,x\\) y la imagen de \\((2,0)\\). Comprueba que es ortogonal.\u003c/p>", "pasos": ["La recta forma \\(\\alpha=60°\\) con el eje x, así que \\(2\\alpha=120°\\).", "\\(S=\\begin{pmatrix}\\cos120°&\\sin120°\\\\\\sin120°&-\\cos120°\\end{pmatrix}=\\begin{pmatrix}-\\frac12&\\frac{\\sqrt3}2\\\\\\frac{\\sqrt3}2&\\frac12\\end{pmatrix}\\).", "\\(\\det S=-\\frac14-\\frac34=-1\\) y las columnas son unitarias y perpendiculares: ortogonal (simetría). Un punto del espejo, \\((1,\\sqrt3)\\), queda fijo."], "resultado": "\\(S(2,0)=(-1,\\sqrt3)\\)."}, {"id": "p8", "t": "cur", "titulo": "Tangente a una curva paramétrica", "enunciado": "\u003cp>Para \\(\\mathbf r(t)=(t^2,\\;t^3-3t)\\): recta tangente en \\(t=2\\) y puntos de tangente horizontal.\u003c/p>", "pasos": ["\\(\\mathbf r(2)=(4,2)\\) y \\(\\mathbf r\\,^{\\prime}(t)=(2t,\\;3t^2-3)\\Rightarrow\\mathbf r\\,^{\\prime}(2)=(4,9)\\).", "Recta: \\((x,y)=(4,2)+\\lambda(4,9)\\).", "Horizontal: \\(3t^2-3=0\\Rightarrow t=\\pm1\\) (ahí \\(x^{\\prime}=\\pm2\\neq0\\))."], "resultado": "Tangente \\((4,2)+\\lambda(4,9)\\). Tangente horizontal en \\(\\mathbf r(1)=(1,-2)\\) y \\(\\mathbf r(-1)=(1,2)\\)."}, {"id": "p9", "t": "cur", "titulo": "Lagrange y Bézier", "enunciado": "\u003cp>a) Polinomio de Lagrange por \\((0,1),(1,3),(2,2)\\) y su valor en \\(x=1{,}5\\). b) Bézier cuadrática con \\(P_0=(0,0),P_1=(2,4),P_2=(4,0)\\): calcula \\(B(0{,}5)\\).\u003c/p>", "pasos": ["a) \\(L(x)=1\\frac{(x-1)(x-2)}{2}+3\\frac{x(x-2)}{-1}+2\\frac{x(x-1)}{2}\\).", "Simplificando: \\(L(x)=-\\frac32x^2+\\frac72x+1\\). \\(L(1{,}5)=\\frac{23}{8}\\).", "b) \\(B(0{,}5)=0{,}25P_0+0{,}5P_1+0{,}25P_2=(0,0)+(1,2)+(1,0)\\)."], "resultado": "a) \\(L(x)=-\\frac32x^2+\\frac72x+1\\), \\(L(1{,}5)=2{,}875\\). b) \\(B(0{,}5)=(2,2)\\): la curva no llega a \\(P_1\\)."}, {"id": "p10", "t": "sup", "titulo": "Puntos críticos", "enunciado": "\u003cp>Clasifica los puntos críticos de \\(f(x,y)=x^3-3x+y^2\\) y calcula \\(\\nabla f(2,1)\\).\u003c/p>", "pasos": ["\\(f_x=3x^2-3=0\\Rightarrow x=\\pm1\\); \\(f_y=2y=0\\Rightarrow y=0\\). Críticos: \\((1,0)\\) y \\((-1,0)\\).", "\\(H=\\begin{pmatrix}6x&0\\\\0&2\\end{pmatrix}\\), \\(D=12x\\).", "\\((1,0)\\): \\(D=12>0\\), \\(f_{xx}=6>0\\) → mínimo (\\(f=-2\\)). \\((-1,0)\\): \\(D=-12\u003c0\\) → silla.", "\\(\\nabla f(2,1)=(3\\cdot4-3,\\;2)\\)."], "resultado": "Mínimo en \\((1,0)\\), silla en \\((-1,0)\\). \\(\\nabla f(2,1)=(9,2)\\)."}, {"id": "p11", "t": "opt", "titulo": "Caja de volumen máximo", "enunciado": "\u003cp>De una chapa cuadrada de 12 cm de lado se cortan cuatro cuadrados de lado \\(x\\) en las esquinas y se doblan para hacer una caja sin tapa. ¿Qué \\(x\\) da el volumen máximo?\u003c/p>", "pasos": ["\\(V(x)=(12-2x)^2x\\), con \\(0\u003cx\u003c6\\).", "\\(V^{\\prime}(x)=(12-2x)(12-6x)=0\\Rightarrow x=2\\) o \\(x=6\\) (fuera del dominio útil).", "\\(V^{\\prime\\prime}(x)=24x-96\\) y \\(V^{\\prime\\prime}(2)=-48\u003c0\\): es un máximo."], "resultado": "\\(x=2\\) cm, \\(V=8\\cdot8\\cdot2=128\\ \\text{cm}^3\\)."}, {"id": "p12", "t": "opt", "titulo": "Optimización con restricción", "enunciado": "\u003cp>Maximiza \\(f(x,y)=xy\\) con \\(x+2y=8\\).\u003c/p>", "pasos": ["Lagrange: \\(\\nabla f=(y,x)\\), \\(\\nabla g=(1,2)\\). \\(y=\\lambda,\\;x=2\\lambda\\).", "En la restricción: \\(2\\lambda+2\\lambda=8\\Rightarrow\\lambda=2\\).", "O sustituyendo \\(x=8-2y\\): \\(f=8y-2y^2\\), \\(f^{\\prime}=8-4y=0\\Rightarrow y=2\\)."], "resultado": "\\(x=4,\\;y=2\\), \\(f_{\\max}=8\\)."}, {"id": "p13", "t": "int", "titulo": "Área entre curvas e integral doble", "enunciado": "\u003cp>a) Área entre \\(y=x^2\\) e \\(y=2x\\). b) \\(\\iint_R(x+y)\\,dA\\) con \\(R=[0,1]\\times[0,2]\\).\u003c/p>", "pasos": ["a) Cortes: \\(x^2=2x\\Rightarrow x=0,2\\). Entre ellos \\(2x\\ge x^2\\).", "\\(\\int_0^2(2x-x^2)dx=\\big[x^2-\\frac{x^3}3\\big]_0^2=4-\\frac83\\).", "b) \\(\\int_0^1\\!\\int_0^2(x+y)\\,dy\\,dx=\\int_0^1(2x+2)\\,dx=[x^2+2x]_0^1\\)."], "resultado": "a) \\(\\frac43\\). b) 3."}, {"id": "p14", "t": "int", "titulo": "Trapecios contra Simpson", "enunciado": "\u003cp>Aproxima \\(\\int_0^2x^3dx\\) con \\(n=2\\) por trapecios y por Simpson y compáralo con el valor exacto.\u003c/p>", "pasos": ["\\(h=1\\); \\(f_0=0,\\;f_1=1,\\;f_2=8\\).", "Trapecios: \\(\\frac12(0+2\\cdot1+8)=5\\).", "Simpson: \\(\\frac13(0+4\\cdot1+8)=4\\). Exacto: \\(\\frac{2^4}{4}=4\\)."], "resultado": "Trapecios 5 (error 1), Simpson 4 (exacto: Simpson integra sin error los polinomios de grado ≤ 3)."}], "preguntas": [{"id": "m1", "t": "mat", "q": "Si \\(A\\) es 3×3 y \\(\\det A=4\\), ¿cuánto vale \\(\\det(2A)\\)?", "o": ["32", "8", "16", "4"], "a": 0, "e": "\\(\\det(kA)=k^n\\det A=2^3\\cdot4=32\\)."}, {"id": "m2", "t": "mat", "q": "Un sistema de 3 incógnitas con \\(\\operatorname{rg}A=2\\) y \\(\\operatorname{rg}[A|b]=3\\) es…", "o": ["Incompatible", "Compatible determinado", "Compatible indeterminado", "Depende de b"], "a": 0, "e": "Los rangos son distintos: no hay solución."}, {"id": "m3", "t": "mat", "q": "¿Cuándo tiene inversa una matriz cuadrada?", "o": ["Cuando \\(\\det A\\neq0\\)", "Cuando \\(\\det A=0\\)", "Siempre", "Cuando es simétrica"], "a": 0, "e": "La inversa existe si y solo si el determinante no es cero."}, {"id": "m4", "t": "mat", "q": "\\(\\operatorname{rg}A=\\operatorname{rg}[A|b]=2\\) con 4 incógnitas. ¿Cuántos parámetros tiene la solución?", "o": ["2", "1", "4", "0"], "a": 0, "e": "\\(n-\\operatorname{rg}=4-2=2\\)."}, {"id": "m5", "t": "mat", "q": "¿Qué es cierto en general?", "o": ["\\(\\det(AB)=\\det A\\det B\\)", "\\(AB=BA\\)", "\\(\\det(A+B)=\\det A+\\det B\\)", "\\((AB)^T=A^TB^T\\)"], "a": 0, "e": "El producto no conmuta, el determinante no es lineal y \\((AB)^T=B^TA^T\\)."}, {"id": "e1", "t": "ev", "q": "¿Cuál de estos es un subespacio de \\(\\mathbb R^3\\)?", "o": ["\\(x+y+z=0\\)", "\\(x=1\\)", "\\(x^2+y^2=1\\)", "\\(z\\ge0\\)"], "a": 0, "e": "Es un plano que pasa por el origen y es cerrado por sumas y escalares. Los otros no contienen el 0 o no son cerrados."}, {"id": "e2", "t": "ev", "q": "Tres vectores de \\(\\mathbb R^3\\) con determinante 0…", "o": ["Son dependientes y no forman base", "Son una base", "Son ortogonales", "Generan todo ℝ³"], "a": 0, "e": "Determinante cero: uno es combinación de los otros; como mucho generan un plano."}, {"id": "e3", "t": "ev", "q": "\\(\\operatorname{span}\\{(1,0,1),(0,1,1)\\}\\) es…", "o": ["El plano \\(z=x+y\\)", "Una recta", "Todo \\(\\mathbb R^3\\)", "El plano \\(z=0\\)"], "a": 0, "e": "\\(\\alpha(1,0,1)+\\beta(0,1,1)=(\\alpha,\\beta,\\alpha+\\beta)\\)."}, {"id": "e4", "t": "ev", "q": "¿Cuántos vectores tiene cualquier base de ℝ⁴?", "o": ["4", "3", "Depende", "Infinitos"], "a": 0, "e": "La dimensión es el número de vectores de cualquier base."}, {"id": "e5", "t": "ev", "q": "Las columnas de \\(P\\) son los vectores de la base \\(B\\). Las coordenadas de \\(v\\) en \\(B\\) son…", "o": ["\\(P^{-1}v\\)", "\\(Pv\\)", "\\(P^Tv\\)", "\\(v\\)"], "a": 0, "e": "\\(v=P[v]_B\\Rightarrow[v]_B=P^{-1}v\\)."}, {"id": "a1", "t": "al", "q": "¿Cuál NO es una aplicación lineal del plano?", "o": ["La traslación (x, y) → (x + 1, y)", "El giro de 30°", "La simetría respecto al eje x", "La escala ×2"], "a": 0, "e": "Una aplicación lineal deja fijo el 0; la traslación lo mueve. Por eso se usan coordenadas homogéneas."}, {"id": "a2", "t": "al", "q": "Las columnas de la matriz de f son…", "o": ["Las imágenes de los vectores de la base", "Las preimágenes", "Los vectores propios", "Las filas de la traspuesta"], "a": 0, "e": "\\(A=[f(e_1)\\;f(e_2)\\;\\dots]\\)."}, {"id": "a3", "t": "al", "q": "Primero aplicas \\(f\\) (matriz \\(A\\)) y después \\(g\\) (matriz \\(B\\)). La matriz total es…", "o": ["\\(BA\\)", "\\(AB\\)", "\\(A+B\\)", "\\(A^{-1}B\\)"], "a": 0, "e": "La primera que actúa se escribe a la derecha."}, {"id": "a4", "t": "al", "q": "\\(f:\\mathbb R^3\\to\\mathbb R^3\\) tiene \\(\\operatorname{rg}A=2\\). ¿Dimensión del núcleo?", "o": ["1", "2", "0", "3"], "a": 0, "e": "\\(\\dim\\ker=3-2=1\\)."}, {"id": "a5", "t": "al", "q": "Una aplicación es inyectiva si y solo si…", "o": ["Su núcleo es solo el 0", "Su imagen es todo el espacio", "Es simétrica", "Tiene valores propios reales"], "a": 0, "e": "Si dos vectores distintos van al mismo sitio, su diferencia está en el núcleo."}, {"id": "d1", "t": "diag", "q": "Valores propios de \\(\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}\\):", "o": ["5 y 2", "4 y 3", "7 y 10", "1 y 6"], "a": 0, "e": "\\(\\lambda^2-7\\lambda+10=0\\). Comprobación: suma 7 = traza, producto 10 = det."}, {"id": "d2", "t": "diag", "q": "Un giro de 45° en el plano…", "o": ["No tiene valores propios reales", "Tiene λ = 1 doble", "Tiene λ = 1 y λ = −1", "Es diagonal"], "a": 0, "e": "Todas las direcciones se tuercen: ninguna recta queda fija."}, {"id": "d3", "t": "diag", "q": "Valores propios de una simetría del plano respecto a una recta:", "o": ["1 y −1", "1 y 1", "−1 y −1", "0 y 1"], "a": 0, "e": "El espejo queda fijo (λ = 1) y la perpendicular se invierte (λ = −1)."}, {"id": "d4", "t": "diag", "q": "Si \\(A=PDP^{-1}\\), entonces \\(A^5\\) es…", "o": ["\\(PD^5P^{-1}\\)", "\\(P^5D^5P^{-5}\\)", "\\(5PDP^{-1}\\)", "\\(D^5\\)"], "a": 0, "e": "Los \\(P^{-1}P\\) del medio se anulan."}, {"id": "d5", "t": "diag", "q": "Una matriz 3×3 con tres valores propios distintos…", "o": ["Siempre es diagonalizable", "Nunca es diagonalizable", "Tiene determinante 0", "Es ortogonal"], "a": 0, "e": "Valores propios distintos dan vectores propios independientes."}, {"id": "t1", "t": "tr", "q": "El determinante de una simetría del plano es…", "o": ["−1", "1", "0", "2"], "a": 0, "e": "Invierte la orientación (la mano derecha pasa a izquierda)."}, {"id": "t2", "t": "tr", "q": "Para girar respecto a P = (a, b) en homogéneas:", "o": ["T(a,b) · R · T(−a,−b)", "R · T(a,b)", "T(−a,−b) · R · T(a,b)", "T(a,b) + R"], "a": 0, "e": "Se lee de derecha a izquierda: llevar P al origen, girar y devolver."}, {"id": "t3", "t": "tr", "q": "La matriz \\(\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\) es…", "o": ["La simetría respecto a y = x", "Un giro de 90°", "La simetría respecto al eje x", "Una escala"], "a": 0, "e": "Intercambia x e y; det = −1. Es \\(S_\\alpha\\) con \\(\\alpha=45°\\)."}, {"id": "t4", "t": "tr", "q": "En ℝ³, una transformación ortogonal con det = −1 que solo deja fijo el origen es…", "o": ["Una rotosimetría", "Un giro alrededor de un eje", "Una simetría respecto a un plano", "La identidad"], "a": 0, "e": "La simetría respecto a un plano deja fijo todo el plano; el giro, el eje."}, {"id": "t5", "t": "tr", "q": "En coordenadas homogéneas, la traslación de vector (3, −2) lleva 3 y −2…", "o": ["En la tercera columna", "En la diagonal", "En la tercera fila", "No se puede escribir como matriz"], "a": 0, "e": "\\(T=\\begin{pmatrix}1&0&3\\\\0&1&-2\\\\0&0&1\\end{pmatrix}\\)."}, {"id": "t6", "t": "tr", "q": "Una matriz ortogonal cumple…", "o": ["\\(A^TA=I\\)", "\\(A^2=I\\)", "\\(\\det A=0\\)", "\\(A=A^T\\) siempre"], "a": 0, "e": "Sus columnas son unitarias y perpendiculares, así que \\(A^{-1}=A^T\\)."}, {"id": "c1", "t": "cur", "q": "Una curva de Bézier pasa por…", "o": ["El primer y el último punto de control", "Todos los puntos de control", "Ningún punto de control", "Solo los intermedios"], "a": 0, "e": "Los intermedios tiran de la curva pero no los toca."}, {"id": "c2", "t": "cur", "q": "Con muchos puntos, el polinomio de Lagrange…", "o": ["Puede oscilar mucho en los extremos", "Siempre es una recta", "No pasa por los puntos", "Es igual que un spline"], "a": 0, "e": "Es el fenómeno de Runge: por eso se usan splines."}, {"id": "c3", "t": "cur", "q": "Para \\(\\mathbf r(t)=(t^2,t^3-3t)\\), el vector tangente en \\(t=2\\) es…", "o": ["(4, 9)", "(4, 2)", "(2, 9)", "(4, 5)"], "a": 0, "e": "\\(\\mathbf r\\,^{\\prime}(t)=(2t,3t^2-3)\\)."}, {"id": "c4", "t": "cur", "q": "\\((a\\cos t,\\;b\\sin t)\\) con \\(a\\neq b\\) es…", "o": ["Una elipse", "Una circunferencia", "Una hipérbola", "Una parábola"], "a": 0, "e": "Cumple \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\)."}, {"id": "c5", "t": "cur", "q": "Un spline cúbico…", "o": ["Pasa por todos los puntos y es suave en las uniones", "Solo pasa por el primero y el último", "Es un único polinomio de grado alto", "Tiene esquinas en los puntos"], "a": 0, "e": "Son trozos de cúbica con f, f′ y f″ continuas."}, {"id": "s1", "t": "sup", "q": "El gradiente apunta…", "o": ["Hacia donde la función sube más deprisa", "A lo largo de la curva de nivel", "Hacia donde baja más deprisa", "Siempre hacia el origen"], "a": 0, "e": "Y es perpendicular a la curva de nivel."}, {"id": "s2", "t": "sup", "q": "En un punto crítico, \\(D=f_{xx}f_{yy}-f_{xy}^2\u003c0\\). Es…", "o": ["Un punto de silla", "Un máximo", "Un mínimo", "No se sabe"], "a": 0, "e": "D negativo: sube en una dirección y baja en otra."}, {"id": "s3", "t": "sup", "q": "\\(D>0\\) y \\(f_{xx}\u003c0\\):", "o": ["Máximo", "Mínimo", "Silla", "No se sabe"], "a": 0, "e": "Curvatura hacia abajo en todas las direcciones."}, {"id": "s4", "t": "sup", "q": "\\(f(x,y)=x^2y\\). ¿\\(f_x\\)?", "o": ["2xy", "x²", "2x", "2xy + x²"], "a": 0, "e": "y se trata como constante."}, {"id": "s5", "t": "sup", "q": "Curvas de nivel muy juntas indican…", "o": ["Mucha pendiente", "Poca pendiente", "Un mínimo", "Que la función no es continua"], "a": 0, "e": "La altura cambia mucho en poca distancia."}, {"id": "o1", "t": "opt", "q": "La lata cilíndrica de volumen fijo con menos superficie cumple…", "o": ["h = 2r", "h = r", "h = r/2", "h = 4r"], "a": 0, "e": "Altura igual al diámetro."}, {"id": "o2", "t": "opt", "q": "Multiplicadores de Lagrange para max f con g = c:", "o": ["∇f = λ∇g y g = c", "∇f = 0", "∇g = 0", "f = λg"], "a": 0, "e": "En el óptimo los gradientes son paralelos."}, {"id": "o3", "t": "opt", "q": "Máximo de \\(xy\\) con \\(x+2y=8\\):", "o": ["8 (x = 4, y = 2)", "16", "4", "12"], "a": 0, "e": "\\(f=y(8-2y)\\), \\(f^{\\prime}=8-4y=0\\)."}, {"id": "i1", "t": "int", "q": "\\(\\int_0^2(2x-x^2)\\,dx\\) =", "o": ["4/3", "8/3", "4", "2/3"], "a": 0, "e": "\\([x^2-x^3/3]_0^2=4-8/3\\)."}, {"id": "i2", "t": "int", "q": "Simpson es exacto para…", "o": ["Polinomios de grado ≤ 3", "Cualquier función", "Solo rectas", "Solo parábolas de grado 2"], "a": 0, "e": "Aunque usa parábolas, los errores del grado 3 se compensan."}, {"id": "i3", "t": "int", "q": "\\(\\int_0^1\\int_0^2(x+y)\\,dy\\,dx\\) =", "o": ["3", "2", "4", "1,5"], "a": 0, "e": "Interior: \\(2x+2\\); exterior: \\([x^2+2x]_0^1=3\\)."}, {"id": "i4", "t": "int", "q": "Para el área entre dos curvas hay que…", "o": ["Restar la de abajo a la de arriba entre los cortes", "Sumar las dos integrales", "Integrar el producto", "Integrar de 0 a 1 siempre"], "a": 0, "e": "Si se cruzan dentro del intervalo, se parte en trozos."}], "simulacros": [{"id": "a1", "titulo": "Simulacro de final 1", "min": 120, "ej": [{"titulo": "Sistemas y matrices", "puntos": 2, "enunciado": "\u003cp>Sea \\(A=\\begin{pmatrix}1&2&1\\\\0&1&k\\\\1&3&2\\end{pmatrix}\\). a) ¿Para qué valores de \\(k\\) es invertible? b) Para \\(k=1\\), clasifica el sistema \\(A\\mathbf x=(1,1,2)^T\\).\u003c/p>", "solucion": "\u003cp>a) \\(\\det A=1(2-3k)-2(0-k)+1(0-1)=1-k\\). Invertible si \\(k\\neq1\\).\u003c/p>\u003cp>b) Con \\(k=1\\): la fila 3 = fila 1 + fila 2 y también \\(2=1+1\\) en \\(b\\). \\(\\operatorname{rg}A=\\operatorname{rg}[A|b]=2\u003c3\\): compatible indeterminado con 1 parámetro.\u003c/p>", "criterios": [["a) Determinante bien calculado (1 − k)", 0.75], ["a) Conclusión k ≠ 1", 0.25], ["b) Rangos de A y de [A|b]", 0.75], ["b) Clasificación con Rouché", 0.25]]}, {"titulo": "Diagonalización", "puntos": 2, "enunciado": "\u003cp>Diagonaliza \\(A=\\begin{pmatrix}3&2\\\\1&2\\end{pmatrix}\\) y calcula \\(A^{10}\\) indicando la expresión (sin hacer las cuentas finales).\u003c/p>", "solucion": "\u003cp>\\(\\operatorname{tr}=5,\\det=4\\): \\(\\lambda^2-5\\lambda+4=0\\Rightarrow\\lambda=4,1\\). \\(\\lambda=4\\): \\(-x+2y=0\\Rightarrow(2,1)\\). \\(\\lambda=1\\): \\(2x+2y=0\\Rightarrow(1,-1)\\).\u003c/p>\u003cp>\\(P=\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}\\), \\(D=\\operatorname{diag}(4,1)\\), \\(A^{10}=P\\begin{pmatrix}4^{10}&0\\\\0&1\\end{pmatrix}P^{-1}\\).\u003c/p>", "criterios": [["Polinomio característico y valores propios", 0.75], ["Un vector propio para cada valor", 0.75], ["P y D en el mismo orden", 0.25], ["Expresión de A¹⁰", 0.25]]}, {"titulo": "Transformaciones en el plano", "puntos": 2, "enunciado": "\u003cp>a) Escribe en coordenadas homogéneas la matriz que gira 90° (antihorario) alrededor del punto \\((2,1)\\). b) Aplícala al punto \\((4,1)\\). c) ¿Qué tipo de transformación es \\(\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\)? Justifícalo.\u003c/p>", "solucion": "\u003cp>a) \\(T(2,1)R_{90}T(-2,-1)=\\begin{pmatrix}0&-1&3\\\\1&0&-1\\\\0&0&1\\end{pmatrix}\\). b) \\((2,3)\\). c) Simetría respecto a \\(y=x\\): det −1, deja fija la recta y = x.\u003c/p>", "criterios": [["a) Orden T · R · T⁻¹", 0.5], ["a) Matriz resultante", 0.5], ["b) Imagen (2, 3)", 0.5], ["c) Simetría con det y eje", 0.5]]}, {"titulo": "Curvas", "puntos": 1.5, "enunciado": "\u003cp>Para \\(\\mathbf r(t)=(t^2,\\;t^3-3t)\\): a) recta tangente en \\(t=2\\); b) puntos de tangente horizontal.\u003c/p>", "solucion": "\u003cp>a) \\((4,2)+\\lambda(4,9)\\). b) \\(t=\\pm1\\): \\((1,-2)\\) y \\((1,2)\\).\u003c/p>", "criterios": [["a) Derivada y punto", 0.5], ["a) Recta", 0.25], ["b) y′(t) = 0 y puntos", 0.75]]}, {"titulo": "Superficies y optimización", "puntos": 2.5, "enunciado": "\u003cp>a) Clasifica los puntos críticos de \\(f(x,y)=x^3-3x+y^2\\). b) De una chapa de 12 × 12 cm se hace una caja sin tapa cortando cuadrados de lado \\(x\\). Halla el volumen máximo.\u003c/p>", "solucion": "\u003cp>a) \\((1,0)\\) mínimo (D = 12, fₓₓ = 6), \\((-1,0)\\) silla (D = −12). b) \\(V=(12-2x)^2x\\), \\(V^{\\prime}=0\\Rightarrow x=2\\), \\(V=128\\text{ cm}^3\\).\u003c/p>", "criterios": [["a) Gradiente = 0 y puntos", 0.5], ["a) Hessiana y clasificación", 0.75], ["b) Función V(x) y dominio", 0.5], ["b) Derivada, x = 2 y justificación de máximo", 0.5], ["b) Volumen con unidades", 0.25]]}]}, {"id": "a2", "titulo": "Simulacro de final 2", "min": 120, "ej": [{"titulo": "Espacios vectoriales", "puntos": 2, "enunciado": "\u003cp>a) ¿Son base de \\(\\mathbb R^3\\) los vectores \\((1,2,1),(0,1,1),(2,3,1)\\)? b) Halla las coordenadas de \\((3,5,2)\\) respecto a \\(\\{(1,2,1),(0,1,1)\\}\\) si es posible.\u003c/p>", "solucion": "\u003cp>a) det = 0, no son base: \\((2,3,1)=2(1,2,1)-(0,1,1)\\). b) \\(\\alpha(1,2,1)+\\beta(0,1,1)=(3,5,2)\\Rightarrow\\alpha=3,\\beta=-1\\) (la tercera coordenada cumple 3 − 1 = 2).\u003c/p>", "criterios": [["a) Determinante o rango", 0.5], ["a) Conclusión y combinación", 0.5], ["b) Planteamiento del sistema", 0.5], ["b) Coordenadas (3, −1) comprobadas", 0.5]]}, {"titulo": "Aplicaciones lineales", "puntos": 2, "enunciado": "\u003cp>\\(f(x,y,z)=(x+2y,\\;y+z,\\;x+3y+z)\\). Matriz, núcleo, imagen y si es inyectiva.\u003c/p>", "solucion": "\u003cp>\\(A=\\begin{pmatrix}1&2&0\\\\0&1&1\\\\1&3&1\\end{pmatrix}\\), rango 2. \\(\\ker f=\\operatorname{span}\\{(2,-1,1)\\}\\), \\(\\operatorname{Im}f=\\operatorname{span}\\{(1,0,1),(2,1,3)\\}\\). No es inyectiva.\u003c/p>", "criterios": [["Matriz por columnas", 0.5], ["Núcleo", 0.75], ["Imagen y dimensiones", 0.5], ["Inyectividad justificada", 0.25]]}, {"titulo": "Simetría y composición", "puntos": 1.5, "enunciado": "\u003cp>Matriz de la simetría respecto a \\(y=\\sqrt3x\\), imagen de \\((2,0)\\) y comprobación de que es ortogonal.\u003c/p>", "solucion": "\u003cp>\\(S=\\begin{pmatrix}-1/2&\\sqrt3/2\\\\\\sqrt3/2&1/2\\end{pmatrix}\\), \\(S(2,0)=(-1,\\sqrt3)\\), \\(S^TS=I\\), det −1.\u003c/p>", "criterios": [["Ángulo 2α = 120°", 0.5], ["Matriz", 0.5], ["Imagen y ortogonalidad", 0.5]]}, {"titulo": "Interpolación", "puntos": 2, "enunciado": "\u003cp>a) Polinomio de Lagrange por \\((0,1),(1,3),(2,2)\\). b) Bézier con \\(P_0=(0,0),P_1=(2,4),P_2=(4,0)\\): \\(B(0{,}5)\\) y vector tangente en \\(t=0\\). c) ¿Qué ventaja tiene un spline frente a Lagrange con muchos puntos?\u003c/p>", "solucion": "\u003cp>a) \\(-\\frac32x^2+\\frac72x+1\\). b) \\(B(0{,}5)=(2,2)\\), \\(B^{\\prime}(0)=2(P_1-P_0)=(4,8)\\). c) No oscila: son trozos de grado bajo pegados con suavidad.\u003c/p>", "criterios": [["a) Polinomio", 0.75], ["b) B(0,5)", 0.5], ["b) Tangente", 0.25], ["c) Explicación", 0.5]]}, {"titulo": "Integración y optimización con restricción", "puntos": 2.5, "enunciado": "\u003cp>a) Área entre \\(y=x^2\\) e \\(y=2x\\). b) \\(\\int_0^2x^3dx\\) con trapecios y Simpson (\\(n=2\\)). c) Maximiza \\(xy\\) con \\(x+2y=8\\).\u003c/p>", "solucion": "\u003cp>a) 4/3. b) Trapecios 5, Simpson 4 (exacto). c) \\(x=4,y=2\\), máximo 8.\u003c/p>", "criterios": [["a) Cortes y planteamiento", 0.5], ["a) Resultado", 0.25], ["b) Las dos aproximaciones", 0.5], ["b) Comparación con el exacto", 0.25], ["c) Lagrange o sustitución", 0.75], ["c) Resultado", 0.25]]}]}], "plan": [{"id": "b1", "t": "mat", "h": "Matrices y sistemas", "tasks": [["Resumen: matrices y Rouché", "resumen", "r-mat"], ["Problemas 1 y 2", "problemas", "p-p1"], ["Test: Matrices", "test", "mat"]]}, {"id": "b2", "t": "ev", "h": "Espacios y aplicaciones lineales", "tasks": [["Resumen: bases y aplicaciones", "resumen", "r-ev"], ["Problemas 3 y 4", "problemas", "p-p3"], ["Test: Espacios y Aplicaciones", "test", "ev"]]}, {"id": "b3", "t": "diag", "h": "Diagonalización", "tasks": [["Resumen", "resumen", "r-diag"], ["Problema 5", "problemas", "p-p5"], ["Test: Diagonalización", "test", "diag"]]}, {"id": "b4", "t": "tr", "h": "Transformaciones y homogéneas", "tasks": [["Resumen", "resumen", "r-tr"], ["Problemas 6 y 7", "problemas", "p-p6"], ["Repasar tu Proyecto 1", "resumen", "r-tr"]]}, {"id": "b5", "t": "cur", "h": "Curvas e interpolación", "tasks": [["Resumen", "resumen", "r-cur"], ["Problemas 8 y 9", "problemas", "p-p8"], ["Test: Curvas", "test", "cur"]]}, {"id": "b6", "t": "sup", "h": "Superficies", "tasks": [["Resumen", "resumen", "r-sup"], ["Problema 10", "problemas", "p-p10"], ["Test: Superficies", "test", "sup"]]}, {"id": "b7", "t": "opt", "h": "Optimización", "tasks": [["Resumen", "resumen", "r-opt"], ["Problemas 11 y 12", "problemas", "p-p11"]]}, {"id": "b8", "t": "int", "h": "Integración", "tasks": [["Resumen", "resumen", "r-int"], ["Problemas 13 y 14", "problemas", "p-p13"], ["Test: Integración", "test", "int"]]}, {"id": "b9", "t": "tr", "h": "Simulacro 1", "tasks": [["Hacerlo en 2 horas", "simulacros", "a1"], ["Corregirlo con los criterios", "simulacros", "a1"]]}, {"id": "b10", "t": "mat", "h": "Falladas y formulario", "tasks": [["Repetir las falladas", "test", "falladas"], ["Formulario de memoria", "formulario", ""]]}, {"id": "b11", "t": "cur", "h": "Simulacro 2", "tasks": [["Hacerlo en 2 horas y corregirlo", "simulacros", "a2"]]}, {"id": "b12", "t": "int", "h": "Repaso ligero", "tasks": [["Formulario entero", "formulario", ""], ["Falladas del test", "test", "falladas"]]}], "dates": [["14–18 dic", "semana 14", "Proyecto de laboratorio 02."], ["23 dic – 6 ene", "vacaciones", "Navidad."], ["8 ene", "viernes", "Test de Mathcad y proyecto de laboratorio 03."], ["13 ene", "miércoles", "Examen final (40 %).", true], ["21–22 ene", "", "Notas provisionales y revisión."], ["25–29 ene", "evaluación complementaria", "Recuperación."]]};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const A = DATA.asig, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TN = Object.fromEntries(DATA.temas.map(t => [t.id, t.n]));
+const tag = t => '<span class="ttag t-' + t + '">' + esc(TN[t] || t) + '</span>';
+const math = el => { if (window.renderMathInElement) try { renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false}); } catch (e) {} };
+
+/* estado */
+const KEY = A.key;
+const def = () => ({examDate: A.examDate, ans: {}, plan: {}, sims: {}, steps: {}, updated: 0});
+let S = def();
+try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+let ref = null, tmr = null;
+function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (ref) { clearTimeout(tmr); tmr = setTimeout(() => ref.set(JSON.parse(JSON.stringify(S))).catch(() => {}), 1200); } }
+(async () => { try {
+  if (!window.claude || !window.claude.use) return;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const id = await user.id(); if (!id) return;
+  const r = db.doc('data/users/' + id + '/progreso'); const snap = await r.get(); ref = r;
+  $('#sync').classList.add('on'); $('#sync-t').textContent = 'Guardado en tu cuenta';
+  const d = snap.exists ? snap.data() : null;
+  if (d && (d.updated || 0) > (S.updated || 0)) { S = Object.assign(def(), d); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); }
+  else if (S.updated) save();
+} catch (e) {} })();
+
+/* fechas */
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const fmt = d => DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()];
+
+/* cabecera y pestañas */
+$('#mk').textContent = A.mk; $('#bn').textContent = A.nombre; $('#bs').textContent = '· ' + A.sub;
+const VIEWS = [['inicio', 'Inicio'], ['plan', 'Plan'], ['resumen', A.resumenTab || 'Resumen']]
+  .concat(DATA.formulas.length ? [['formulario', 'Formulario']] : [])
+  .concat(DATA.problemas.length ? [['problemas', 'Problemas resueltos']] : [])
+  .concat(DATA.preguntas.length ? [['test', 'Test']] : [])
+  .concat(DATA.simulacros.length ? [['simulacros', 'Simulacros']] : []);
+if (A.solo) VIEWS.splice(0, VIEWS.length, ...A.solo);
+$('#tabs').innerHTML = VIEWS.map(v => '<a href="#' + v[0] + '">' + v[1] + (v[0] === 'test' ? ' <span class="n" id="nfail"></span>' : '') + '</a>').join('');
+$('#foot').innerHTML = '<b style="color:var(--ink);font-weight:500">De dónde sale</b><ul>' + A.fuentes.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+
+/* vistas */
+function vInicio() {
+  const ex = pd(S.examDate), n = Math.round((ex - today()) / 864e5);
+  const ok = DATA.preguntas.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+  const tasks = DATA.plan.reduce((k, b) => k + b.tasks.length, 0), done = Object.values(S.plan).filter(Boolean).length;
+  return '<div class="hero"><div><span class="lbl">' + esc(A.nombre) + ' · ' + esc(A.eyebrow) + '</span><h1>' + A.h1 + '</h1><p class="lead">' + A.lead + '</p>' +
+    '<div class="row"><a class="btn pri" href="#plan">Ver el plan de hoy</a>' + (DATA.simulacros.length ? '<a class="btn" href="#simulacros">Hacer un simulacro</a>' : '') + '</div>' +
+    (A.examDate ? '<div class="count"><div class="big">' + (n > 0 ? n : n === 0 ? 'Hoy' : '✓') + '</div><div class="when"><span>' + (n > 1 ? 'días para ' + A.examLbl : n === 1 ? 'día para ' + A.examLbl : n === 0 ? 'es ' + A.examLbl : A.examLbl + ' ya ha pasado') + '</span><b>' + fmt(ex) + '</b></div></div>' +
+    '<div class="date-edit"><label for="ed">Fecha</label><input type="date" id="ed" value="' + S.examDate + '"><span>' + A.dateNote + '</span></div>' : '') + '</div>' +
+    '<div class="pic" aria-hidden="true">' + A.hero + '</div></div>' +
+    '<div class="grid g3" style="margin-top:28px"><div class="card"><span class="lbl">Qué entra</span><p class="small muted" style="margin:6px 0 10px">' + A.entraNota + '</p><div class="row">' + DATA.temas.map(t => '<a class="ttag t-' + t.id + '" style="text-decoration:none" href="#resumen" data-go="r-' + t.id + '">' + esc(t.n) + '</a>').join('') + '</div></div>' +
+    '<div class="card"><span class="lbl">Cómo es el examen</span>' + A.formato + '</div>' +
+    '<div class="card"><span class="lbl">Tu progreso</span><div style="margin-top:8px">' +
+      (DATA.preguntas.length ? '<div class="stat"><span>Test</span><div class="meter"><span style="width:' + (100 * ok / DATA.preguntas.length) + '%"></span></div><span class="num">' + ok + ' / ' + DATA.preguntas.length + '</span></div>' : '') +
+      '<div class="stat"><span>Plan</span><div class="meter"><span style="width:' + (tasks ? 100 * Math.min(done, tasks) / tasks : 0) + '%"></span></div><span class="num">' + Math.min(done, tasks) + ' / ' + tasks + '</span></div>' +
+      DATA.simulacros.map(s => S.sims[s.id] && S.sims[s.id].score != null ? '<p class="small muted" style="margin:6px 0 0">' + esc(s.titulo) + ': ' + String(S.sims[s.id].score).replace('.', ',') + '</p>' : '').join('') +
+    '</div></div></div>' + (A.evaluacion ? '<div class="card" style="margin-top:16px"><span class="lbl">Lo que cuenta</span>' + A.evaluacion + '</div>' : '');
+}
+function vPlan() {
+  const t0 = today(), ex = pd(S.examDate), days = [];
+  for (let d = new Date(t0); d < ex; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  const B = DATA.plan;
+  let h = '<h2>Plan de estudio hasta ' + esc(A.examLbl) + '</h2><p class="muted" style="max-width:70ch">' + A.planNota + '</p><div class="plan2">';
+  if (!days.length) h += B.map((b, i) => dayCard(null, [b], i === 0)).join('');
+  else { const per = days.map(() => []); B.forEach((b, i) => per[Math.min(days.length - 1, Math.floor(i * days.length / B.length))].push(b)); h += days.map((d, k) => dayCard(d, per[k], k === 0)).join(''); }
+  h += A.examDate ? '<div class="dayc exam"><div class="dh"><span>' + ex.getDate() + ' ' + MES[ex.getMonth()].slice(0, 3) + '</span><span>' + DIA[ex.getDay()] + '</span></div><h4>' + esc(A.examH) + '</h4></div>' : '';
+  h += '</div><h2 style="margin-top:36px">Fechas</h2><div class="drows">' + DATA.dates.map(d => '<div class="drow2' + (d[3] ? ' key' : '') + '"><div>' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></div><div>' + d[2] + '</div></div>').join('') + '</div>';
+  return h;
+}
+function dayCard(d, bs, isT) {
+  const head = d ? '<div class="dh"><span>' + d.getDate() + ' ' + MES[d.getMonth()].slice(0, 3) + '</span><span>' + (isT ? 'hoy, ' : '') + DIA[d.getDay()] + '</span></div>' : '';
+  const body = bs.length ? bs.map(b => '<h4>' + tag(b.t) + ' ' + esc(b.h) + '</h4>' + b.tasks.map((t, j) => { const id = b.id + '.' + j, on = !!S.plan[id];
+    return '<label class="task' + (on ? ' done' : '') + '"><input type="checkbox" data-task="' + id + '"' + (on ? ' checked' : '') + '><span><a href="#' + t[1] + '" data-go="' + esc(t[2] || '') + '">' + esc(t[0]) + '</a></span></label>'; }).join('')).join('')
+    : '<p class="small muted" style="margin:0">Día libre: repasa lo que más te cueste.</p>';
+  return '<div class="dayc' + (isT ? ' today' : '') + '">' + head + body + '</div>';
+}
+function vResumen() {
+  return (A.resumenIntro || '') + '<div class="notes"><nav class="toc" aria-label="Índice">' + DATA.resumen.map(r => '<a href="#resumen" data-go="' + r.id + '" class="t-' + r.t + '"><i></i>' + esc(r.titulo) + '</a>').join('') + '</nav><div class="sum">' +
+    DATA.resumen.map(r => '<article id="' + r.id + '" class="t-' + r.t + '">' + '<div style="margin-top:16px">' + tag(r.t) + '</div><h2>' + r.titulo + '</h2>' + r.html + '<div class="row" style="margin-top:12px"><button type="button" class="chip" data-ask="' + r.id + '">Preguntar a Claude sobre esto</button></div></article>').join('') + '</div></div>';
+}
+function vForm() {
+  return '<h2>Formulario</h2><p class="muted" style="max-width:70ch">' + (A.formNota || 'Lo que hay que saber de memoria el día del examen.') + '</p><div class="fgrid">' +
+    DATA.formulas.map(f => '<div class="fcard t-' + f.t + '"><h3>' + esc(f.titulo) + ' ' + tag(f.t) + '</h3><div class="fx">' + f.html + '</div>' + (f.nota ? '<p>' + f.nota + '</p>' : '') + '</div>').join('') + '</div>';
+}
+function vProb() {
+  return '<h2>Problemas resueltos</h2><p class="muted" style="max-width:70ch">' + (A.probNota || 'Intenta cada problema en papel y después ve abriendo los pasos uno a uno.') + '</p>' +
+    DATA.problemas.map((p, i) => { const k = S.steps[p.id] || 0;
+      return '<div class="prob" id="p-' + p.id + '"><h3>' + tag(p.t) + ' ' + esc(p.titulo) + '</h3><div>' + p.enunciado + '</div><ol class="steps">' + p.pasos.map((s, j) => '<li' + (j < k ? '' : ' hidden') + '>' + s + '</li>').join('') + '</ol>' +
+        (k >= p.pasos.length ? '<div class="res"><b>Resultado.</b> ' + p.resultado + '</div>' : '') +
+        '<div class="row" style="margin-top:8px">' + (k < p.pasos.length ? '<button type="button" class="chip" data-step="' + p.id + '">' + (k ? 'Siguiente paso' : 'Ver el primer paso') + ' (' + k + '/' + p.pasos.length + ')</button><button type="button" class="chip" data-all="' + p.id + '">Verlo todo</button>' : '<button type="button" class="chip" data-hide="' + p.id + '">Ocultar la solución</button>') + '<button type="button" class="chip" data-askp="' + i + '">Preguntar a Claude</button></div></div>'; }).join('');
+}
+let qT = 'all', qM = 'all', qPos = 0;
+function qList() { return DATA.preguntas.filter(q => (qT === 'all' || q.t === qT) && (qM === 'all' || (qM === 'new' ? !S.ans[q.id] : S.ans[q.id] && !S.ans[q.id].ok))); }
+function vTest() {
+  const L = qList(); if (qPos >= L.length) qPos = Math.max(0, L.length - 1);
+  const tops = ['all', ...new Set(DATA.preguntas.map(q => q.t))];
+  let h = '<div class="qwrap"><h2>Test</h2><p class="muted">Cada respuesta tiene su explicación. Las falladas se guardan para repetirlas.</p>' +
+    '<div class="qbar">' + tops.map(t => '<button type="button" class="chip" data-qt="' + t + '" aria-pressed="' + (qT === t) + '">' + (t === 'all' ? 'Todos los temas' : esc(TN[t])) + ' <span class="muted num">' + DATA.preguntas.filter(q => t === 'all' || q.t === t).length + '</span></button>').join('') + '</div>' +
+    '<div class="qbar">' + [['all', 'Todas'], ['new', 'Sin responder'], ['fail', 'Falladas']].map(m => '<button type="button" class="chip" data-qm="' + m[0] + '" aria-pressed="' + (qM === m[0]) + '">' + m[1] + '</button>').join('') + '</div>';
+  if (!L.length) return h + '<div class="q"><p class="q-stem">' + (qM === 'fail' ? 'No tienes preguntas falladas aquí.' : 'No quedan preguntas en este filtro.') + '</p></div>' + stats() + '</div>';
+  const q = L[qPos], st = S.ans[q.id];
+  h += '<div class="q"><div class="q-meta">' + tag(q.t) + '<span>' + (qPos + 1) + ' / ' + L.length + '</span></div><p class="q-stem">' + q.q + '</p><div class="opts">' +
+    q.o.map((o, i) => { const cls = st ? (i === q.a ? ' right' : i === st.p ? ' wrong' : '') : ''; return '<button type="button" data-op="' + i + '" class="' + cls + '"' + (st ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span class="tx">' + o + '</span></button>'; }).join('') + '</div>' +
+    (st ? '<div class="expl"><span class="v ' + (st.ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>' : '') +
+    '<div class="row" style="margin-top:14px;justify-content:space-between"><button type="button" id="q-prev"' + (qPos ? '' : ' disabled') + '>← Anterior</button>' + (st ? '<button type="button" class="chip" id="q-retry">Volver a intentarla</button>' : '') + '<button type="button" class="pri" id="q-next"' + (qPos < L.length - 1 ? '' : ' disabled') + '>Siguiente →</button></div></div>';
+  return h + stats() + '</div>';
+}
+function stats() {
+  return '<div class="card" style="margin-top:16px"><span class="lbl">Aciertos por tema</span>' + [...new Set(DATA.preguntas.map(q => q.t))].map(t => { const L = DATA.preguntas.filter(q => q.t === t), ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+    return '<div class="stat t-' + t + '"><span>' + esc(TN[t]) + '</span><div class="meter"><span style="width:' + (100 * ok / L.length) + '%"></span></div><span class="num">' + ok + ' / ' + L.length + '</span></div>'; }).join('') + '</div>';
+}
+let curSim = null, simLeft = 0, simTm = null;
+function vSims() {
+  if (curSim) return simView(curSim);
+  return '<h2>Simulacros</h2><p class="muted" style="max-width:72ch">' + A.simNota + '</p><div class="picks">' + DATA.simulacros.map(s => { const st = S.sims[s.id] || {};
+    return '<button type="button" class="pick" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + (st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '') + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">' + s.min + ' minutos</span></button>'; }).join('') + '</div>';
+}
+function simView(s) {
+  const st = S.sims[s.id] = S.sims[s.id] || {text: {}, crit: {}};
+  return '<div class="simh"><button type="button" id="s-back">← Simulacros</button><b>' + esc(s.titulo) + '</b><span class="row"><span class="t" id="s-t"></span><button type="button" class="pri" id="s-play">Empezar</button></span></div>' +
+    s.ej.map((e, k) => '<div class="exam"><h3><span>Ejercicio ' + (k + 1) + ' · ' + esc(e.titulo) + '</span><span class="pts">' + String(e.puntos).replace('.', ',') + ' puntos</span></h3>' + e.enunciado +
+      '<textarea data-ex="' + k + '" placeholder="Tus notas o tu respuesta (se guarda sola). Mejor en papel.">' + esc(st.text[k] || '') + '</textarea>' +
+      '<details><summary class="btn">Ver la solución y puntuarme</summary><div class="solx">' + e.solucion + '</div><div class="crit">' + e.criterios.map((c, j) => '<label><input type="checkbox" data-c="' + k + '.' + j + '"' + ((st.crit[k] || [])[j] ? ' checked' : '') + '><span>' + c[0] + '</span><span class="p">' + String(c[1]).replace('.', ',') + '</span></label>').join('') + '</div></details>' +
+      '<div class="row" style="margin-top:8px"><button type="button" class="chip" data-hint="' + k + '">Pedir una pista</button></div></div>').join('') +
+    '<div class="card" id="s-score"></div>';
+}
+function simScore() {
+  const s = curSim, st = S.sims[s.id]; let tot = 0, any = false;
+  s.ej.forEach((e, k) => (st.crit[k] || []).forEach((v, j) => { if (v) { tot += e.criterios[j][1]; any = true; } }));
+  tot = Math.round(tot * 100) / 100; st.score = any ? tot : null;
+  const el = $('#s-score'); if (el) el.innerHTML = '<span class="lbl">Tu nota con los criterios</span><div class="count" style="border:0;padding:0"><div class="big" style="font-size:3rem">' + (any ? String(tot).replace('.', ',') : '–') + '</div><div class="when">sobre 10</div></div>';
+}
+function drawT() { const t = $('#s-t'); if (!t) return; const m = Math.floor(Math.max(0, simLeft) / 60), s = Math.max(0, simLeft) % 60; t.textContent = m + ':' + String(s).padStart(2, '0'); t.classList.toggle('low', simLeft <= 300); const b = $('#s-play'); if (b) b.textContent = simTm ? 'Pausa' : simLeft <= 0 ? 'Tiempo' : 'Empezar'; }
+function stopT() { clearInterval(simTm); simTm = null; }
+function vExtra() { return A.extraHtml || ''; }
+
+const R = {inicio: vInicio, plan: vPlan, resumen: vResumen, formulario: vForm, problemas: vProb, test: vTest, simulacros: vSims, extra: vExtra};
+let pendingGo = null;
+function route() {
+  const h = (location.hash || '').slice(1), v = VIEWS.some(x => x[0] === h) ? h : VIEWS[0][0];
+  $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (v !== 'simulacros') { stopT(); curSim = null; }
+  $('#main').innerHTML = '<section class="view on" id="v-' + v + '">' + R[v]() + '</section>';
+  const nf = DATA.preguntas.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length; const b = $('#nfail'); if (b) b.textContent = nf || '';
+  bind(v); math($('#main'));
+  if (pendingGo) { const g = pendingGo; pendingGo = null; go(v, g); } else window.scrollTo(0, 0);
+}
+function go(v, g) {
+  if (v === 'test' && g) { if (g === 'falladas') { qM = 'fail'; qT = 'all'; } else if (TN[g]) { qT = g; qM = 'all'; } qPos = 0; route(); return; }
+  if (v === 'simulacros' && g) { openSim(g); return; }
+  const el = g && document.getElementById(g); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 30); else window.scrollTo(0, 0);
+}
+function openSim(id) { curSim = DATA.simulacros.find(s => s.id === id); simLeft = curSim.min * 60; route(); }
+function bind(v) {
+  const ed = $('#ed'); if (ed) ed.onchange = () => { if (ed.value) { S.examDate = ed.value; save(); route(); } };
+  $$('[data-task]').forEach(c => c.onchange = () => { S.plan[c.dataset.task] = c.checked; save(); c.closest('.task').classList.toggle('done', c.checked); });
+  $$('[data-step]').forEach(b => b.onclick = () => { S.steps[b.dataset.step] = (S.steps[b.dataset.step] || 0) + 1; save(); keep(() => route(), 'p-' + b.dataset.step); });
+  $$('[data-all]').forEach(b => b.onclick = () => { S.steps[b.dataset.all] = 99; save(); keep(() => route(), 'p-' + b.dataset.all); });
+  $$('[data-hide]').forEach(b => b.onclick = () => { S.steps[b.dataset.hide] = 0; save(); keep(() => route(), 'p-' + b.dataset.hide); });
+  $$('[data-qt]').forEach(b => b.onclick = () => { qT = b.dataset.qt; qPos = 0; route(); });
+  $$('[data-qm]').forEach(b => b.onclick = () => { qM = b.dataset.qm; qPos = 0; route(); });
+  $$('[data-op]').forEach(b => b.onclick = () => { const q = qList()[qPos], p = +b.dataset.op; S.ans[q.id] = {p, ok: p === q.a}; save(); const keepPos = qPos; route(); qPos = keepPos; });
+  if ($('#q-prev')) $('#q-prev').onclick = () => { qPos--; route(); };
+  if ($('#q-next')) $('#q-next').onclick = () => { qPos++; route(); };
+  if ($('#q-retry')) $('#q-retry').onclick = () => { delete S.ans[qList()[qPos].id]; save(); route(); };
+  $$('[data-sim]').forEach(b => b.onclick = () => openSim(b.dataset.sim));
+  if (curSim && v === 'simulacros') {
+    const st = S.sims[curSim.id]; drawT(); simScore();
+    $('#s-back').onclick = () => { stopT(); curSim = null; route(); };
+    $('#s-play').onclick = () => { if (simTm) stopT(); else if (simLeft > 0) simTm = setInterval(() => { simLeft--; if (simLeft <= 0) stopT(); drawT(); }, 1000); drawT(); };
+    let tt = null;
+    $$('.exam textarea').forEach(t => t.oninput = () => { st.text[t.dataset.ex] = t.value; clearTimeout(tt); tt = setTimeout(save, 600); });
+    $$('.crit input').forEach(c => c.onchange = () => { const [k, j] = c.dataset.c.split('.').map(Number); (st.crit[k] = st.crit[k] || [])[j] = c.checked; simScore(); save(); });
+    $$('[data-hint]').forEach(b => b.onclick = () => { const e = curSim.ej[+b.dataset.hint]; ask('Dame una pista para este ejercicio, sin darme la solución.', {label: curSim.titulo + ' · ' + e.titulo, text: plain(e.enunciado)}); });
+  }
+  $$('[data-ask]').forEach(b => b.onclick = () => { const r = DATA.resumen.find(x => x.id === b.dataset.ask); openChat({label: r.titulo, text: plain(r.html)}); });
+  $$('[data-askp]').forEach(b => b.onclick = () => { const p = DATA.problemas[+b.dataset.askp]; openChat({label: p.titulo, text: plain(p.enunciado) + '\nSolución: ' + p.pasos.map(plain).join(' | ') + ' → ' + plain(p.resultado)}); });
+  if (A.bindExtra && v === 'extra') {}
+}
+function keep(fn, id) { fn(); const el = document.getElementById(id); if (el) el.scrollIntoView({block: 'nearest'}); }
+document.addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a || !a.dataset.go) return; pendingGo = a.dataset.go; if (location.hash === a.getAttribute('href')) { e.preventDefault(); route(); } });
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => { if (!$('#v-test') || e.target.closest('input,textarea')) return; const i = 'ABCD'.indexOf(e.key.toUpperCase()); const b = $$('.opts button')[i]; if (i >= 0 && b && !b.disabled) b.click(); });
+
+/* chat */
+const plain = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+const CH = {sample: null, turns: [], ctx: null, busy: false};
+function autoCtx() { const m = $('#main'); return {label: ($('#tabs a[aria-current="page"]') || {}).textContent || 'Página', text: plain(m.innerHTML).slice(0, 12000)}; }
+function openChat(ctx) { CH.ctx = ctx || null; $('#chat').hidden = false; $('#fab').hidden = true; $('#c-ctx').textContent = 'Sobre: ' + (ctx ? ctx.label : 'lo que tienes en pantalla'); $('#c-sug').innerHTML = A.sugs.map(s => '<button type="button" class="chip">' + esc(s) + '</button>').join(''); $$('#c-sug button').forEach(b => b.onclick = () => send(b.textContent)); $('#c-in').focus(); }
+function ask(q, ctx) { openChat(ctx); send(q); }
+function renderLog() { $('#c-log').innerHTML = CH.turns.map(t => '<div class="msg ' + (t.role === 'user' ? 'u' : 'a') + '">' + esc(t.text || (t.role === 'assistant' && CH.busy ? '…' : '')) + (t.note ? '<span class="note">' + esc(t.note) + '</span>' : '') + '</div>').join(''); const l = $('#c-log'); l.scrollTop = l.scrollHeight; }
+async function send(q) {
+  q = (q || '').trim(); if (!q || !CH.sample || CH.busy) return;
+  const ctx = CH.ctx || autoCtx();
+  CH.turns.push({role: 'user', text: q, ctx}); const bot = {role: 'assistant', text: ''}; CH.turns.push(bot); CH.busy = true; $('#c-sug').innerHTML = ''; renderLog();
+  const msgs = []; let prev = null;
+  CH.turns.slice(-13).forEach((t, i, arr) => { if (t === bot) return; if (t.role === 'assistant') { if (t.text) msgs.push({role: 'assistant', content: t.text}); return; }
+    let c = ''; if (t.ctx && t.ctx.text !== prev) { c = '<contexto: ' + t.ctx.label + '>\n' + t.ctx.text + '\n</contexto>\n\n'; prev = t.ctx.text; } msgs.push({role: 'user', content: c + 'Pregunta del estudiante: ' + t.text}); });
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  if (msgs.length) msgs[0].content = A.rules + ' Hoy es ' + fmt(today()) + '; el examen es el ' + fmt(pd(S.examDate)) + '.\nResponde en español, claro y breve. No inventes datos de la asignatura (fechas, formato, lo que dijo el profesor): si no están en el contexto, dile que lo confirme en clase. Para fórmulas usa \\( \\) y \\[ \\] de LaTeX.\n\n' + msgs[0].content;
+  try { const r = await CH.sample(msgs, {cache: false, onText: ({text}) => { bot.text = text; renderLog(); }}); bot.text = r.text; }
+  catch (e) { bot.note = e && e.code === 'rate_limited' ? 'Has llegado al límite de uso: espera un poco.' : 'No ha llegado la respuesta. Prueba otra vez.'; }
+  CH.busy = false; renderLog();
+}
+$('#c-f').onsubmit = e => { e.preventDefault(); const t = $('#c-in'); send(t.value); t.value = ''; };
+$('#c-in').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#c-f').requestSubmit(); } };
+$('#c-x').onclick = () => { $('#chat').hidden = true; $('#fab').hidden = !CH.sample; };
+$('#c-new').onclick = () => { CH.turns = []; CH.ctx = null; renderLog(); openChat(null); };
+$('#fab').onclick = () => openChat(null);
+(async () => { try { if (window.claude && window.claude.use) CH.sample = await window.claude.use('sample'); } catch (e) {} if (CH.sample) $('#fab').hidden = false; })();
+
+route();
+window.addEventListener('load', () => math($('#main')));
+}
+</script>
+</body>
+</html>
