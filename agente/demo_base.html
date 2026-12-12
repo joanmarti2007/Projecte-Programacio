@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba del agente del temario</title>
+<style>body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:#dff1f7;color:#06222e;padding:32px}nav a{margin-right:12px}</style>
+</head><body>
+<h1>Prueba del agente del temario</h1>
+<p>Página mínima para probar el agente fuera del hub. Elige asignatura:</p>
+<nav><a href="#">Todas</a><a href="#algebra">Álgebra</a><a href="#expresion">Expresión</a><a href="#programacion">Programación</a><a href="#materia">Materia</a><a href="#metodologias">Metodologías</a></nav>
+<p><button id="ask" type="button">Abrir el agente</button></p>
+<script>
+addEventListener('hashchange', () => window.AgenteTemario?.setAsignatura(location.hash.slice(1) || null));
+document.getElementById('ask').onclick = () => window.AgenteTemario?.open({label: 'Todo el temario', text: ''});
+</script>
+<!--AGENTE-->
+</body></html>
