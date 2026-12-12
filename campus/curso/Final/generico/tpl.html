@@ -67,6 +67,12 @@ __TOPIC_CLASSES__
 .drow2.key{background:var(--acc-soft);padding-inline:10px;border-radius:8px}
 .drow2 small{display:block;color:var(--muted)}
 .qwrap{max-width:820px;margin:0 auto}
+.def,.tip,.warn-box{border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--acc-soft)}
+.tip{background:var(--card);border:1px dashed var(--line3)}.warn-box{background:var(--warn-soft)}
+.blocktag{display:none}.src{font-size:.82rem;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips span{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 8px}.chips span b{font-family:var(--f-m);color:var(--acc);margin-right:4px}.pill.yes{background:var(--ok-soft);border-color:transparent;color:var(--ok)}.pill.mid{background:var(--warn-soft);border-color:transparent;color:var(--warn)}.pill.no{background:transparent;border-style:dashed;color:var(--muted)}
+.ts{display:grid;gap:12px}.ts .q{padding:16px 18px}.ts .q-stem{font-size:1.05rem}
+.ts label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}
+.ts label.right{background:var(--ok-soft);border-color:var(--ok)}.ts label.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .lam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:130px}
 .lam .ej{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
 .lam .ej svg{width:100%;height:auto;display:block}
@@ -123,6 +129,9 @@ const TN = Object.fromEntries(DATA.temas.map(t => [t.id, t.n]));
 const tag = t => '<span class="ttag t-' + t + '">' + esc(TN[t] || t) + '</span>';
 const math = el => { if (window.renderMathInElement) try { renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false}); } catch (e) {} };
 
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = seed => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const perm = (n, seed) => { const a = [...Array(n).keys()]; if (!A.shuffle) return a; const r = rng(hash(seed)); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* estado */
 const KEY = A.key;
 const def = () => ({examDate: A.examDate, ans: {}, plan: {}, sims: {}, steps: {}, updated: 0});
@@ -220,7 +229,7 @@ function vTest() {
   if (!L.length) return h + '<div class="q"><p class="q-stem">' + (qM === 'fail' ? 'No tienes preguntas falladas aquí.' : 'No quedan preguntas en este filtro.') + '</p></div>' + stats() + '</div>';
   const q = L[qPos], st = S.ans[q.id];
   h += '<div class="q"><div class="q-meta">' + tag(q.t) + '<span>' + (qPos + 1) + ' / ' + L.length + '</span></div><p class="q-stem">' + q.q + '</p><div class="opts">' +
-    q.o.map((o, i) => { const cls = st ? (i === q.a ? ' right' : i === st.p ? ' wrong' : '') : ''; return '<button type="button" data-op="' + i + '" class="' + cls + '"' + (st ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span class="tx">' + o + '</span></button>'; }).join('') + '</div>' +
+    perm(q.o.length, q.id).map((i, k) => { const o = q.o[i], cls = st ? (i === q.a ? ' right' : i === st.p ? ' wrong' : '') : ''; return '<button type="button" data-op="' + i + '" class="' + cls + '"' + (st ? ' disabled' : '') + '><span class="k">' + 'ABCD'[k] + '</span><span class="tx">' + o + '</span></button>'; }).join('') + '</div>' +
     (st ? '<div class="expl"><span class="v ' + (st.ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>' : '') +
     '<div class="row" style="margin-top:14px;justify-content:space-between"><button type="button" id="q-prev"' + (qPos ? '' : ' disabled') + '>← Anterior</button>' + (st ? '<button type="button" class="chip" id="q-retry">Volver a intentarla</button>' : '') + '<button type="button" class="pri" id="q-next"' + (qPos < L.length - 1 ? '' : ' disabled') + '>Siguiente →</button></div></div>';
   return h + stats() + '</div>';
@@ -230,10 +239,21 @@ function stats() {
     return '<div class="stat t-' + t + '"><span>' + esc(TN[t]) + '</span><div class="meter"><span style="width:' + (100 * ok / L.length) + '%"></span></div><span class="num">' + ok + ' / ' + L.length + '</span></div>'; }).join('') + '</div>';
 }
 let curSim = null, simLeft = 0, simTm = null;
+let ts = null;
+function vTS() {
+  if (!ts) { const r = rng(Date.now() >>> 0), pool = DATA.preguntas.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } ts = {qs: pool.slice(0, A.testSim.n), pick: {}, done: false}; simLeft = A.testSim.min * 60; }
+  let ok = 0; ts.qs.forEach(q => { if (ts.pick[q.id] === q.a) ok++; });
+  const nota = Math.round(1000 * ok / ts.qs.length) / 100;
+  return '<div class="simh"><button type="button" id="ts-back">← Simulacros</button><b>Simulacro tipo test</b><span class="row"><span class="t" id="s-t"></span><button type="button" class="pri" id="s-play">Empezar</button></span></div><div class="qwrap ts">' +
+    ts.qs.map((q, n) => '<div class="q"><div class="q-meta">' + tag(q.t) + '<span>' + (n + 1) + ' / ' + ts.qs.length + '</span></div><p class="q-stem">' + q.q + '</p>' + perm(q.o.length, q.id + 's').map(i => { const c = ts.done ? (i === q.a ? ' class="right"' : ts.pick[q.id] === i ? ' class="wrong"' : '') : '';
+      return '<label' + c + '><input type="radio" name="ts' + n + '" data-ts="' + q.id + '" value="' + i + '"' + (ts.pick[q.id] === i ? ' checked' : '') + (ts.done ? ' disabled' : '') + '><span>' + q.o[i] + '</span></label>'; }).join('') + (ts.done ? '<div class="expl">' + q.e + '</div>' : '') + '</div>').join('') +
+    '<div class="card">' + (ts.done ? '<span class="lbl">Resultado</span><div class="count" style="border:0;padding:0"><div class="big" style="font-size:3rem">' + String(nota).replace('.', ',') + '</div><div class="when">' + ok + ' de ' + ts.qs.length + ' bien. Las falladas están en Test → Falladas.</div></div><div class="row"><button type="button" class="pri" id="ts-new">Otro simulacro</button></div>' : '<button type="button" class="pri" id="ts-end">Terminar y corregir</button>') + '</div></div>';
+}
 function vSims() {
+  if (ts) return vTS();
   if (curSim) return simView(curSim);
   return '<h2>Simulacros</h2><p class="muted" style="max-width:72ch">' + A.simNota + '</p><div class="picks">' + DATA.simulacros.map(s => { const st = S.sims[s.id] || {};
-    return '<button type="button" class="pick" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + (st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '') + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">' + s.min + ' minutos</span></button>'; }).join('') + '</div>';
+    return '<button type="button" class="pick" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + (st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '') + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">' + s.min + ' minutos</span></button>'; }).join('') + (A.testSim ? '<button type="button" class="pick" id="ts-go"><h3>Simulacro tipo test' + (S.tsBest != null ? '<span class="pill">Mejor: ' + String(S.tsBest).replace('.', ',') + '</span>' : '') + '</h3><ul><li>' + A.testSim.n + ' preguntas al azar de todos los temas</li><li>Sin corrección hasta el final</li><li>Las falladas van a tu lista</li></ul><span class="small muted">' + A.testSim.min + ' minutos orientativos</span></button>' : '') + '</div>';
 }
 function simView(s) {
   const st = S.sims[s.id] = S.sims[s.id] || {text: {}, crit: {}};
@@ -259,7 +279,7 @@ let pendingGo = null;
 function route() {
   const h = (location.hash || '').slice(1), v = VIEWS.some(x => x[0] === h) ? h : VIEWS[0][0];
   $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  if (v !== 'simulacros') { stopT(); curSim = null; }
+  if (v !== 'simulacros') { stopT(); curSim = null; ts = null; }
   $('#main').innerHTML = '<section class="view on" id="v-' + v + '">' + R[v]() + '</section>';
   const nf = DATA.preguntas.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length; const b = $('#nfail'); if (b) b.textContent = nf || '';
   bind(v); math($('#main'));
@@ -270,6 +290,7 @@ function go(v, g) {
   if (v === 'simulacros' && g) { openSim(g); return; }
   const el = g && document.getElementById(g); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 30); else window.scrollTo(0, 0);
 }
+function startTS() { stopT(); curSim = null; ts = null; vTS(); route(); }
 function openSim(id) { curSim = DATA.simulacros.find(s => s.id === id); simLeft = curSim.min * 60; route(); }
 function bind(v) {
   const ed = $('#ed'); if (ed) ed.onchange = () => { if (ed.value) { S.examDate = ed.value; save(); route(); } };
@@ -284,6 +305,15 @@ function bind(v) {
   if ($('#q-next')) $('#q-next').onclick = () => { qPos++; route(); };
   if ($('#q-retry')) $('#q-retry').onclick = () => { delete S.ans[qList()[qPos].id]; save(); route(); };
   $$('[data-sim]').forEach(b => b.onclick = () => openSim(b.dataset.sim));
+  if ($('#ts-go')) $('#ts-go').onclick = startTS;
+  if (ts && v === 'simulacros') {
+    drawT();
+    $('#ts-back').onclick = () => { stopT(); ts = null; route(); };
+    $('#s-play').onclick = () => { if (simTm) stopT(); else if (simLeft > 0) simTm = setInterval(() => { simLeft--; if (simLeft <= 0) stopT(); drawT(); }, 1000); drawT(); };
+    $$('[data-ts]').forEach(r => r.onchange = () => { ts.pick[r.dataset.ts] = +r.value; });
+    if ($('#ts-end')) $('#ts-end').onclick = () => { stopT(); ts.done = true; let ok = 0; ts.qs.forEach(q => { const p = ts.pick[q.id]; if (p === q.a) ok++; S.ans[q.id] = {p: p == null ? -1 : p, ok: p === q.a}; }); const nota = Math.round(1000 * ok / ts.qs.length) / 100; S.tsBest = S.tsBest == null ? nota : Math.max(S.tsBest, nota); save(); route(); };
+    if ($('#ts-new')) $('#ts-new').onclick = startTS;
+  }
   if (curSim && v === 'simulacros') {
     const st = S.sims[curSim.id]; drawT(); simScore();
     $('#s-back').onclick = () => { stopT(); curSim = null; route(); };

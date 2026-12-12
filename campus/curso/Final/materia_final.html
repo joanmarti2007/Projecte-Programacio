@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materia · Examen de enero</title>
+<meta name="claude:search" content="Página de estudio para el examen de enero de Materia: aleaciones no férreas, cerámicas, vidrio, polímeros, compuestos y propiedades mecánicas, con repaso de diagramas de fases. Resumen, formulario, problemas resueltos, test y simulacros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday: una mesa de estudio para un examen concreto
+   IDEA el editor de Processing (PDE): pestañas como las de un sketch, botón ▶, consola y sus colores de sintaxis
+   PICTURE el sketch de los coches (Car[] del Tema 7 PLUS) corriendo en una ventana del PDE junto a su código
+   COLOUR lienzo crema #f7f7f4, tinta cálida #26251e, naranja #f54e00 solo para acciones (DESIGN.md de Cursor); un tono por tema
+   TYPE Geist 400 con tracking negativo + JetBrains Mono para todo el código
+   LAYOUT portátil: título y cuenta atrás a la izquierda, la ventana del PDE a la derecha; móvil: título, ventana, botones */
+:root{color-scheme:light;
+  --bg:#f7f7f4;--bg2:#fafaf7;--card:#ffffff;--ink:#26251e;--body:#5a5852;--muted:#807d72;--line:#e6e5e0;--line2:#efeee8;--line3:#cfcdc4;
+  --acc:#f54e00;--acc2:#d04200;--on-acc:#ffffff;--acc-soft:#fde9df;
+  --ok:#1f8a65;--ok-soft:#dff1e8;--bad:#cf2d56;--bad-soft:#fbe4ea;--warn:#9a6400;--warn-soft:#f8efd9;
+  --ed:#ffffff;--ed-gut:#f3f2ed;--ed-ln:#a8a59b;--tk-type:#e2661a;--tk-kw:#33997e;--tk-fn:#006699;--tk-var:#d94a7a;--tk-str:#5f7a50;--tk-com:#7b796f;--tk-num:#26251e;
+  --con:#26251e;--con-ink:#ecebe4;
+  --t-fun:#dfa88f;--t-ret:#e3c46a;--t-est:#9fbbe0;--t-fic:#9fc9a2;--t-poo:#c08532;--t-bus:#b9b5a8;--t-vec:#e9b8a6;
+  --f-d:"Geist",system-ui,"Helvetica Neue",Arial,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141310;--bg2:#181713;--card:#1d1c18;--ink:#ecebe4;--body:#c2bfb4;--muted:#9a978b;--line:#2d2b25;--line2:#24231e;--line3:#3d3b33;
+  --acc:#ff6a24;--acc2:#ff864d;--on-acc:#160a03;--acc-soft:#3a1e10;
+  --ok:#57c79a;--ok-soft:#153024;--bad:#ff7a96;--bad-soft:#3a1720;--warn:#e8b24c;--warn-soft:#33270f;
+  --ed:#1a1915;--ed-gut:#211f1b;--ed-ln:#6b685e;--tk-type:#ff9a52;--tk-kw:#5ec7a7;--tk-fn:#5fb0e8;--tk-var:#f286ad;--tk-str:#a8c48d;--tk-com:#8f8c80;--tk-num:#ecebe4;
+  --con:#0d0c0a;--con-ink:#ecebe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-d);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--acc)}
+code,kbd{font-family:var(--f-m);font-size:.88em}
+p code,li code,td code,.box code,.q-stem code,.f-nota code{background:var(--line2);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;margin-top:1.6em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;padding-block:2px}
+.brand .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 .78rem var(--f-m)}
+.brand span.sub{color:var(--muted);font-weight:400}
+.sync{margin-left:auto;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--line3)}
+.sync.on i{background:var(--ok)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin-top:4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;position:relative;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;padding:10px 12px 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:8px 8px 0 0;transition:color .15s,background-color .15s}
+nav.tabs a:hover{color:var(--ink);background:var(--line2)}
+nav.tabs a[aria-current="page"]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--card)}
+nav.tabs a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;background:var(--acc);border-radius:2px}
+nav.tabs .n{font:500 .7rem var(--f-m);background:var(--bad);color:var(--card);border-radius:999px;padding:0 6px}
+nav.tabs .n:empty{display:none}
+main{padding-block:28px 72px}
+section.view{display:none}
+section.view.on{display:block}
+/* botones */
+button,.btn{font:500 .94rem var(--f-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line3);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,background-color .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:active,.btn:active{transform:translateY(1px)}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+button.pri:hover,.btn.pri:hover{background:var(--acc2);border-color:var(--acc2)}
+button.chip{min-height:36px;padding:6px 12px;border-radius:999px;font-size:.86rem}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.lbl{font-size:.82rem;color:var(--muted);font-weight:500}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.ttag{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--tc) 30%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 70%,var(--card));border-radius:999px;padding:2px 10px}
+.ttag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.t-fun{--tc:var(--t-fun)}.t-ret{--tc:var(--t-ret)}.t-est{--tc:var(--t-est)}.t-fic{--tc:var(--t-fic)}.t-poo{--tc:var(--t-poo)}.t-bus{--tc:var(--t-bus)}.t-vec{--tc:var(--t-vec)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px;align-items:stretch}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.035em;line-height:1.04;margin:6px 0 14px}
+.hero .lead{color:var(--body);font-size:1.05rem;max-width:44ch;margin:0 0 22px}
+.count{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.count .big{font-size:clamp(4rem,10vw,6.2rem);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.count .when{color:var(--body)}
+.count .when b{display:block;color:var(--ink);font-weight:500}
+.date-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--muted)}
+input[type=date]{font:500 16px var(--f-m);color:var(--ink);background:var(--card);border:1px solid var(--line3);border-radius:8px;padding:6px 8px;min-height:40px}
+/* ventana del PDE */
+.pde{background:var(--ed);border:1px solid var(--line3);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.pde-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#26251e;color:#f7f7f4}
+.pde-bar .cb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;border:1.5px solid #807d72}
+.pde-bar .cb.run{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pde-bar .ttl{font:500 .85rem var(--f-m);opacity:.85;margin-left:4px}
+.pde-bar .ver{margin-left:auto;font:400 .75rem var(--f-m);opacity:.6}
+.pde-tabs{display:flex;gap:2px;padding:0 12px;background:var(--ed-gut);border-bottom:1px solid var(--line)}
+.pde-tabs span{font:500 .8rem var(--f-m);padding:8px 12px;color:var(--muted)}
+.pde-tabs span.on{color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom-color:var(--ed);border-radius:8px 8px 0 0;margin-bottom:-1px}
+.pde-body{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.pde-body .code{order:2;border:0;border-top:1px solid var(--line);border-radius:0;max-height:210px;overflow:auto;font-size:.76rem}
+.pde-cv{order:1;display:grid;place-items:center;background:var(--bg2);padding:14px;position:relative;min-height:200px}
+.pde-cv canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.pde-cv .still{position:absolute;inset:14px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+/* editor de código */
+.ed{margin:16px 0;background:var(--ed);border:1px solid var(--line3);border-radius:var(--r);overflow:hidden}
+.ed-h{background:var(--ed-gut);border-bottom:1px solid var(--line);padding:0 10px;display:flex}
+.ed-tab{font:500 .78rem var(--f-m);color:var(--ink);background:var(--ed);border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;padding:6px 11px;margin-top:6px;margin-bottom:-1px}
+pre.code{margin:0;padding:12px 0;overflow-x:auto;font:400 .82rem/1.6 var(--f-m);color:var(--tk-num);background:var(--ed);counter-reset:ln}
+pre.code code{font-size:inherit;display:block;min-width:max-content}
+pre.code .l{display:block;padding:0 16px 0 0;white-space:pre}
+pre.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;padding-right:1em;margin-right:4px;text-align:right;color:var(--ed-ln);background:var(--ed-gut);user-select:none}
+.tk-type{color:var(--tk-type)}.tk-kw{color:var(--tk-kw)}.tk-fn{color:var(--tk-fn)}.tk-var{color:var(--tk-var)}.tk-str{color:var(--tk-str)}.tk-com{color:var(--tk-com);font-style:italic}
+.ed .run-btn{margin:0 12px 12px;min-height:40px;padding:8px 14px;background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ed-out{border-top:1px solid var(--line);background:var(--con);color:var(--con-ink);padding:8px 14px 10px}
+.ed-out span{font:500 .72rem var(--f-m);opacity:.6;display:block;margin-bottom:2px}
+.ed-out pre{margin:0;font:400 .82rem/1.5 var(--f-m);white-space:pre-wrap}
+.stage{border-top:1px solid var(--line);background:var(--bg2);padding:14px}
+.stage canvas{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px var(--line);touch-action:manipulation}
+.stage .console{margin:10px 0 0;background:var(--con);color:var(--con-ink);border-radius:8px;padding:8px 12px;font:400 .8rem/1.5 var(--f-m);min-height:2.4em;white-space:pre-wrap}
+.stage .console:empty::before{content:"Consola (vacía)";opacity:.5}
+.stage .note{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.stage .files{display:grid;gap:6px;margin-bottom:10px}
+.stage textarea{font:400 .82rem/1.5 var(--f-m);width:100%;min-height:120px;resize:vertical;border:1px solid var(--line3);border-radius:8px;padding:8px 10px;background:var(--ed);color:var(--ink);tab-size:12}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}
+.two>.ed{margin:12px 0}
+/* cajas */
+.box{border-radius:10px;padding:12px 16px;margin:14px 0}
+.box>b:first-child{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+.box p{margin:.3em 0}
+.box.easy{background:var(--acc-soft)}
+.box.easy>b:first-child{color:var(--acc2)}
+.box.warn{background:var(--warn-soft)}
+.box.warn>b:first-child{color:var(--warn)}
+.box.tip{background:var(--card);border:1px dashed var(--line3)}
+/* tablas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+td.hit{background:var(--acc-soft);font-weight:600}
+/* apuntes */
+.notes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:130px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--body);font-size:.92rem;padding:7px 10px;border-radius:8px}
+.toc a:hover{background:var(--line2);color:var(--ink)}
+.toc a.cur{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.toc a i{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+article.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px clamp(16px,4vw,44px) 36px}
+section.ap{padding-block:26px 30px;border-bottom:1px solid var(--line)}
+section.ap:last-child{border-bottom:0}
+section.ap>h2{margin:12px 0 6px}
+section.ap p,section.ap li{max-width:72ch;color:var(--body)}
+section.ap b{color:var(--ink);font-weight:600}
+.src{font-size:.82rem;color:var(--muted);margin-top:22px}
+.anat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.anat code{display:block;font-size:1rem;overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+.anat .a1{color:var(--tk-type);border-bottom:2px solid var(--tk-type)}.anat .a2{border-bottom:2px solid var(--ink)}.anat .a3{color:var(--tk-fn);border-bottom:2px solid var(--tk-fn)}.anat .a4{color:var(--muted);border-bottom:2px dashed var(--line3)}
+.anat ol{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.steps4{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.steps4 li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.steps4 li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 .78rem var(--f-m);margin-bottom:6px}
+figure.states{margin:16px 0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
+figure.states svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.st-box{fill:var(--card);stroke:var(--line3)}.st-sq{fill:#e5483a}.st-ci{fill:#3f74d9}.st-t{font:500 22px var(--f-m);fill:var(--ink)}
+.st-ar{fill:none;stroke:currentColor;stroke-width:1.6}.st-l{font:400 13px var(--f-d);fill:var(--body);text-anchor:middle}
+figure.minrun{margin:16px 0}
+figure.minrun figcaption{font-size:.84rem;color:var(--muted)}
+/* formulario */
+.f-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.f-tools input{font:400 16px var(--f-d);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);color:var(--ink);width:min(100%,320px)}
+.f-grid{columns:3 330px;column-gap:16px}
+.f-card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;overflow:hidden}
+.f-card h3{font-size:1rem;font-weight:500;margin:0;padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.f-card pre.code{font-size:.76rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.f-nota{font-size:.84rem;color:var(--body);padding:8px 14px 12px;margin:0}
+/* test */
+.quiz{max-width:820px;margin:0 auto}
+.qbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.progress span{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,28px)}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.84rem;color:var(--muted)}
+.q-stem{font-size:clamp(1.12rem,2.3vw,1.32rem);letter-spacing:-.01em;line-height:1.35;margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts button{justify-content:flex-start;text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:12px 14px;line-height:1.45}
+.opts button .k{font:500 .82rem var(--f-m);color:var(--muted);padding-top:2px}
+.opts button .tx{white-space:pre-wrap}
+.opts button .tx.mono{font:400 .86rem/1.5 var(--f-m)}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opts button:disabled{opacity:1;cursor:default}
+.expl{margin-top:14px;border-top:1px dashed var(--line3);padding-top:12px;color:var(--body)}
+.expl .v{font-weight:600}
+.expl .v.ok{color:var(--ok)}.expl .v.ko{color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.keyhint{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (hover:none){.keyhint{display:none}}
+.stats{margin-top:22px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,160px) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);font-size:.92rem}
+.stat:last-child{border-bottom:0}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--tc,var(--acc))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.confirm.on{display:flex}
+/* calendario */
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.day.past{opacity:.6}
+.day.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.exam .dd{color:var(--bg)}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .dd{font-size:1.5rem;letter-spacing:-.03em;line-height:1}
+.day .dw{font-size:.82rem;color:var(--muted)}
+.day.exam .dw{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.day h4{margin:0;font-size:.98rem;font-weight:500}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.task input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.task a{color:inherit}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.dates{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:16px}
+.drow{display:grid;grid-template-columns:minmax(118px,max-content) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line2);align-items:baseline}
+.drow:last-child{border-bottom:0}
+.drow .dt{font:500 1.02rem var(--f-d);letter-spacing:-.01em;white-space:nowrap}
+.drow .dt small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.drow p{margin:0;color:var(--body);font-size:.94rem}
+.drow.key{background:var(--acc-soft)}
+.pill{display:inline-block;font-size:.74rem;font-weight:500;border-radius:999px;padding:1px 8px;border:1px solid var(--line3);color:var(--muted);margin-left:6px;vertical-align:middle}
+/* exámenes */
+.sim-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.sim-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;text-align:left;align-items:stretch;min-height:0;font-weight:400}
+.sim-card:hover{border-color:var(--ink)}
+.sim-card h3{margin:0;font-size:1.12rem}
+.sim-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--body)}
+.sim-head{position:sticky;top:118px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin:10px 0 16px}
+.timer{font:500 1.3rem var(--f-m);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px clamp(16px,3vw,26px);margin-bottom:16px}
+.ex h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ex .pts{font:500 .86rem var(--f-m);color:var(--muted)}
+.ex p,.ex li{color:var(--body);max-width:76ch}
+.ex textarea.ans{width:100%;min-height:220px;font:400 .86rem/1.55 var(--f-m);border:1px solid var(--line3);border-radius:10px;padding:10px 12px;background:var(--ed);color:var(--ink);resize:vertical;tab-size:2}
+.sol{border-top:1px dashed var(--line3);margin-top:14px;padding-top:6px}
+.crit{display:grid;gap:6px;margin:10px 0}
+.crit label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--body);cursor:pointer}
+.crit input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.crit .p{margin-left:auto;font:500 .82rem var(--f-m);color:var(--muted);white-space:nowrap}
+.score{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.score .big{font-size:2.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding-block:22px 32px;font-size:.84rem;color:var(--muted)}
+footer ul{margin:6px 0;padding-left:18px}
+/* chat con Claude */
+figure.ed{position:relative}
+.ask-code,.ask-inline,.ask-row{display:none}
+body.chat-on .ask-code,body.chat-on .ask-inline{display:inline-flex}
+body.chat-on .ask-row{display:flex}
+.ask-code{position:absolute;top:5px;right:8px;z-index:2;min-height:30px;padding:3px 10px;gap:5px;font-size:.78rem;border-radius:999px;background:var(--card);color:var(--body)}
+.ask-code:hover{color:var(--ink)}
+.ask-inline{min-height:38px;padding:6px 13px;gap:7px;font-size:.86rem;border-radius:999px;color:var(--acc2);background:var(--card);border-color:color-mix(in srgb,var(--acc) 45%,var(--line3))}
+.ask-inline:hover{border-color:var(--acc)}
+.ask-row{flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ask-card{margin:0 14px 12px}
+.ask-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;min-height:48px;padding:12px 18px;border-radius:999px;background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 0 0 4px var(--bg)}
+.ask-fab:hover{background:var(--acc2);border-color:var(--acc2)}
+.ask-fab[hidden]{display:none}
+.chat{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line3);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0}
+.chat[hidden]{display:none}
+.chat-h{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}
+.chat-h .tt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.chat-h .tt b{font-weight:500;letter-spacing:-.01em}
+.chat-h .tt span{font-size:.8rem;color:var(--muted)}
+.chat-h .chip{min-height:36px}
+.chat-h .x{min-width:44px;padding:0;font-size:1.35rem;line-height:1}
+.chat-ctx{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 18px;min-height:44px;font-size:.82rem;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--line)}
+.chat-ctx b{flex:1;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-ctx .chip{min-height:30px;padding:2px 10px;font-size:.78rem}
+.chat-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.chat-empty{color:var(--body);font-size:.92rem}
+.chat-empty p{margin:0 0 8px}
+.chat-empty b{color:var(--ink);font-weight:500}
+.msg-ctx{align-self:flex-end;font-size:.74rem;color:var(--muted);margin-bottom:-8px;max-width:88%;text-align:right}
+.msg.u{align-self:flex-end;max-width:88%;background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px;padding:8px 12px}
+.msg.u p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{color:var(--ink);font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
+.msg.a>p{margin:0 0 .6em}
+.msg.a ul,.msg.a ol{margin:0 0 .6em;padding-left:20px}
+.msg.a li{margin:.15em 0}
+.msg.a .mh{font-weight:600;margin:.8em 0 .3em}
+.msg.a figure.ed{margin:8px 0}
+.msg.a pre.code{font-size:.75rem}
+.msg.a code{background:var(--line2);border-radius:5px;padding:1px 4px}
+.msg.a pre.code code{background:none;padding:0}
+.msg.a .tbl{margin:8px 0}
+.msg-note{font-size:.84rem;color:var(--warn);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:.2em 0 0}
+.thinking{color:var(--muted);margin:0}
+.thinking span{animation:blink 1.2s infinite both}.thinking span:nth-child(2){animation-delay:.2s}.thinking span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.chat-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
+.chat-sug:empty{display:none}
+.chat-sug button{min-height:34px;padding:5px 11px;font-size:.82rem;font-weight:400;border-radius:999px;text-align:left}
+.chat-f{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 6px 18px;border-top:1px solid var(--line)}
+.chat-f textarea{flex:1;font:400 16px/1.4 var(--f-d);border:1px solid var(--line3);border-radius:12px;padding:10px 12px;background:var(--bg2);color:var(--ink);resize:none;min-height:44px;max-height:160px}
+.chat-f button[hidden]{display:none}
+.chat-note{font-size:.74rem;color:var(--muted);margin:0;padding:0 18px 10px}
+@media (min-width:1100px){body.chat-open{padding-right:420px}}
+@media (max-width:640px){.chat{border-left:0}.ask-fab span{display:inline}}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.pde{min-height:0}}
+@media (max-width:860px){.notes{grid-template-columns:1fr}.toc{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
+@media (max-width:640px){.brand span.sub{display:none}.sync span{display:none}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .stat{grid-template-columns:minmax(0,1fr) 70px max-content}.drow{grid-template-columns:1fr;gap:2px}.sim-head{top:112px}
+  table{font-size:13px}th,td{padding:7px 6px}.hero .row>.btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:root{--t-nf:#9fbbe0;--t-cer:#f0b37e;--t-pol:#b8cfa0;--t-comp:#c9c2e6;--t-prop:#e3c46a;--t-fases:#dfa88f;}
+.t-nf{--tc:var(--t-nf)}.t-cer{--tc:var(--t-cer)}.t-pol{--tc:var(--t-pol)}.t-comp{--tc:var(--t-comp)}.t-prop{--tc:var(--t-prop)}.t-fases{--tc:var(--t-fases)}
+.hero .pic{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;place-items:center;padding:18px;min-height:320px}
+.hero .pic svg{width:100%;height:auto;max-height:440px}
+.sum{display:grid;gap:16px}
+.sum article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px clamp(16px,3.5vw,36px) 24px;scroll-margin-top:130px}
+.sum article h2{margin:18px 0 6px}
+.sum article h3{margin-top:1.2em}
+.sum table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.94rem}
+.sum th,.sum td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.sum th{font-weight:500;color:var(--muted);font-size:.85rem}
+.tblw{overflow-x:auto}
+.fgrid{columns:3 320px;column-gap:16px}
+.fcard{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 16px;padding:14px 16px}
+.fcard h3{font-size:1rem;font-weight:500;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fcard .fx{overflow-x:auto;padding:4px 0}
+.fcard p{margin:.4em 0;color:var(--body);font-size:.92rem}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:14px}
+.prob h3{margin:0 0 6px;font-size:1.08rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prob ol.steps{padding-left:22px;margin:10px 0}
+.prob ol.steps li{margin:6px 0}
+.prob ol.steps li[hidden]{display:none}
+.prob .res{background:var(--ok-soft);border-radius:10px;padding:10px 14px;margin-top:8px}
+.mx{overflow-x:auto;max-width:100%}
+.exam{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+.exam h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exam .pts{font:500 .82rem var(--f-m);color:var(--muted)}
+.exam textarea{width:100%;min-height:120px;font:15px/1.5 var(--f-d);padding:10px 12px;border:1px solid var(--line3);border-radius:10px;background:var(--bg2);color:var(--ink);margin-top:8px}
+.exam details{margin-top:10px}
+.exam .solx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:10px}
+.crit label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.crit input{width:18px;height:18px;margin-top:3px}
+.crit .p{font:500 .82rem var(--f-m);color:var(--muted)}
+.simh{position:sticky;top:112px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:14px}
+.simh .t{font:500 1.5rem var(--f-m);font-variant-numeric:tabular-nums}
+.simh .t.low{color:var(--bad)}
+.picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
+.pick{text-align:left;display:block;padding:18px 20px;border-radius:var(--r);min-height:0;background:var(--card)}
+.pick h3{margin:0 0 6px;font-size:1.1rem}
+.pick ul{margin:6px 0 8px;padding-left:18px;color:var(--body);font-weight:400}
+.pill{font:500 .75rem var(--f-m);background:var(--acc-soft);color:var(--acc2);border-radius:999px;padding:2px 8px;margin-left:8px}
+.plan2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.dayc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.dayc.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.dayc.exam{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayc .dh{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.dayc.exam .dh{color:inherit;opacity:.75}
+.dayc h4{margin:8px 0 4px;font-weight:500;font-size:.95rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.task{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:3px 0}
+.task input{margin-top:4px}
+.task.done a{text-decoration:line-through;color:var(--muted)}
+.drows{display:grid;gap:0;border-top:1px solid var(--line)}
+.drow2{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drow2.key{background:var(--acc-soft);padding-inline:10px;border-radius:8px}
+.drow2 small{display:block;color:var(--muted)}
+.qwrap{max-width:820px;margin:0 auto}
+.def,.tip,.warn-box{border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--acc-soft)}
+.tip{background:var(--card);border:1px dashed var(--line3)}.warn-box{background:var(--warn-soft)}
+.blocktag{display:none}.src{font-size:.82rem;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips span{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 8px}.chips span b{font-family:var(--f-m);color:var(--acc);margin-right:4px}.pill.yes{background:var(--ok-soft);border-color:transparent;color:var(--ok)}.pill.mid{background:var(--warn-soft);border-color:transparent;color:var(--warn)}.pill.no{background:transparent;border-style:dashed;color:var(--muted)}
+.ts{display:grid;gap:12px}.ts .q{padding:16px 18px}.ts .q-stem{font-size:1.05rem}
+.ts label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}
+.ts label.right{background:var(--ok-soft);border-color:var(--ok)}.ts label.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.lam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;scroll-margin-top:130px}
+.lam .ej{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.lam .ej svg{width:100%;height:auto;display:block}
+.lam ul{padding-left:20px}
+.lam h2{margin:4px 0 8px}
+.chk li{list-style:none;margin-left:-20px;display:flex;gap:8px}
+.chk li::before{content:"□";color:var(--acc)}
+.fab[hidden],[hidden]{display:none!important}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:999px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.chatp{position:fixed;right:18px;bottom:18px;z-index:41;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 100px));background:var(--card);border:1px solid var(--line3);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.chatp[hidden]{display:none}
+.chatp header{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chatp header b{flex:1}
+.chatp .log{flex:1;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;font-size:.94rem;line-height:1.5}
+.msg.u{background:var(--acc-soft);justify-self:end}
+.msg.a{background:var(--bg2);border:1px solid var(--line)}
+.msg .note{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.chatp form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatp textarea{flex:1;resize:none;font:16px/1.4 var(--f-d);padding:9px 10px;border-radius:10px;border:1px solid var(--line3);background:var(--bg2);color:var(--ink);min-height:44px;max-height:140px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.ctxl{font-size:.78rem;color:var(--muted);padding:6px 12px 0}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.lam{grid-template-columns:1fr}.drow2{grid-template-columns:1fr;gap:2px}.simh{top:104px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="mk" aria-hidden="true" id="mk"></span><span id="bn"></span> <span class="sub" id="bs"></span></div>
+    <div class="sync" id="sync"><i></i><span id="sync-t">Guardado en este navegador</span></div>
+    <nav class="tabs" aria-label="Secciones" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="muted">Cargando…</p>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<button type="button" class="fab" id="fab" hidden>Preguntar a Claude</button>
+<aside class="chatp" id="chat" hidden aria-label="Preguntas a Claude">
+  <header><b>Pregunta a Claude</b><button type="button" class="chip" id="c-new">Nueva</button><button type="button" class="chip" id="c-x" aria-label="Cerrar">×</button></header>
+  <div class="ctxl" id="c-ctx"></div>
+  <div class="log" id="c-log" aria-live="polite"></div>
+  <div class="sugs" id="c-sug"></div>
+  <form id="c-f"><textarea id="c-in" rows="1" placeholder="Escribe tu duda…" aria-label="Tu pregunta"></textarea><button type="submit" class="pri" id="c-send">Enviar</button></form>
+</aside>
+<script>const DATA = {"asig": {"title": "Materia · Examen de enero", "key": "mat-final-v1", "mk": "Ma", "nombre": "Materia", "sub": "Parcial 2 · GEDI 1.º", "eyebrow": "Bloque IV y repaso", "search": "Página de estudio para el examen de enero de Materia: aleaciones no férreas, cerámicas, vidrio, polímeros, compuestos y propiedades mecánicas, con repaso de diagramas de fases. Resumen, formulario, problemas resueltos, test y simulacros.", "h1": "Examen de enero de Materia", "lead": "Aleaciones no férreas, cerámicas y vidrio, polímeros, compuestos y propiedades, más un repaso de diagramas de fases y aceros por si recuperas el parcial 1. Resumen, formulario, 7 problemas resueltos, 38 preguntas y dos simulacros.", "examDate": "2027-01-12", "examLbl": "el examen", "examH": "Parcial 2 (25 %)", "dateNote": "Fecha sin confirmar: Materia no publica el día del parcial 2. Pon la fecha real cuando la sepas.", "entraNota": "Materia no tiene «final»: el examen de enero es el Parcial 2 (25 %). Según el correo de la profesora entran las aleaciones no férreas; el resto del alcance es una suposición.", "formato": "\u003cp style=\"margin:6px 0 0\">Como el parcial 1: teoría y problemas de los hechos en clase o en el taller. Los simulacros tienen 4 ejercicios y 10 puntos.\u003c/p>\u003cp class=\"small muted\" style=\"margin:8px 0 0\">Confirma el alcance exacto con la profesora.\u003c/p>", "evaluacion": "\u003cdiv class=\"grid g3\" style=\"margin-top:10px;gap:10px 24px\">\u003cp style=\"margin:0\">\u003cb>Parcial 2: 25 %\u003c/b>, recuperable. El parcial 1 (25 %) también.\u003c/p>\u003cp style=\"margin:0\">\u003cb>Mínimo un 4\u003c/b> de media en los exámenes.\u003c/p>\u003cp style=\"margin:0\">Retos: 20 % + 10 % + 15 %; participación 5 %.\u003c/p>\u003c/div>", "planNota": "Un bloque al día hasta la víspera. Cambia la fecha en Inicio cuando la sepas.", "simNota": "Dos simulacros de 4 ejercicios (teoría y problemas) y 90 minutos orientativos.", "hero": "\u003csvg viewBox=\"0 0 420 320\" fill=\"none\" font-family=\"JetBrains Mono,monospace\" font-size=\"11\">\n\u003cpath d=\"M60 20V270H400\" stroke=\"#26251e\" stroke-width=\"1.5\"/>\n\u003cpath d=\"M60 70Q230 70 400 180Q230 250 60 70Z\" fill=\"#9fbbe0\" fill-opacity=\".35\"/>\n\u003cpath d=\"M60 70Q230 70 400 180\" stroke=\"#26251e\" stroke-width=\"2\"/>\u003cpath d=\"M60 70Q230 250 400 180\" stroke=\"#26251e\" stroke-width=\"2\"/>\n\u003cpath d=\"M118 112H262\" stroke=\"#f54e00\" stroke-width=\"2\"/>\n\u003ccircle cx=\"118\" cy=\"112\" r=\"5\" fill=\"#26251e\"/>\u003ccircle cx=\"262\" cy=\"112\" r=\"5\" fill=\"#26251e\"/>\u003ccircle cx=\"170\" cy=\"112\" r=\"6\" fill=\"#f54e00\"/>\n\u003cpath d=\"M170 112V270\" stroke=\"#f54e00\" stroke-dasharray=\"4 4\"/>\n\u003cpath d=\"M118 92H168M172 92H262\" stroke=\"#807d72\"/>\u003ctext x=\"128\" y=\"86\" fill=\"#807d72\">S\u003c/text>\u003ctext x=\"206\" y=\"86\" fill=\"#807d72\">R\u003c/text>\n\u003ctext x=\"70\" y=\"40\" fill=\"#26251e\">Líquido\u003c/text>\u003ctext x=\"300\" y=\"250\" fill=\"#26251e\">α (sólido)\u003c/text>\u003ctext x=\"214\" y=\"140\" fill=\"#26251e\">L + α\u003c/text>\n\u003ctext x=\"96\" y=\"132\" fill=\"#26251e\">C_L\u003c/text>\u003ctext x=\"252\" y=\"132\" fill=\"#26251e\">C_α\u003c/text>\u003ctext x=\"160\" y=\"290\" fill=\"#f54e00\">C₀\u003c/text>\n\u003ctext x=\"20\" y=\"30\" fill=\"#807d72\">T\u003c/text>\u003ctext x=\"370\" y=\"292\" fill=\"#807d72\">% Ni\u003c/text>\n\u003crect x=\"250\" y=\"20\" width=\"158\" height=\"44\" rx=\"8\" fill=\"#fff\" stroke=\"#e6e5e0\"/>\n\u003ctext x=\"260\" y=\"38\" fill=\"#26251e\">W_L = R / (S + R)\u003c/text>\u003ctext x=\"260\" y=\"54\" fill=\"#807d72\">regla de la palanca\u003c/text>\n\u003c/svg>", "sugs": ["¿Qué entra seguro?", "Explícamelo más fácil", "Hazme 3 preguntas"], "rules": "Eres el tutor de Materia (ciencia de materiales, 1.º del Grado en Ingeniería de Diseño Industrial, Elisava) de un estudiante que prepara el examen parcial 2 de enero. Entran aleaciones no férreas (Al y sus series, Ti, Cu, latón, bronce, Ni, Mg), y probablemente cerámicas, vidrio, polímeros, compuestos y propiedades mecánicas; el parcial 1 trató estructura atómica, cristalina, diagramas de fases, tratamientos térmicos y aleaciones férreas.", "fuentes": ["Página «Materia GEDI» y «Parcial 1 Materia» (alcance y correo de la profesora sobre el parcial 2).", "Conocimiento general de ciencia de materiales para cerámicas, polímeros y compuestos: contrástalo con los apuntes de clase.", "Los cálculos de los problemas se han comprobado con Python."]}, "temas": [{"id": "nf", "n": "Aleaciones no férreas", "c": "#9fbbe0"}, {"id": "cer", "n": "Cerámicas y vidrio", "c": "#f0b37e"}, {"id": "pol", "n": "Polímeros", "c": "#b8cfa0"}, {"id": "comp", "n": "Compuestos", "c": "#c9c2e6"}, {"id": "prop", "n": "Propiedades y selección", "c": "#e3c46a"}, {"id": "fases", "n": "Repaso: fases y aceros", "c": "#dfa88f"}], "resumen": [{"id": "r-nf", "t": "nf", "titulo": "Aleaciones no férreas", "html": "\n\u003cp>La segunda mitad del AULA_7 (la profesora la dejó para el parcial 2). Para cada metal: densidad, por qué se usa y sus aleaciones.\u003c/p>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>Metal\u003c/th>\u003cth>Densidad\u003c/th>\u003cth>Lo que lo hace útil\u003c/th>\u003cth>Aleaciones y usos\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Aluminio\u003c/b> (FCC)\u003c/td>\u003ctd>2,7 g/cm³\u003c/td>\u003ctd>ligero, buen conductor, resiste la corrosión por su capa de Al₂O₃ (se refuerza anodizando), fácil de extruir y reciclar\u003c/td>\u003ctd>Series de forja: 1xxx puro, 2xxx Cu (duraluminio), 3xxx Mn, 4xxx Si, 5xxx Mg (naval), 6xxx Mg + Si (perfiles, 6061/6063), 7xxx Zn (7075, aeronáutica)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Titanio\u003c/b> (HCP)\u003c/td>\u003ctd>4,5 g/cm³\u003c/td>\u003ctd>muy alta resistencia específica, resiste la corrosión, biocompatible; caro y difícil de mecanizar\u003c/td>\u003ctd>Ti-6Al-4V: implantes, aeronáutica, bicis, relojes\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Cobre\u003c/b> (FCC)\u003c/td>\u003ctd>8,9 g/cm³\u003c/td>\u003ctd>el mejor conductor eléctrico y térmico de uso común, dúctil; se cubre de pátina verde\u003c/td>\u003ctd>\u003cb>Latón\u003c/b> = Cu + Zn (grifería, instrumentos). \u003cb>Bronce\u003c/b> = Cu + Sn (campanas, esculturas, cojinetes). Cuproníquel = Cu + Ni (monedas)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Níquel\u003c/b> (FCC)\u003c/td>\u003ctd>8,9 g/cm³\u003c/td>\u003ctd>resiste la corrosión y las temperaturas altas\u003c/td>\u003ctd>Superaleaciones (Inconel: turbinas), Monel (Ni-Cu), y es el que hace austenítico al inoxidable 18/8\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Magnesio\u003c/b> (HCP)\u003c/td>\u003ctd>1,74 g/cm³\u003c/td>\u003ctd>el metal estructural más ligero; poco dúctil en frío y las virutas arden\u003c/td>\u003ctd>AZ91 (Al + Zn): carcasas de portátiles, llantas, piezas de coche\u003c/td>\u003c/tr>\n\u003c/table>\u003c/div>\n\u003ch3>Endurecimiento por precipitación (series 2xxx, 6xxx y 7xxx)\u003c/h3>\n\u003col>\u003cli>\u003cb>Solubilización\u003c/b>: calentar hasta que todo el soluto se disuelve en una sola fase.\u003c/li>\u003cli>\u003cb>Temple\u003c/b>: enfriar rápido; queda una solución sobresaturada.\u003c/li>\u003cli>\u003cb>Envejecimiento\u003c/b> (natural o artificial, a temperatura moderada): precipitan partículas finas que frenan las dislocaciones. Si te pasas (sobreenvejecimiento), las partículas crecen y la dureza baja.\u003c/li>\u003c/ol>\n\u003cdiv class=\"box warn\">\u003cb>Para no confundir\u003c/b>\u003cp>\u003cb>Latón\u003c/b> lleva zinc; \u003cb>bronce\u003c/b> lleva estaño. Las series 1xxx, 3xxx y 5xxx no se endurecen por tratamiento térmico: solo por deformación en frío.\u003c/p>\u003c/div>"}, {"id": "r-cer", "t": "cer", "titulo": "Cerámicas y vidrio", "html": "\n\u003cp>Compuestos de metal y no metal con enlace \u003cb>iónico y covalente\u003c/b>: los electrones no están libres. De ahí todas sus propiedades:\u003c/p>\n\u003cul>\u003cli>Duras, rígidas y refractarias (aguantan temperaturas muy altas); aislantes eléctricos y térmicos; muy estables químicamente.\u003c/li>\n\u003cli>\u003cb>Frágiles\u003c/b>: no hay deformación plástica, una grieta crece sin freno. Resisten mucho más a \u003cb>compresión\u003c/b> que a tracción.\u003c/li>\u003c/ul>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>Tradicionales (arcilla)\u003c/th>\u003cth>Técnicas\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>Loza, gres, porcelana, ladrillo, refractarios\u003c/td>\u003ctd>Alúmina Al₂O₃, circona ZrO₂ (cuchillos, implantes), carburo de silicio SiC, nitruro de silicio Si₃N₄\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>\u003cb>Proceso\u003c/b>: polvo + agua o aglomerante → conformado (torno, colada en molde de escayola, prensado, extrusión) → secado → \u003cb>cocción o sinterizado\u003c/b> (las partículas se sueldan sin fundirse; la pieza encoge).\u003c/p>\n\u003ch3>Vidrio\u003c/h3>\n\u003cp>Cerámica \u003cb>amorfa\u003c/b> (sin orden cristalino): no tiene punto de fusión fijo, se ablanda poco a poco (temperatura de transición vítrea). El común es sílice SiO₂ + Na₂O (baja la temperatura de trabajo) + CaO (lo estabiliza). \u003cb>Templado\u003c/b>: se enfría rápido la superficie, que queda a compresión; al romper se hace añicos pequeños. \u003cb>Laminado\u003c/b>: dos vidrios con una lámina de PVB; si se rompe, no se suelta.\u003c/p>\n"}, {"id": "r-pol", "t": "pol", "titulo": "Polímeros", "html": "\n\u003cp>Cadenas largas de \u003cb>monómeros\u003c/b> unidos por enlace covalente; entre cadenas, fuerzas débiles (Van der Waals, puentes de hidrógeno). Polimerización por \u003cb>adición\u003c/b> (PE, PP, PVC, PS) o por \u003cb>condensación\u003c/b> (PET, nylon; suelta una molécula pequeña, como agua).\u003c/p>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>\u003c/th>\u003cth>Estructura\u003c/th>\u003cth>Con calor\u003c/th>\u003cth>Ejemplos\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Termoplásticos\u003c/b>\u003c/td>\u003ctd>cadenas lineales o ramificadas, sin enlaces entre ellas\u003c/td>\u003ctd>se ablandan y funden: se reciclan y se inyectan\u003c/td>\u003ctd>PE, PP, PVC, PS, PET, PMMA, PC, ABS, PA (nylon)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Termoestables\u003c/b>\u003c/td>\u003ctd>red muy entrecruzada\u003c/td>\u003ctd>no funden: se queman. No se reciclan fundiéndolos\u003c/td>\u003ctd>epoxi, poliéster insaturado, fenólicas (baquelita), melamina\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>Elastómeros\u003c/b>\u003c/td>\u003ctd>pocas uniones entre cadenas\u003c/td>\u003ctd>elásticos a temperatura ambiente (por encima de su Tg)\u003c/td>\u003ctd>caucho natural (vulcanizado con azufre), silicona, neopreno, EPDM\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cul>\u003cli>\u003cb>Tg\u003c/b> (transición vítrea): por debajo, el polímero es rígido y frágil; por encima, blando o gomoso.\u003c/li>\n\u003cli>\u003cb>Amorfos\u003c/b> (PS, PMMA, PC: transparentes) y \u003cb>semicristalinos\u003c/b> (PE, PP, PET, PA: más resistentes químicamente, translúcidos).\u003c/li>\n\u003cli>Aditivos: plastificantes (PVC flexible), cargas, estabilizantes UV, pigmentos, retardantes de llama.\u003c/li>\u003c/ul>\n\u003ch3>Códigos de reciclaje e identificación\u003c/h3>\n\u003cdiv class=\"tblw\">\u003ctable>\u003ctr>\u003cth>Código\u003c/th>\u003cth>1\u003c/th>\u003cth>2\u003c/th>\u003cth>3\u003c/th>\u003cth>4\u003c/th>\u003cth>5\u003c/th>\u003cth>6\u003c/th>\u003cth>7\u003c/th>\u003c/tr>\n\u003ctr>\u003ctd>\u003c/td>\u003ctd>PET\u003c/td>\u003ctd>HDPE\u003c/td>\u003ctd>PVC\u003c/td>\u003ctd>LDPE\u003c/td>\u003ctd>PP\u003c/td>\u003ctd>PS\u003c/td>\u003ctd>otros (PC, PLA, ABS…)\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cul>\u003cli>\u003cb>Densidad\u003c/b>: PE y PP flotan en agua (menos de 1 g/cm³); PET, PVC y PS se hunden.\u003c/li>\n\u003cli>\u003cb>Llama\u003c/b>: PE y PP arden con gotas y huelen a vela; PS hace humo negro con hollín y olor dulce; PVC se apaga solo, humo acre y llama verde con un hilo de cobre (prueba de Beilstein, por el cloro).\u003c/li>\u003c/ul>\n\u003cdiv class=\"box easy\">\u003cb>Reto 3: microplásticos\u003c/b>\u003cp>Fragmentos de menos de 5 mm. Primarios (fabricados así: microesferas, pellets) y secundarios (de romperse piezas grandes por la luz UV, el roce o el lavado de tejidos sintéticos).\u003c/p>\u003c/div>"}, {"id": "r-comp", "t": "comp", "titulo": "Materiales compuestos", "html": "\n\u003cp>Dos o más materiales que no se mezclan a nivel atómico: una \u003cb>matriz\u003c/b> (une, protege y reparte la carga) y un \u003cb>refuerzo\u003c/b> (aporta rigidez y resistencia).\u003c/p>\n\u003cul>\u003cli>Por el refuerzo: de \u003cb>partículas\u003c/b> (hormigón, metal duro WC-Co), de \u003cb>fibras\u003c/b> (vidrio, carbono, aramida-Kevlar, naturales como lino) y \u003cb>estructurales\u003c/b> (laminados y paneles sándwich: dos pieles rígidas + núcleo ligero de nido de abeja o espuma).\u003c/li>\n\u003cli>Por la matriz: polimérica (la más común: GFRP, CFRP), metálica y cerámica.\u003c/li>\n\u003cli>Con fibras largas son \u003cb>anisótropos\u003c/b>: mucho más rígidos en la dirección de la fibra.\u003c/li>\u003c/ul>\n\u003ch3>Regla de las mezclas (fibras largas)\u003c/h3>\n\u003cp>Carga en la dirección de las fibras (isodeformación): \\[E_c=E_mV_m+E_fV_f\\]\nCarga perpendicular (isoesfuerzo): \\[\\frac1{E_c}=\\frac{V_m}{E_m}+\\frac{V_f}{E_f}\\]\nLa densidad siempre sigue la mezcla simple: \\(\\rho_c=\\rho_mV_m+\\rho_fV_f\\).\u003c/p>\n\u003cdiv class=\"box warn\">\u003cb>Fíjate\u003c/b>\u003cp>\\(V_m+V_f=1\\). En perpendicular el módulo queda cerca del de la matriz: es la dirección débil.\u003c/p>\u003c/div>"}, {"id": "r-prop", "t": "prop", "titulo": "Propiedades mecánicas y selección de materiales", "html": "\n\u003cp>\u003cb>Ensayo de tracción\u003c/b>: \\(\\sigma=F/A_0\\) (MPa = N/mm²), \\(\\varepsilon=\\Delta L/L_0\\). En la zona elástica \\(\\sigma=E\\varepsilon\\) (ley de Hooke).\u003c/p>\n\u003cul>\u003cli>\u003cb>E\u003c/b> (módulo de Young): rigidez. Acero ≈ 200 GPa, aluminio ≈ 70 GPa, polímeros 1–4 GPa.\u003c/li>\n\u003cli>\u003cb>Límite elástico\u003c/b> \\(\\sigma_y\\) (convenio del 0,2 %): a partir de ahí, deformación permanente.\u003c/li>\n\u003cli>\u003cb>Resistencia a tracción\u003c/b> (máximo de la curva) y \u003cb>alargamiento a rotura\u003c/b> (ductilidad).\u003c/li>\n\u003cli>\u003cb>Tenacidad\u003c/b>: energía hasta romper (área bajo la curva). \u003cb>Dureza\u003c/b>: Brinell, Vickers, Rockwell, Shore (polímeros).\u003c/li>\n\u003cli>\u003cb>Resistencia y rigidez específicas\u003c/b>: \\(\\sigma/\\rho\\) y \\(E/\\rho\\). Deciden en lo que se mueve o vuela.\u003c/li>\u003c/ul>\n\u003cp>\u003cb>Selección (Ashby)\u003c/b>: función → restricciones → objetivo → índice de material; en los mapas, los materiales de la misma familia se agrupan.\u003c/p>\n"}, {"id": "r-fases", "t": "fases", "titulo": "Repaso del parcial 1: diagramas de fases y aceros", "html": "\n\u003cp>Por si vas a recuperar el parcial 1 o salen problemas de diagramas.\u003c/p>\n\u003col>\u003cli>\u003cb>Fases\u003c/b>: mira en qué región cae el punto (T, composición).\u003c/li>\u003cli>\u003cb>Composición\u003c/b> de cada fase: horizontal (isoterma) hasta las líneas; se leen \\(C_L\\) y \\(C_\\alpha\\).\u003c/li>\n\u003cli>\u003cb>Proporción\u003c/b> (palanca): \\(W_L=\\frac{C_\\alpha-C_0}{C_\\alpha-C_L}\\), \\(W_\\alpha=\\frac{C_0-C_L}{C_\\alpha-C_L}\\). El brazo \u003cb>opuesto\u003c/b>.\u003c/li>\u003c/ol>\n\u003cp>Fe-C: 0,022 % (máx. C en ferrita), 0,76 % (eutectoide, 727 °C → perlita = ferrita + cementita), 2,14 % (límite acero/fundición), 4,3 % (eutéctico, 1147 °C → ledeburita), 6,7 % (cementita Fe₃C).\u003c/p>\n\u003cp>Tratamientos: lento → perlita; intermedio → bainita; temple → martensita (dura y frágil) → revenido. Recocido ablanda; normalizado afina el grano.\u003c/p>\n"}], "formulas": [{"t": "prop", "titulo": "Tensión y deformación", "html": "\\[\\sigma=\\frac{F}{A_0}\\]\\[\\varepsilon=\\frac{\\Delta L}{L_0}\\]", "nota": "1 MPa = 1 N/mm². Probeta redonda: \\(A_0=\\pi d^2/4\\)."}, {"t": "prop", "titulo": "Hooke", "html": "\\[\\sigma=E\\,\\varepsilon\\]", "nota": "Solo en la zona elástica."}, {"t": "prop", "titulo": "Específicas", "html": "\\[\\frac{\\sigma}{\\rho}\\]\\[\\frac{E}{\\rho}\\]", "nota": "Ligero y resistente: Ti, Al 7xxx, CFRP."}, {"t": "comp", "titulo": "Mezclas: paralelo", "html": "\\[E_c=E_mV_m+E_fV_f\\]", "nota": "Carga a lo largo de las fibras."}, {"t": "comp", "titulo": "Mezclas: perpendicular", "html": "\\[\\frac1{E_c}=\\frac{V_m}{E_m}+\\frac{V_f}{E_f}\\]", "nota": "Queda cerca de la matriz."}, {"t": "comp", "titulo": "Densidad de un compuesto", "html": "\\[\\rho_c=\\rho_mV_m+\\rho_fV_f\\]", "nota": "\\(V_m+V_f=1\\)."}, {"t": "fases", "titulo": "Regla de la palanca", "html": "\\[W_L=\\frac{C_\\alpha-C_0}{C_\\alpha-C_L}\\]\\[ W_\\alpha=\\frac{C_0-C_L}{C_\\alpha-C_L}\\]", "nota": "Brazo opuesto a la fase."}, {"t": "fases", "titulo": "Perlita en un hipoeutectoide", "html": "\\[W_{\\alpha,\\text{pro}}=\\frac{0{,}76-C_0}{0{,}76-0{,}022}\\]", "nota": "Lo que falta hasta 1 es perlita."}, {"t": "nf", "titulo": "Series del aluminio", "html": "\u003cp>1 puro · 2 Cu · 3 Mn · 4 Si · 5 Mg · 6 Mg+Si · 7 Zn\u003c/p>", "nota": "Tratables: 2, 6 y 7."}, {"t": "nf", "titulo": "Cobre", "html": "\u003cp>Latón = Cu + \u003cb>Zn\u003c/b> · Bronce = Cu + \u003cb>Sn\u003c/b>\u003c/p>", "nota": "Cuproníquel: Cu + Ni."}, {"t": "pol", "titulo": "Reciclaje", "html": "\u003cp>1 PET · 2 HDPE · 3 PVC · 4 LDPE · 5 PP · 6 PS · 7 otros\u003c/p>", "nota": "Flotan en agua: PE y PP."}, {"t": "pol", "titulo": "Familias", "html": "\u003cp>Termoplástico: funde · Termoestable: se quema · Elastómero: estira\u003c/p>", "nota": "Según el entrecruzamiento de cadenas."}], "problemas": [{"id": "p1", "t": "prop", "titulo": "Ensayo de tracción", "enunciado": "\u003cp>Una probeta de acero de 10 mm de diámetro y \\(L_0=50\\) mm soporta 31 400 N en zona elástica y se alarga 0,1 mm. Calcula la tensión, la deformación y E.\u003c/p>", "pasos": ["\\(A_0=\\pi\\cdot10^2/4=78{,}5\\ \\text{mm}^2\\).", "\\(\\sigma=31\\,400/78{,}5\\approx400\\ \\text{MPa}\\).", "\\(\\varepsilon=0{,}1/50=0{,}002\\).", "\\(E=\\sigma/\\varepsilon=400/0{,}002=200\\,000\\ \\text{MPa}\\)."], "resultado": "\\(\\sigma\\approx400\\) MPa, \\(\\varepsilon=0{,}002\\), \\(E=200\\) GPa: el valor típico del acero."}, {"id": "p2", "t": "comp", "titulo": "Regla de las mezclas", "enunciado": "\u003cp>Compuesto de epoxi (\\(E_m=3\\) GPa, \\(\\rho=1{,}2\\)) con un 60 % en volumen de fibra de vidrio (\\(E_f=72\\) GPa, \\(\\rho=2{,}5\\)). Halla E en paralelo y en perpendicular, y la densidad.\u003c/p>", "pasos": ["\\(V_f=0{,}6,\\;V_m=0{,}4\\).", "Paralelo: \\(E=0{,}4\\cdot3+0{,}6\\cdot72=1{,}2+43{,}2\\).", "Perpendicular: \\(1/E=0{,}4/3+0{,}6/72=0{,}1417\\).", "Densidad: \\(0{,}4\\cdot1{,}2+0{,}6\\cdot2{,}5\\)."], "resultado": "\\(E_\\parallel=44{,}4\\) GPa, \\(E_\\perp\\approx7{,}1\\) GPa, \\(\\rho=1{,}98\\ \\text{g/cm}^3\\). Seis veces más rígido a lo largo de la fibra."}, {"id": "p3", "t": "prop", "titulo": "Resistencia específica", "enunciado": "\u003cp>Compara la resistencia específica de Al 7075 (570 MPa; 2,81 g/cm³), Ti-6Al-4V (950 MPa; 4,43) y acero 1040 (620 MPa; 7,85).\u003c/p>", "pasos": ["\\(570/2{,}81\\approx203\\).", "\\(950/4{,}43\\approx214\\).", "\\(620/7{,}85\\approx79\\)."], "resultado": "Titanio (214) ≈ aluminio 7075 (203) muy por encima del acero (79), en MPa/(g/cm³) = kN·m/kg. Por eso se usan en aviones y bicicletas."}, {"id": "p4", "t": "fases", "titulo": "Palanca en el Cu-Ni", "enunciado": "\u003cp>Una aleación Cu-35 % Ni está a 1250 °C, donde la isoterma corta el líquido en \\(C_L=32\\) % Ni y el sólido en \\(C_\\alpha=43\\) % Ni. ¿Qué fases hay y en qué proporción?\u003c/p>", "pasos": ["Hay líquido y \\(\\alpha\\) (región bifásica).", "\\(W_L=(43-35)/(43-32)=8/11\\).", "\\(W_\\alpha=(35-32)/(43-32)=3/11\\)."], "resultado": "\\(W_L\\approx73\\) % de líquido con 32 % Ni y \\(W_\\alpha\\approx27\\) % de sólido con 43 % Ni."}, {"id": "p5", "t": "fases", "titulo": "Microconstituyentes de un acero", "enunciado": "\u003cp>Acero con 0,4 % C enfriado lentamente justo por debajo de 727 °C. Proporción de ferrita proeutectoide y de perlita; y de ferrita y cementita totales.\u003c/p>", "pasos": ["Ferrita proeutectoide: \\((0{,}76-0{,}4)/(0{,}76-0{,}022)=0{,}488\\).", "Perlita: \\(1-0{,}488=0{,}512\\).", "Fases totales: \\(W_\\alpha=(6{,}7-0{,}4)/(6{,}7-0{,}022)=0{,}943\\), \\(W_{Fe_3C}=0{,}057\\)."], "resultado": "48,8 % ferrita proeutectoide y 51,2 % perlita. En fases: 94,3 % ferrita y 5,7 % cementita."}, {"id": "p6", "t": "nf", "titulo": "Elegir aleación", "enunciado": "\u003cp>Hay que diseñar el cuerpo de una linterna ligera, extruida y anodizada en colores, y un grifo de cocina. ¿Qué aleación propones para cada uno y por qué?\u003c/p>", "pasos": ["Linterna: perfil extruido → aluminio de la serie 6xxx (6063 o 6061): se extruye bien, se anodiza y es tratable térmicamente (T5/T6).", "Grifo: latón (Cu-Zn), a menudo cromado: se mecaniza y se moldea bien y resiste la corrosión del agua."], "resultado": "Al 6063/6061 anodizado para la linterna; latón para el grifo."}, {"id": "p7", "t": "pol", "titulo": "Identificar un plástico", "enunciado": "\u003cp>Un trozo de plástico flota en agua, arde con gotas y huele a vela. Otro se hunde y, con un hilo de cobre caliente, da llama verde. ¿Qué son?\u003c/p>", "pasos": ["Flota (ρ \u003c 1) y arde como cera: poliolefina, PE o PP.", "Llama verde en la prueba de Beilstein: hay cloro → PVC (además se hunde, ρ ≈ 1,4)."], "resultado": "El primero es PE o PP (códigos 2, 4 o 5); el segundo, PVC (código 3)."}], "preguntas": [{"id": "n1", "t": "nf", "q": "El latón es una aleación de…", "o": ["Cobre y zinc", "Cobre y estaño", "Cobre y níquel", "Aluminio y cobre"], "a": 0, "e": "El bronce es la de cobre y estaño."}, {"id": "n2", "t": "nf", "q": "¿Qué serie de aluminio usa el zinc como aleante principal?", "o": ["7xxx", "2xxx", "5xxx", "6xxx"], "a": 0, "e": "La 7xxx (7075) es la más resistente: aeronáutica."}, {"id": "n3", "t": "nf", "q": "El metal estructural más ligero es…", "o": ["Magnesio", "Aluminio", "Titanio", "Litio"], "a": 0, "e": "Mg ≈ 1,74 g/cm³. El litio es más ligero, pero no se usa como metal estructural."}, {"id": "n4", "t": "nf", "q": "¿Por qué resiste la corrosión el aluminio?", "o": ["Se forma una capa fina de Al₂O₃ que lo protege", "No reacciona con el oxígeno", "Porque es FCC", "Porque lleva cromo"], "a": 0, "e": "Esa capa se puede engrosar a propósito anodizando."}, {"id": "n5", "t": "nf", "q": "Orden del endurecimiento por precipitación:", "o": ["Solubilización, temple, envejecimiento", "Temple, revenido, recocido", "Envejecimiento, temple, solubilización", "Recocido, temple, normalizado"], "a": 0, "e": "Disolver, congelar la solución sobresaturada y dejar precipitar partículas finas."}, {"id": "n6", "t": "nf", "q": "El titanio se usa en implantes porque…", "o": ["Es biocompatible y no se corroe", "Es el más barato", "Es el más denso", "Conduce muy bien la electricidad"], "a": 0, "e": "Además tiene una resistencia específica muy alta."}, {"id": "n7", "t": "nf", "q": "¿Cuál de estas series de aluminio NO se endurece por tratamiento térmico?", "o": ["5xxx", "2xxx", "6xxx", "7xxx"], "a": 0, "e": "1xxx, 3xxx y 5xxx solo endurecen por deformación en frío."}, {"id": "n8", "t": "nf", "q": "Las superaleaciones de turbinas están basadas en…", "o": ["Níquel", "Magnesio", "Cobre", "Zinc"], "a": 0, "e": "Mantienen la resistencia a temperaturas muy altas."}, {"id": "c1", "t": "cer", "q": "¿Por qué son frágiles las cerámicas?", "o": ["Sus enlaces iónicos y covalentes no permiten que las dislocaciones se muevan", "Porque son amorfas", "Porque tienen electrones libres", "Porque tienen poca densidad"], "a": 0, "e": "Sin deformación plástica, una grieta crece hasta romper."}, {"id": "c2", "t": "cer", "q": "Una cerámica resiste mucho más a…", "o": ["Compresión", "Tracción", "Flexión", "Impacto"], "a": 0, "e": "A compresión las grietas se cierran; a tracción se abren."}, {"id": "c3", "t": "cer", "q": "El vidrio es…", "o": ["Un sólido amorfo", "Un cristal FCC", "Un metal", "Un polímero termoestable"], "a": 0, "e": "No tiene orden de largo alcance ni punto de fusión fijo."}, {"id": "c4", "t": "cer", "q": "En el vidrio templado…", "o": ["La superficie queda a compresión", "La superficie queda a tracción", "Hay una lámina de PVB", "Se añade plomo"], "a": 0, "e": "Por eso aguanta más y rompe en trozos pequeños. El de PVB es el laminado."}, {"id": "c5", "t": "cer", "q": "Sinterizar es…", "o": ["Soldar partículas de polvo con calor sin fundirlas", "Fundir y colar", "Enfriar muy rápido", "Añadir carbono"], "a": 0, "e": "La pieza se densifica y encoge."}, {"id": "c6", "t": "cer", "q": "¿Cuál es una cerámica técnica?", "o": ["Circona (ZrO₂)", "Loza", "Ladrillo", "Gres"], "a": 0, "e": "Las otras son tradicionales, a base de arcilla."}, {"id": "p1", "t": "pol", "q": "¿Cuál se puede fundir y reciclar?", "o": ["Un termoplástico", "Un termoestable", "Un elastómero vulcanizado", "La baquelita"], "a": 0, "e": "Sus cadenas no están unidas entre sí."}, {"id": "p2", "t": "pol", "q": "La baquelita es…", "o": ["Un termoestable (fenólica)", "Un termoplástico", "Un elastómero", "Una cerámica"], "a": 0, "e": "Fue el primer plástico sintético (1907)."}, {"id": "p3", "t": "pol", "q": "Por debajo de su Tg un polímero es…", "o": ["Rígido y frágil", "Gomoso", "Líquido", "Conductor"], "a": 0, "e": "Por encima de la Tg las cadenas se pueden mover: blando o gomoso."}, {"id": "p4", "t": "pol", "q": "El código de reciclaje 5 es…", "o": ["PP", "PS", "PET", "PVC"], "a": 0, "e": "1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS, 7 otros."}, {"id": "p5", "t": "pol", "q": "¿Cuáles flotan en agua?", "o": ["PE y PP", "PET y PVC", "PS y PVC", "PET y PS"], "a": 0, "e": "Son los únicos comunes con densidad menor que 1."}, {"id": "p6", "t": "pol", "q": "La vulcanización del caucho…", "o": ["Crea uniones entre cadenas con azufre", "Lo funde", "Le quita el azufre", "Lo convierte en termoplástico"], "a": 0, "e": "Pocas uniones: se vuelve elástico y no se pega."}, {"id": "p7", "t": "pol", "q": "La prueba de Beilstein (llama verde con un hilo de cobre) detecta…", "o": ["Cloro: PVC", "Nitrógeno: nylon", "Flúor: PTFE", "Azufre: caucho"], "a": 0, "e": "Se forma cloruro de cobre, que tiñe la llama de verde."}, {"id": "p8", "t": "pol", "q": "El PET se obtiene por…", "o": ["Condensación", "Adición", "Vulcanización", "Sinterizado"], "a": 0, "e": "Al unir los monómeros se libera agua."}, {"id": "p9", "t": "pol", "q": "Un polímero amorfo como el PMMA o el PC suele ser…", "o": ["Transparente", "Siempre opaco", "Conductor", "Termoestable"], "a": 0, "e": "Sin cristales que dispersen la luz."}, {"id": "p10", "t": "pol", "q": "Los microplásticos secundarios…", "o": ["Vienen de piezas grandes que se rompen", "Se fabrican de ese tamaño", "Son de más de 5 mm", "Solo vienen de cosméticos"], "a": 0, "e": "Por UV, roce o lavado de tejidos. Los primarios se fabrican ya pequeños."}, {"id": "k1", "t": "comp", "q": "En un compuesto, la matriz…", "o": ["Une las fibras y les reparte la carga", "Aporta toda la rigidez", "Es siempre metálica", "Es el refuerzo"], "a": 0, "e": "El refuerzo aporta rigidez y resistencia."}, {"id": "k2", "t": "comp", "q": "\\(E_m=3\\), \\(E_f=72\\) GPa, \\(V_f=0{,}6\\). E en la dirección de la fibra:", "o": ["44,4 GPa", "7,1 GPa", "37,5 GPa", "75 GPa"], "a": 0, "e": "\\(0{,}4\\cdot3+0{,}6\\cdot72\\)."}, {"id": "k3", "t": "comp", "q": "Un compuesto de fibras largas es…", "o": ["Anisótropo", "Isótropo", "Amorfo", "Siempre frágil"], "a": 0, "e": "Sus propiedades dependen de la dirección."}, {"id": "k4", "t": "comp", "q": "Un panel sándwich tiene…", "o": ["Dos pieles rígidas y un núcleo ligero", "Fibras cortas al azar", "Partículas de cerámica", "Una sola capa"], "a": 0, "e": "Las pieles trabajan a tracción y compresión; el núcleo las separa."}, {"id": "k5", "t": "comp", "q": "El hormigón es un compuesto reforzado con…", "o": ["Partículas (áridos)", "Fibras de carbono", "Láminas", "Nada: es una cerámica pura"], "a": 0, "e": "Y el hormigón armado añade barras de acero para la tracción."}, {"id": "r1", "t": "prop", "q": "El módulo de Young mide…", "o": ["La rigidez", "La dureza", "La tenacidad", "La ductilidad"], "a": 0, "e": "La pendiente de la zona elástica."}, {"id": "r2", "t": "prop", "q": "La tenacidad es…", "o": ["La energía absorbida hasta romper", "La resistencia a ser rayado", "La rigidez", "La densidad"], "a": 0, "e": "El área bajo la curva tensión-deformación."}, {"id": "r3", "t": "prop", "q": "1 MPa equivale a…", "o": ["1 N/mm²", "1 N/m²", "1 kN/m²", "1 kg/cm²"], "a": 0, "e": "10⁶ N/m² = 1 N/mm²."}, {"id": "r4", "t": "prop", "q": "El límite elástico se toma normalmente con el convenio del…", "o": ["0,2 %", "2 %", "20 %", "0,02 %"], "a": 0, "e": "Tensión que deja un 0,2 % de deformación permanente."}, {"id": "r5", "t": "prop", "q": "Para una pieza ligera y resistente se compara…", "o": ["La resistencia específica σ/ρ", "Solo la densidad", "Solo la dureza", "El punto de fusión"], "a": 0, "e": "Un material puede ser débil en absoluto pero muy bueno por kilo."}, {"id": "f1", "t": "fases", "q": "La perlita es…", "o": ["Ferrita + cementita en láminas", "Austenita", "Martensita", "Grafito"], "a": 0, "e": "Se forma en el eutectoide a 727 °C con 0,76 % C."}, {"id": "f2", "t": "fases", "q": "Regla de la palanca: la fracción de una fase se calcula con…", "o": ["El brazo opuesto", "El brazo de su lado", "La temperatura", "La composición del eutéctico"], "a": 0, "e": "\\(W_L=(C_\\alpha-C_0)/(C_\\alpha-C_L)\\)."}, {"id": "f3", "t": "fases", "q": "El temple de un acero da…", "o": ["Martensita, dura y frágil", "Perlita gruesa", "Ferrita", "Bainita blanda"], "a": 0, "e": "Después se hace un revenido para bajar la fragilidad."}, {"id": "f4", "t": "fases", "q": "Un acero inoxidable lleva al menos…", "o": ["11 % de cromo", "11 % de níquel", "2 % de carbono", "18 % de manganeso"], "a": 0, "e": "El cromo forma una capa pasiva de óxido."}], "simulacros": [{"id": "m1", "titulo": "Simulacro 1", "min": 90, "ej": [{"titulo": "Teoría corta", "puntos": 3, "enunciado": "\u003cp>Responde en 3–4 líneas cada una: a) Diferencia entre latón y bronce y un uso de cada uno. b) Por qué una cerámica es frágil y resiste más a compresión. c) Diferencia entre termoplástico, termoestable y elastómero.\u003c/p>", "solucion": "\u003cp>a) Latón Cu-Zn (grifería), bronce Cu-Sn (campanas, esculturas). b) Enlace iónico-covalente: sin movimiento de dislocaciones, las grietas crecen; a compresión se cierran. c) Sin entrecruzamiento (funde), muy entrecruzado (no funde), poco entrecruzado (elástico).\u003c/p>", "criterios": [["a) Composiciones y usos", 1], ["b) Enlace y explicación de la fragilidad", 1], ["c) Las tres familias por su estructura", 1]]}, {"titulo": "Compuestos", "puntos": 2.5, "enunciado": "\u003cp>Epoxi (3 GPa; 1,2 g/cm³) con 60 % de fibra de vidrio (72 GPa; 2,5 g/cm³). a) E en paralelo y en perpendicular. b) Densidad. c) ¿Qué pasa con la pieza si la carga va perpendicular a la fibra?\u003c/p>", "solucion": "\u003cp>a) 44,4 GPa y 7,1 GPa. b) 1,98 g/cm³. c) Trabaja casi como la matriz: hay que orientar las fibras con la carga o hacer un laminado cruzado.\u003c/p>", "criterios": [["a) Paralelo", 0.75], ["a) Perpendicular", 0.75], ["b) Densidad", 0.5], ["c) Interpretación", 0.5]]}, {"titulo": "Ensayo de tracción", "puntos": 2, "enunciado": "\u003cp>Probeta Ø 10 mm, \\(L_0=50\\) mm. Con 31 400 N se alarga 0,1 mm (elástico). a) σ y ε. b) E. c) ¿Qué material puede ser?\u003c/p>", "solucion": "\u003cp>a) 400 MPa y 0,002. b) 200 GPa. c) Un acero.\u003c/p>", "criterios": [["a) Área y tensión", 0.75], ["a) Deformación", 0.5], ["b) Módulo", 0.5], ["c) Identificación", 0.25]]}, {"titulo": "Selección e identificación", "puntos": 2.5, "enunciado": "\u003cp>a) Elige aleación para el chasis de una bici de gama alta y justifícalo con la resistencia específica (Al 7075: 570 MPa, 2,81; Ti-6Al-4V: 950 MPa, 4,43; acero 1040: 620 MPa, 7,85). b) Un plástico flota y arde como una vela: ¿cuál puede ser y qué código tiene?\u003c/p>", "solucion": "\u003cp>a) 203, 214 y 79 MPa/(g/cm³): titanio o aluminio 7075 (más barato). b) PE (2 o 4) o PP (5).\u003c/p>", "criterios": [["a) Cálculo de las tres", 0.75], ["a) Elección justificada", 0.75], ["b) Familia y código", 1]]}]}, {"id": "m2", "titulo": "Simulacro 2", "min": 90, "ej": [{"titulo": "Aluminio", "puntos": 3, "enunciado": "\u003cp>a) Explica las series del aluminio de forja y cuáles se endurecen por tratamiento térmico. b) Describe los tres pasos del endurecimiento por precipitación y qué es el sobreenvejecimiento. c) ¿Por qué el aluminio resiste la corrosión y qué es anodizar?\u003c/p>", "solucion": "\u003cp>a) 1 puro, 2 Cu, 3 Mn, 4 Si, 5 Mg, 6 Mg+Si, 7 Zn; tratables 2, 6 y 7. b) Solubilización, temple, envejecimiento; si se pasa, los precipitados crecen y baja la dureza. c) Capa de Al₂O₃; anodizar la engruesa por electrólisis y permite teñirla.\u003c/p>", "criterios": [["a) Series", 0.75], ["a) Cuáles son tratables", 0.25], ["b) Tres pasos", 1], ["b) Sobreenvejecimiento", 0.25], ["c) Capa de óxido y anodizado", 0.75]]}, {"titulo": "Polímeros", "puntos": 2.5, "enunciado": "\u003cp>a) ¿Qué es la Tg y qué le pasa a un polímero por debajo y por encima? b) Explica cómo distinguirías en el laboratorio PE, PS y PVC. c) Microplásticos primarios y secundarios.\u003c/p>", "solucion": "\u003cp>a) Transición vítrea: rígido/frágil por debajo, gomoso por encima. b) Agua (PE flota), llama (PE gotea y huele a vela, PS humo negro, PVC llama verde con cobre). c) Fabricados pequeños vs. fragmentados.\u003c/p>", "criterios": [["a) Tg", 0.75], ["b) Ensayos y resultados", 1.25], ["c) Tipos", 0.5]]}, {"titulo": "Diagrama de fases", "puntos": 2.5, "enunciado": "\u003cp>Cu-35 % Ni a 1250 °C, con \\(C_L=32\\) % y \\(C_\\alpha=43\\) % Ni. a) Fases y composiciones. b) Proporciones. c) ¿Qué pasa al seguir enfriando hasta 1100 °C?\u003c/p>", "solucion": "\u003cp>a) L (32 % Ni) y α (43 % Ni). b) 73 % L y 27 % α. c) Se cruza el solidus: todo α con 35 % Ni (solubilidad total).\u003c/p>", "criterios": [["a) Fases y composiciones", 0.75], ["b) Palanca bien planteada", 1.25], ["c) Explicación", 0.5]]}, {"titulo": "Acero", "puntos": 2, "enunciado": "\u003cp>Acero 0,4 % C enfriado lentamente. a) Microconstituyentes bajo 727 °C y proporción. b) ¿Qué obtendrías con un temple y qué harías después?\u003c/p>", "solucion": "\u003cp>a) 48,8 % ferrita proeutectoide y 51,2 % perlita. b) Martensita dura y frágil; revenido.\u003c/p>", "criterios": [["a) Palanca y resultado", 1.25], ["b) Temple y revenido", 0.75]]}]}], "plan": [{"id": "b1", "t": "nf", "h": "Aluminio y titanio", "tasks": [["Resumen: no férreas", "resumen", "r-nf"], ["Test: no férreas", "test", "nf"]]}, {"id": "b2", "t": "nf", "h": "Cobre, níquel y magnesio", "tasks": [["Releer la tabla de metales", "resumen", "r-nf"], ["Problema 6", "problemas", "p-p6"]]}, {"id": "b3", "t": "cer", "h": "Cerámicas y vidrio", "tasks": [["Resumen", "resumen", "r-cer"], ["Test: cerámicas", "test", "cer"]]}, {"id": "b4", "t": "pol", "h": "Polímeros", "tasks": [["Resumen", "resumen", "r-pol"], ["Problema 7", "problemas", "p-p7"], ["Test: polímeros", "test", "pol"]]}, {"id": "b5", "t": "comp", "h": "Compuestos", "tasks": [["Resumen", "resumen", "r-comp"], ["Problema 2", "problemas", "p-p2"], ["Test: compuestos", "test", "comp"]]}, {"id": "b6", "t": "prop", "h": "Propiedades", "tasks": [["Resumen", "resumen", "r-prop"], ["Problemas 1 y 3", "problemas", "p-p1"]]}, {"id": "b7", "t": "fases", "h": "Repaso de diagramas", "tasks": [["Resumen", "resumen", "r-fases"], ["Problemas 4 y 5", "problemas", "p-p4"]]}, {"id": "b8", "t": "pol", "h": "Simulacro 1", "tasks": [["Hacerlo en 90 minutos", "simulacros", "m1"], ["Corregirlo", "simulacros", "m1"]]}, {"id": "b9", "t": "nf", "h": "Simulacro 2 y falladas", "tasks": [["Simulacro 2", "simulacros", "m2"], ["Falladas del test", "test", "falladas"]]}, {"id": "b10", "t": "comp", "h": "Repaso ligero", "tasks": [["Formulario", "formulario", ""], ["Falladas", "test", "falladas"]]}], "dates": [["15 dic", "martes", "Reto 3: microplásticos."], ["23 dic – 6 ene", "vacaciones", "Navidad."], ["11–20 ene", "evaluación ordinaria", "Parcial 2 (día por confirmar).", true], ["25–29 ene", "evaluación complementaria", "Recuperación de los parciales."]]};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const A = DATA.asig, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TN = Object.fromEntries(DATA.temas.map(t => [t.id, t.n]));
+const tag = t => '<span class="ttag t-' + t + '">' + esc(TN[t] || t) + '</span>';
+const math = el => { if (window.renderMathInElement) try { renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false}); } catch (e) {} };
+
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = seed => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const perm = (n, seed) => { const a = [...Array(n).keys()]; if (!A.shuffle) return a; const r = rng(hash(seed)); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* estado */
+const KEY = A.key;
+const def = () => ({examDate: A.examDate, ans: {}, plan: {}, sims: {}, steps: {}, updated: 0});
+let S = def();
+try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+let ref = null, tmr = null;
+function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (ref) { clearTimeout(tmr); tmr = setTimeout(() => ref.set(JSON.parse(JSON.stringify(S))).catch(() => {}), 1200); } }
+(async () => { try {
+  if (!window.claude || !window.claude.use) return;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const id = await user.id(); if (!id) return;
+  const r = db.doc('data/users/' + id + '/progreso'); const snap = await r.get(); ref = r;
+  $('#sync').classList.add('on'); $('#sync-t').textContent = 'Guardado en tu cuenta';
+  const d = snap.exists ? snap.data() : null;
+  if (d && (d.updated || 0) > (S.updated || 0)) { S = Object.assign(def(), d); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); }
+  else if (S.updated) save();
+} catch (e) {} })();
+
+/* fechas */
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const fmt = d => DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()];
+
+/* cabecera y pestañas */
+$('#mk').textContent = A.mk; $('#bn').textContent = A.nombre; $('#bs').textContent = '· ' + A.sub;
+const VIEWS = [['inicio', 'Inicio'], ['plan', 'Plan'], ['resumen', A.resumenTab || 'Resumen']]
+  .concat(DATA.formulas.length ? [['formulario', 'Formulario']] : [])
+  .concat(DATA.problemas.length ? [['problemas', 'Problemas resueltos']] : [])
+  .concat(DATA.preguntas.length ? [['test', 'Test']] : [])
+  .concat(DATA.simulacros.length ? [['simulacros', 'Simulacros']] : []);
+if (A.solo) VIEWS.splice(0, VIEWS.length, ...A.solo);
+$('#tabs').innerHTML = VIEWS.map(v => '<a href="#' + v[0] + '">' + v[1] + (v[0] === 'test' ? ' <span class="n" id="nfail"></span>' : '') + '</a>').join('');
+$('#foot').innerHTML = '<b style="color:var(--ink);font-weight:500">De dónde sale</b><ul>' + A.fuentes.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+
+/* vistas */
+function vInicio() {
+  const ex = pd(S.examDate), n = Math.round((ex - today()) / 864e5);
+  const ok = DATA.preguntas.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+  const tasks = DATA.plan.reduce((k, b) => k + b.tasks.length, 0), done = Object.values(S.plan).filter(Boolean).length;
+  return '<div class="hero"><div><span class="lbl">' + esc(A.nombre) + ' · ' + esc(A.eyebrow) + '</span><h1>' + A.h1 + '</h1><p class="lead">' + A.lead + '</p>' +
+    '<div class="row"><a class="btn pri" href="#plan">Ver el plan de hoy</a>' + (DATA.simulacros.length ? '<a class="btn" href="#simulacros">Hacer un simulacro</a>' : '') + '</div>' +
+    (A.examDate ? '<div class="count"><div class="big">' + (n > 0 ? n : n === 0 ? 'Hoy' : '✓') + '</div><div class="when"><span>' + (n > 1 ? 'días para ' + A.examLbl : n === 1 ? 'día para ' + A.examLbl : n === 0 ? 'es ' + A.examLbl : A.examLbl + ' ya ha pasado') + '</span><b>' + fmt(ex) + '</b></div></div>' +
+    '<div class="date-edit"><label for="ed">Fecha</label><input type="date" id="ed" value="' + S.examDate + '"><span>' + A.dateNote + '</span></div>' : '') + '</div>' +
+    '<div class="pic" aria-hidden="true">' + A.hero + '</div></div>' +
+    '<div class="grid g3" style="margin-top:28px"><div class="card"><span class="lbl">Qué entra</span><p class="small muted" style="margin:6px 0 10px">' + A.entraNota + '</p><div class="row">' + DATA.temas.map(t => '<a class="ttag t-' + t.id + '" style="text-decoration:none" href="#resumen" data-go="r-' + t.id + '">' + esc(t.n) + '</a>').join('') + '</div></div>' +
+    '<div class="card"><span class="lbl">Cómo es el examen</span>' + A.formato + '</div>' +
+    '<div class="card"><span class="lbl">Tu progreso</span><div style="margin-top:8px">' +
+      (DATA.preguntas.length ? '<div class="stat"><span>Test</span><div class="meter"><span style="width:' + (100 * ok / DATA.preguntas.length) + '%"></span></div><span class="num">' + ok + ' / ' + DATA.preguntas.length + '</span></div>' : '') +
+      '<div class="stat"><span>Plan</span><div class="meter"><span style="width:' + (tasks ? 100 * Math.min(done, tasks) / tasks : 0) + '%"></span></div><span class="num">' + Math.min(done, tasks) + ' / ' + tasks + '</span></div>' +
+      DATA.simulacros.map(s => S.sims[s.id] && S.sims[s.id].score != null ? '<p class="small muted" style="margin:6px 0 0">' + esc(s.titulo) + ': ' + String(S.sims[s.id].score).replace('.', ',') + '</p>' : '').join('') +
+    '</div></div></div>' + (A.evaluacion ? '<div class="card" style="margin-top:16px"><span class="lbl">Lo que cuenta</span>' + A.evaluacion + '</div>' : '');
+}
+function vPlan() {
+  const t0 = today(), ex = pd(S.examDate), days = [];
+  for (let d = new Date(t0); d < ex; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  const B = DATA.plan;
+  let h = '<h2>Plan de estudio hasta ' + esc(A.examLbl) + '</h2><p class="muted" style="max-width:70ch">' + A.planNota + '</p><div class="plan2">';
+  if (!days.length) h += B.map((b, i) => dayCard(null, [b], i === 0)).join('');
+  else { const per = days.map(() => []); B.forEach((b, i) => per[Math.min(days.length - 1, Math.floor(i * days.length / B.length))].push(b)); h += days.map((d, k) => dayCard(d, per[k], k === 0)).join(''); }
+  h += A.examDate ? '<div class="dayc exam"><div class="dh"><span>' + ex.getDate() + ' ' + MES[ex.getMonth()].slice(0, 3) + '</span><span>' + DIA[ex.getDay()] + '</span></div><h4>' + esc(A.examH) + '</h4></div>' : '';
+  h += '</div><h2 style="margin-top:36px">Fechas</h2><div class="drows">' + DATA.dates.map(d => '<div class="drow2' + (d[3] ? ' key' : '') + '"><div>' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></div><div>' + d[2] + '</div></div>').join('') + '</div>';
+  return h;
+}
+function dayCard(d, bs, isT) {
+  const head = d ? '<div class="dh"><span>' + d.getDate() + ' ' + MES[d.getMonth()].slice(0, 3) + '</span><span>' + (isT ? 'hoy, ' : '') + DIA[d.getDay()] + '</span></div>' : '';
+  const body = bs.length ? bs.map(b => '<h4>' + tag(b.t) + ' ' + esc(b.h) + '</h4>' + b.tasks.map((t, j) => { const id = b.id + '.' + j, on = !!S.plan[id];
+    return '<label class="task' + (on ? ' done' : '') + '"><input type="checkbox" data-task="' + id + '"' + (on ? ' checked' : '') + '><span><a href="#' + t[1] + '" data-go="' + esc(t[2] || '') + '">' + esc(t[0]) + '</a></span></label>'; }).join('')).join('')
+    : '<p class="small muted" style="margin:0">Día libre: repasa lo que más te cueste.</p>';
+  return '<div class="dayc' + (isT ? ' today' : '') + '">' + head + body + '</div>';
+}
+function vResumen() {
+  return (A.resumenIntro || '') + '<div class="notes"><nav class="toc" aria-label="Índice">' + DATA.resumen.map(r => '<a href="#resumen" data-go="' + r.id + '" class="t-' + r.t + '"><i></i>' + esc(r.titulo) + '</a>').join('') + '</nav><div class="sum">' +
+    DATA.resumen.map(r => '<article id="' + r.id + '" class="t-' + r.t + '">' + '<div style="margin-top:16px">' + tag(r.t) + '</div><h2>' + r.titulo + '</h2>' + r.html + '<div class="row" style="margin-top:12px"><button type="button" class="chip" data-ask="' + r.id + '">Preguntar a Claude sobre esto</button></div></article>').join('') + '</div></div>';
+}
+function vForm() {
+  return '<h2>Formulario</h2><p class="muted" style="max-width:70ch">' + (A.formNota || 'Lo que hay que saber de memoria el día del examen.') + '</p><div class="fgrid">' +
+    DATA.formulas.map(f => '<div class="fcard t-' + f.t + '"><h3>' + esc(f.titulo) + ' ' + tag(f.t) + '</h3><div class="fx">' + f.html + '</div>' + (f.nota ? '<p>' + f.nota + '</p>' : '') + '</div>').join('') + '</div>';
+}
+function vProb() {
+  return '<h2>Problemas resueltos</h2><p class="muted" style="max-width:70ch">' + (A.probNota || 'Intenta cada problema en papel y después ve abriendo los pasos uno a uno.') + '</p>' +
+    DATA.problemas.map((p, i) => { const k = S.steps[p.id] || 0;
+      return '<div class="prob" id="p-' + p.id + '"><h3>' + tag(p.t) + ' ' + esc(p.titulo) + '</h3><div>' + p.enunciado + '</div><ol class="steps">' + p.pasos.map((s, j) => '<li' + (j < k ? '' : ' hidden') + '>' + s + '</li>').join('') + '</ol>' +
+        (k >= p.pasos.length ? '<div class="res"><b>Resultado.</b> ' + p.resultado + '</div>' : '') +
+        '<div class="row" style="margin-top:8px">' + (k < p.pasos.length ? '<button type="button" class="chip" data-step="' + p.id + '">' + (k ? 'Siguiente paso' : 'Ver el primer paso') + ' (' + k + '/' + p.pasos.length + ')</button><button type="button" class="chip" data-all="' + p.id + '">Verlo todo</button>' : '<button type="button" class="chip" data-hide="' + p.id + '">Ocultar la solución</button>') + '<button type="button" class="chip" data-askp="' + i + '">Preguntar a Claude</button></div></div>'; }).join('');
+}
+let qT = 'all', qM = 'all', qPos = 0;
+function qList() { return DATA.preguntas.filter(q => (qT === 'all' || q.t === qT) && (qM === 'all' || (qM === 'new' ? !S.ans[q.id] : S.ans[q.id] && !S.ans[q.id].ok))); }
+function vTest() {
+  const L = qList(); if (qPos >= L.length) qPos = Math.max(0, L.length - 1);
+  const tops = ['all', ...new Set(DATA.preguntas.map(q => q.t))];
+  let h = '<div class="qwrap"><h2>Test</h2><p class="muted">Cada respuesta tiene su explicación. Las falladas se guardan para repetirlas.</p>' +
+    '<div class="qbar">' + tops.map(t => '<button type="button" class="chip" data-qt="' + t + '" aria-pressed="' + (qT === t) + '">' + (t === 'all' ? 'Todos los temas' : esc(TN[t])) + ' <span class="muted num">' + DATA.preguntas.filter(q => t === 'all' || q.t === t).length + '</span></button>').join('') + '</div>' +
+    '<div class="qbar">' + [['all', 'Todas'], ['new', 'Sin responder'], ['fail', 'Falladas']].map(m => '<button type="button" class="chip" data-qm="' + m[0] + '" aria-pressed="' + (qM === m[0]) + '">' + m[1] + '</button>').join('') + '</div>';
+  if (!L.length) return h + '<div class="q"><p class="q-stem">' + (qM === 'fail' ? 'No tienes preguntas falladas aquí.' : 'No quedan preguntas en este filtro.') + '</p></div>' + stats() + '</div>';
+  const q = L[qPos], st = S.ans[q.id];
+  h += '<div class="q"><div class="q-meta">' + tag(q.t) + '<span>' + (qPos + 1) + ' / ' + L.length + '</span></div><p class="q-stem">' + q.q + '</p><div class="opts">' +
+    perm(q.o.length, q.id).map((i, k) => { const o = q.o[i], cls = st ? (i === q.a ? ' right' : i === st.p ? ' wrong' : '') : ''; return '<button type="button" data-op="' + i + '" class="' + cls + '"' + (st ? ' disabled' : '') + '><span class="k">' + 'ABCD'[k] + '</span><span class="tx">' + o + '</span></button>'; }).join('') + '</div>' +
+    (st ? '<div class="expl"><span class="v ' + (st.ok ? 'ok">Correcto.' : 'ko">No es esa.') + '</span> ' + q.e + '</div>' : '') +
+    '<div class="row" style="margin-top:14px;justify-content:space-between"><button type="button" id="q-prev"' + (qPos ? '' : ' disabled') + '>← Anterior</button>' + (st ? '<button type="button" class="chip" id="q-retry">Volver a intentarla</button>' : '') + '<button type="button" class="pri" id="q-next"' + (qPos < L.length - 1 ? '' : ' disabled') + '>Siguiente →</button></div></div>';
+  return h + stats() + '</div>';
+}
+function stats() {
+  return '<div class="card" style="margin-top:16px"><span class="lbl">Aciertos por tema</span>' + [...new Set(DATA.preguntas.map(q => q.t))].map(t => { const L = DATA.preguntas.filter(q => q.t === t), ok = L.filter(q => S.ans[q.id] && S.ans[q.id].ok).length;
+    return '<div class="stat t-' + t + '"><span>' + esc(TN[t]) + '</span><div class="meter"><span style="width:' + (100 * ok / L.length) + '%"></span></div><span class="num">' + ok + ' / ' + L.length + '</span></div>'; }).join('') + '</div>';
+}
+let curSim = null, simLeft = 0, simTm = null;
+let ts = null;
+function vTS() {
+  if (!ts) { const r = rng(Date.now() >>> 0), pool = DATA.preguntas.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } ts = {qs: pool.slice(0, A.testSim.n), pick: {}, done: false}; simLeft = A.testSim.min * 60; }
+  let ok = 0; ts.qs.forEach(q => { if (ts.pick[q.id] === q.a) ok++; });
+  const nota = Math.round(1000 * ok / ts.qs.length) / 100;
+  return '<div class="simh"><button type="button" id="ts-back">← Simulacros</button><b>Simulacro tipo test</b><span class="row"><span class="t" id="s-t"></span><button type="button" class="pri" id="s-play">Empezar</button></span></div><div class="qwrap ts">' +
+    ts.qs.map((q, n) => '<div class="q"><div class="q-meta">' + tag(q.t) + '<span>' + (n + 1) + ' / ' + ts.qs.length + '</span></div><p class="q-stem">' + q.q + '</p>' + perm(q.o.length, q.id + 's').map(i => { const c = ts.done ? (i === q.a ? ' class="right"' : ts.pick[q.id] === i ? ' class="wrong"' : '') : '';
+      return '<label' + c + '><input type="radio" name="ts' + n + '" data-ts="' + q.id + '" value="' + i + '"' + (ts.pick[q.id] === i ? ' checked' : '') + (ts.done ? ' disabled' : '') + '><span>' + q.o[i] + '</span></label>'; }).join('') + (ts.done ? '<div class="expl">' + q.e + '</div>' : '') + '</div>').join('') +
+    '<div class="card">' + (ts.done ? '<span class="lbl">Resultado</span><div class="count" style="border:0;padding:0"><div class="big" style="font-size:3rem">' + String(nota).replace('.', ',') + '</div><div class="when">' + ok + ' de ' + ts.qs.length + ' bien. Las falladas están en Test → Falladas.</div></div><div class="row"><button type="button" class="pri" id="ts-new">Otro simulacro</button></div>' : '<button type="button" class="pri" id="ts-end">Terminar y corregir</button>') + '</div></div>';
+}
+function vSims() {
+  if (ts) return vTS();
+  if (curSim) return simView(curSim);
+  return '<h2>Simulacros</h2><p class="muted" style="max-width:72ch">' + A.simNota + '</p><div class="picks">' + DATA.simulacros.map(s => { const st = S.sims[s.id] || {};
+    return '<button type="button" class="pick" data-sim="' + s.id + '"><h3>' + esc(s.titulo) + (st.score != null ? '<span class="pill">Tu nota: ' + String(st.score).replace('.', ',') + '</span>' : '') + '</h3><ul>' + s.ej.map(e => '<li>' + esc(e.titulo) + ' · ' + String(e.puntos).replace('.', ',') + ' p</li>').join('') + '</ul><span class="small muted">' + s.min + ' minutos</span></button>'; }).join('') + (A.testSim ? '<button type="button" class="pick" id="ts-go"><h3>Simulacro tipo test' + (S.tsBest != null ? '<span class="pill">Mejor: ' + String(S.tsBest).replace('.', ',') + '</span>' : '') + '</h3><ul><li>' + A.testSim.n + ' preguntas al azar de todos los temas</li><li>Sin corrección hasta el final</li><li>Las falladas van a tu lista</li></ul><span class="small muted">' + A.testSim.min + ' minutos orientativos</span></button>' : '') + '</div>';
+}
+function simView(s) {
+  const st = S.sims[s.id] = S.sims[s.id] || {text: {}, crit: {}};
+  return '<div class="simh"><button type="button" id="s-back">← Simulacros</button><b>' + esc(s.titulo) + '</b><span class="row"><span class="t" id="s-t"></span><button type="button" class="pri" id="s-play">Empezar</button></span></div>' +
+    s.ej.map((e, k) => '<div class="exam"><h3><span>Ejercicio ' + (k + 1) + ' · ' + esc(e.titulo) + '</span><span class="pts">' + String(e.puntos).replace('.', ',') + ' puntos</span></h3>' + e.enunciado +
+      '<textarea data-ex="' + k + '" placeholder="Tus notas o tu respuesta (se guarda sola). Mejor en papel.">' + esc(st.text[k] || '') + '</textarea>' +
+      '<details><summary class="btn">Ver la solución y puntuarme</summary><div class="solx">' + e.solucion + '</div><div class="crit">' + e.criterios.map((c, j) => '<label><input type="checkbox" data-c="' + k + '.' + j + '"' + ((st.crit[k] || [])[j] ? ' checked' : '') + '><span>' + c[0] + '</span><span class="p">' + String(c[1]).replace('.', ',') + '</span></label>').join('') + '</div></details>' +
+      '<div class="row" style="margin-top:8px"><button type="button" class="chip" data-hint="' + k + '">Pedir una pista</button></div></div>').join('') +
+    '<div class="card" id="s-score"></div>';
+}
+function simScore() {
+  const s = curSim, st = S.sims[s.id]; let tot = 0, any = false;
+  s.ej.forEach((e, k) => (st.crit[k] || []).forEach((v, j) => { if (v) { tot += e.criterios[j][1]; any = true; } }));
+  tot = Math.round(tot * 100) / 100; st.score = any ? tot : null;
+  const el = $('#s-score'); if (el) el.innerHTML = '<span class="lbl">Tu nota con los criterios</span><div class="count" style="border:0;padding:0"><div class="big" style="font-size:3rem">' + (any ? String(tot).replace('.', ',') : '–') + '</div><div class="when">sobre 10</div></div>';
+}
+function drawT() { const t = $('#s-t'); if (!t) return; const m = Math.floor(Math.max(0, simLeft) / 60), s = Math.max(0, simLeft) % 60; t.textContent = m + ':' + String(s).padStart(2, '0'); t.classList.toggle('low', simLeft <= 300); const b = $('#s-play'); if (b) b.textContent = simTm ? 'Pausa' : simLeft <= 0 ? 'Tiempo' : 'Empezar'; }
+function stopT() { clearInterval(simTm); simTm = null; }
+function vExtra() { return A.extraHtml || ''; }
+
+const R = {inicio: vInicio, plan: vPlan, resumen: vResumen, formulario: vForm, problemas: vProb, test: vTest, simulacros: vSims, extra: vExtra};
+let pendingGo = null;
+function route() {
+  const h = (location.hash || '').slice(1), v = VIEWS.some(x => x[0] === h) ? h : VIEWS[0][0];
+  $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (v !== 'simulacros') { stopT(); curSim = null; ts = null; }
+  $('#main').innerHTML = '<section class="view on" id="v-' + v + '">' + R[v]() + '</section>';
+  const nf = DATA.preguntas.filter(q => S.ans[q.id] && !S.ans[q.id].ok).length; const b = $('#nfail'); if (b) b.textContent = nf || '';
+  bind(v); math($('#main'));
+  if (pendingGo) { const g = pendingGo; pendingGo = null; go(v, g); } else window.scrollTo(0, 0);
+}
+function go(v, g) {
+  if (v === 'test' && g) { if (g === 'falladas') { qM = 'fail'; qT = 'all'; } else if (TN[g]) { qT = g; qM = 'all'; } qPos = 0; route(); return; }
+  if (v === 'simulacros' && g) { openSim(g); return; }
+  const el = g && document.getElementById(g); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 30); else window.scrollTo(0, 0);
+}
+function startTS() { stopT(); curSim = null; ts = null; vTS(); route(); }
+function openSim(id) { curSim = DATA.simulacros.find(s => s.id === id); simLeft = curSim.min * 60; route(); }
+function bind(v) {
+  const ed = $('#ed'); if (ed) ed.onchange = () => { if (ed.value) { S.examDate = ed.value; save(); route(); } };
+  $$('[data-task]').forEach(c => c.onchange = () => { S.plan[c.dataset.task] = c.checked; save(); c.closest('.task').classList.toggle('done', c.checked); });
+  $$('[data-step]').forEach(b => b.onclick = () => { S.steps[b.dataset.step] = (S.steps[b.dataset.step] || 0) + 1; save(); keep(() => route(), 'p-' + b.dataset.step); });
+  $$('[data-all]').forEach(b => b.onclick = () => { S.steps[b.dataset.all] = 99; save(); keep(() => route(), 'p-' + b.dataset.all); });
+  $$('[data-hide]').forEach(b => b.onclick = () => { S.steps[b.dataset.hide] = 0; save(); keep(() => route(), 'p-' + b.dataset.hide); });
+  $$('[data-qt]').forEach(b => b.onclick = () => { qT = b.dataset.qt; qPos = 0; route(); });
+  $$('[data-qm]').forEach(b => b.onclick = () => { qM = b.dataset.qm; qPos = 0; route(); });
+  $$('[data-op]').forEach(b => b.onclick = () => { const q = qList()[qPos], p = +b.dataset.op; S.ans[q.id] = {p, ok: p === q.a}; save(); const keepPos = qPos; route(); qPos = keepPos; });
+  if ($('#q-prev')) $('#q-prev').onclick = () => { qPos--; route(); };
+  if ($('#q-next')) $('#q-next').onclick = () => { qPos++; route(); };
+  if ($('#q-retry')) $('#q-retry').onclick = () => { delete S.ans[qList()[qPos].id]; save(); route(); };
+  $$('[data-sim]').forEach(b => b.onclick = () => openSim(b.dataset.sim));
+  if ($('#ts-go')) $('#ts-go').onclick = startTS;
+  if (ts && v === 'simulacros') {
+    drawT();
+    $('#ts-back').onclick = () => { stopT(); ts = null; route(); };
+    $('#s-play').onclick = () => { if (simTm) stopT(); else if (simLeft > 0) simTm = setInterval(() => { simLeft--; if (simLeft <= 0) stopT(); drawT(); }, 1000); drawT(); };
+    $$('[data-ts]').forEach(r => r.onchange = () => { ts.pick[r.dataset.ts] = +r.value; });
+    if ($('#ts-end')) $('#ts-end').onclick = () => { stopT(); ts.done = true; let ok = 0; ts.qs.forEach(q => { const p = ts.pick[q.id]; if (p === q.a) ok++; S.ans[q.id] = {p: p == null ? -1 : p, ok: p === q.a}; }); const nota = Math.round(1000 * ok / ts.qs.length) / 100; S.tsBest = S.tsBest == null ? nota : Math.max(S.tsBest, nota); save(); route(); };
+    if ($('#ts-new')) $('#ts-new').onclick = startTS;
+  }
+  if (curSim && v === 'simulacros') {
+    const st = S.sims[curSim.id]; drawT(); simScore();
+    $('#s-back').onclick = () => { stopT(); curSim = null; route(); };
+    $('#s-play').onclick = () => { if (simTm) stopT(); else if (simLeft > 0) simTm = setInterval(() => { simLeft--; if (simLeft <= 0) stopT(); drawT(); }, 1000); drawT(); };
+    let tt = null;
+    $$('.exam textarea').forEach(t => t.oninput = () => { st.text[t.dataset.ex] = t.value; clearTimeout(tt); tt = setTimeout(save, 600); });
+    $$('.crit input').forEach(c => c.onchange = () => { const [k, j] = c.dataset.c.split('.').map(Number); (st.crit[k] = st.crit[k] || [])[j] = c.checked; simScore(); save(); });
+    $$('[data-hint]').forEach(b => b.onclick = () => { const e = curSim.ej[+b.dataset.hint]; ask('Dame una pista para este ejercicio, sin darme la solución.', {label: curSim.titulo + ' · ' + e.titulo, text: plain(e.enunciado)}); });
+  }
+  $$('[data-ask]').forEach(b => b.onclick = () => { const r = DATA.resumen.find(x => x.id === b.dataset.ask); openChat({label: r.titulo, text: plain(r.html)}); });
+  $$('[data-askp]').forEach(b => b.onclick = () => { const p = DATA.problemas[+b.dataset.askp]; openChat({label: p.titulo, text: plain(p.enunciado) + '\nSolución: ' + p.pasos.map(plain).join(' | ') + ' → ' + plain(p.resultado)}); });
+  if (A.bindExtra && v === 'extra') {}
+}
+function keep(fn, id) { fn(); const el = document.getElementById(id); if (el) el.scrollIntoView({block: 'nearest'}); }
+document.addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a || !a.dataset.go) return; pendingGo = a.dataset.go; if (location.hash === a.getAttribute('href')) { e.preventDefault(); route(); } });
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => { if (!$('#v-test') || e.target.closest('input,textarea')) return; const i = 'ABCD'.indexOf(e.key.toUpperCase()); const b = $$('.opts button')[i]; if (i >= 0 && b && !b.disabled) b.click(); });
+
+/* chat */
+const plain = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+const CH = {sample: null, turns: [], ctx: null, busy: false};
+function autoCtx() { const m = $('#main'); return {label: ($('#tabs a[aria-current="page"]') || {}).textContent || 'Página', text: plain(m.innerHTML).slice(0, 12000)}; }
+function openChat(ctx) { CH.ctx = ctx || null; $('#chat').hidden = false; $('#fab').hidden = true; $('#c-ctx').textContent = 'Sobre: ' + (ctx ? ctx.label : 'lo que tienes en pantalla'); $('#c-sug').innerHTML = A.sugs.map(s => '<button type="button" class="chip">' + esc(s) + '</button>').join(''); $$('#c-sug button').forEach(b => b.onclick = () => send(b.textContent)); $('#c-in').focus(); }
+function ask(q, ctx) { openChat(ctx); send(q); }
+function renderLog() { $('#c-log').innerHTML = CH.turns.map(t => '<div class="msg ' + (t.role === 'user' ? 'u' : 'a') + '">' + esc(t.text || (t.role === 'assistant' && CH.busy ? '…' : '')) + (t.note ? '<span class="note">' + esc(t.note) + '</span>' : '') + '</div>').join(''); const l = $('#c-log'); l.scrollTop = l.scrollHeight; }
+async function send(q) {
+  q = (q || '').trim(); if (!q || !CH.sample || CH.busy) return;
+  const ctx = CH.ctx || autoCtx();
+  CH.turns.push({role: 'user', text: q, ctx}); const bot = {role: 'assistant', text: ''}; CH.turns.push(bot); CH.busy = true; $('#c-sug').innerHTML = ''; renderLog();
+  const msgs = []; let prev = null;
+  CH.turns.slice(-13).forEach((t, i, arr) => { if (t === bot) return; if (t.role === 'assistant') { if (t.text) msgs.push({role: 'assistant', content: t.text}); return; }
+    let c = ''; if (t.ctx && t.ctx.text !== prev) { c = '<contexto: ' + t.ctx.label + '>\n' + t.ctx.text + '\n</contexto>\n\n'; prev = t.ctx.text; } msgs.push({role: 'user', content: c + 'Pregunta del estudiante: ' + t.text}); });
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  if (msgs.length) msgs[0].content = A.rules + ' Hoy es ' + fmt(today()) + '; el examen es el ' + fmt(pd(S.examDate)) + '.\nResponde en español, claro y breve. No inventes datos de la asignatura (fechas, formato, lo que dijo el profesor): si no están en el contexto, dile que lo confirme en clase. Para fórmulas usa \\( \\) y \\[ \\] de LaTeX.\n\n' + msgs[0].content;
+  try { const r = await CH.sample(msgs, {cache: false, onText: ({text}) => { bot.text = text; renderLog(); }}); bot.text = r.text; }
+  catch (e) { bot.note = e && e.code === 'rate_limited' ? 'Has llegado al límite de uso: espera un poco.' : 'No ha llegado la respuesta. Prueba otra vez.'; }
+  CH.busy = false; renderLog();
+}
+$('#c-f').onsubmit = e => { e.preventDefault(); const t = $('#c-in'); send(t.value); t.value = ''; };
+$('#c-in').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#c-f').requestSubmit(); } };
+$('#c-x').onclick = () => { $('#chat').hidden = true; $('#fab').hidden = !CH.sample; };
+$('#c-new').onclick = () => { CH.turns = []; CH.ctx = null; renderLog(); openChat(null); };
+$('#fab').onclick = () => openChat(null);
+(async () => { try { if (window.claude && window.claude.use) CH.sample = await window.claude.use('sample'); } catch (e) {} if (CH.sample) $('#fab').hidden = false; })();
+
+route();
+window.addEventListener('load', () => math($('#main')));
+}
+</script>
+</body>
+</html>
