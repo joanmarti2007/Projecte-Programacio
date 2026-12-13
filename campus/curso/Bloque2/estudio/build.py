@@ -1,17 +1,18 @@
 import sys, json
 sys.path.insert(0, '.')
-import simulacros as s, apuntes as a, preguntas as p
+import simulacros as s, apuntes as a, preguntas as p, taller as tl
 S1E3 = "Joan: 3.6\nPere: 6.6\nAnna: 7.6\nJofre: 2.6\nArnau: 8.2\nCarles: 3.4\nJoana: 5.4\nAina: 5.8\nJúlia: 9.2\nTeresa: 2.2\nMejor media: Júlia (9.2)"
 sims = []
-for S in s.SIMS:
+for S in [tl.TALLER] + s.SIMS:
     ej = []
     for e in S['ej']:
-        sal = e['prueba'].get('salida') or (S1E3 if e['id'] == 's1e3' else None)
-        assert sal, e['id']
+        pr = e.get('prueba')
+        sal = (pr or {}).get('salida') or (S1E3 if e['id'] == 's1e3' else None)
+        assert sal or (pr is None and S['id'] == 'tr'), e['id']
         ej.append(dict(id=e['id'], titulo=e['titulo'], puntos=e['puntos'], enunciado=e['enunciado'], codigo=e.get('codigo'),
                        datos=[list(d) for d in (e.get('datos') or [])], solucion=e['solucion'], salida=sal,
-                       criterios=[list(c) for c in e['criterios']]))
-    sims.append(dict(id=S['id'], titulo=S['titulo'], ej=ej))
+                       criterios=[list(c) for c in e['criterios']], **{k: e[k] for k in ('n', 'pista', 'antes') if e.get(k)}))
+    sims.append(dict(id=S['id'], titulo=S['titulo'], ej=ej, **{k: S[k] for k in ('min', 'resumen', 'intro') if S.get(k)}))
 qs = [{k: q[k] for k in ('id', 't', 'q', 'code', 'o', 'a', 'e')} for q in p.Q]
 DATA = dict(demos=a.DEMOS, demoFiles=a.DEMO_FILES, form=a.F, questions=qs, sims=sims, heroExcerpt=a.HERO)
 js = json.dumps(DATA, ensure_ascii=False).replace('<', '\\u003c')

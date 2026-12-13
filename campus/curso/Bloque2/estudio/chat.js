@@ -38,17 +38,18 @@ function qCtx(q, picked, where) {
 }
 function exCtx(e, k) {
   const st = S.sims[curSim.id] || {text: {}}, det = document.querySelector('#ex-' + e.id + ' details.sol'), ans = (st.text[e.id] || '').trim();
-  let t = curSim.titulo + ', ejercicio ' + (k + 1) + ' (' + e.titulo + ', ' + e.puntos + ' puntos):\n' + plain(e.enunciado) +
+  let t = curSim.titulo + ', ' + (e.n ? 'ejercicio ' + e.n : 'ejercicio ' + (k + 1)) + ' (' + e.titulo + ', ' + e.puntos + ' puntos):\n' + plain(e.enunciado) +
     (e.codigo ? '\n```\n' + e.codigo + '\n```' : '') + (e.datos || []).map(d => '\nFichero data/' + d[0] + ':\n```\n' + d[1].slice(0, 3000) + '\n```').join('') +
-    '\n\nSolución de referencia (comprobada en Processing 4):\n```\n' + e.solucion + '\n```\nSalida al probarla: ' + e.salida +
+    (e.pista ? '\n\nPistas del dossier del profesor («Si te atascas»):\n' + e.pista.map(p => '- ' + plain(p)).join('\n') : '') +
+    '\n\nSolución de referencia (comprobada en Processing):\n```\n' + e.solucion + '\n```' + (e.salida ? '\nSalida al probarla: ' + e.salida : '') +
     '\nCriterios de corrección:\n' + e.criterios.map(c => '- ' + c[0] + ' (' + c[1] + ' p)').join('\n') +
     (ans ? '\n\nRespuesta que ha escrito el estudiante:\n```\n' + ans + '\n```' : '\n\nEl estudiante aún no ha escrito nada en este ejercicio.');
   t += det && det.open ? '\nYa ha abierto la solución.' : '\nTodavía NO ha abierto la solución: no le escribas el código de la solución; dale pistas o corrige lo que ha escrito, salvo que te pida la solución explícitamente.';
-  return {kind: 'ex', label: curSim.titulo.replace('Examen de prueba', 'Examen') + ' · ejercicio ' + (k + 1), text: t};
+  return {kind: 'ex', label: curSim.titulo.replace('Examen de prueba', 'Examen').replace('Taller de repaso del profesor', 'Taller') + ' · ' + (e.n || 'ejercicio ' + (k + 1)), text: t};
 }
 function simText() {
   const st = S.sims[curSim.id] || {text: {}};
-  return curSim.titulo + ' (60 minutos, 10 puntos). Enunciados:\n\n' + curSim.ej.map((e, k) => 'Ejercicio ' + (k + 1) + ' · ' + e.titulo + ' (' + e.puntos + ' p): ' + plain(e.enunciado) +
+  return curSim.titulo + ' (' + (curSim.min || 60) + ' minutos, ' + curSim.ej.reduce((a, e) => a + e.puntos, 0) + ' puntos). Enunciados:\n\n' + curSim.ej.map((e, k) => (e.n || 'Ejercicio ' + (k + 1)) + ' · ' + e.titulo + ' (' + e.puntos + ' p): ' + plain(e.enunciado) +
     (e.codigo ? '\n```\n' + e.codigo + '\n```' : '') + ((st.text[e.id] || '').trim() ? '\nLo que ha escrito el estudiante:\n```\n' + st.text[e.id].trim() + '\n```' : '')).join('\n\n') +
     '\n\nNo le des las soluciones completas salvo que te las pida: ayúdale a llegar a ellas.';
 }
@@ -62,7 +63,7 @@ function codeCtx(f) {
   let text = 'Código que está mirando' + (where ? ' (en «' + where + '»)' : '') + ':\n```\n' + src + '\n```';
   const out = f.querySelector('.ed-out pre'), con = f.querySelector('.stage .console'), nota = f.querySelector('.f-nota');
   if (nota) text += '\nNota del formulario: ' + nota.textContent.trim();
-  if (out) text += '\nSalida comprobada en Processing 4:\n' + out.textContent;
+  if (out) text += '\nSalida comprobada en Processing:\n' + out.textContent;
   if (con && con.textContent.trim()) text += '\nLo que ha salido al ejecutarlo en la página (Processing.js):\n' + con.textContent;
   f.querySelectorAll('.files textarea').forEach(ta => { text += '\nFichero data/' + ta.dataset.f + ' (puede haberlo editado):\n' + ta.value.slice(0, 3000); });
   return {kind: 'code', label: 'Código · ' + (tab && tab.textContent !== 'solución' ? tab.textContent : where || 'ejemplo').slice(0, 48), text};
@@ -79,7 +80,7 @@ function autoCtx() {
   if (v === 'examenes') {
     if (quick && curQ) return qCtx(curQ.q, curQ.picked, 'test rápido');
     if (curSim) return {kind: 'sim', label: curSim.titulo, text: simText()};
-    return {kind: 'sims', label: 'Exámenes de prueba', text: 'Está en la lista de exámenes de prueba: tres exámenes de 4 ejercicios (funciones 2 p, cambio de estado 2,5 p, lectura de ficheros 2,5 p, objetos 3 p) con el formato del parcial 1, que se hacen en 60 minutos, y un test rápido de 20 preguntas en 20 minutos.'};
+    return {kind: 'sims', label: 'Exámenes de prueba', text: 'Está en la lista de exámenes de prueba. Primero, el taller de repaso del profesor (dossier de los Talleres 4 y 9, 2 horas): parte A funciones con retorno (A1–A4), B escribir una clase (B1–B3), C leer, completar y arreglar código (C1–C6) y E teoría (E1–E5), con las pistas del dossier; es el formato real del examen. Después, tres exámenes de prueba hechos antes del dossier con el formato del parcial 1 (funciones 2 p, cambio de estado 2,5 p, lectura de ficheros 2,5 p, objetos 3 p, 60 minutos) y un test rápido de 20 preguntas en 20 minutos.'};
   }
   if (v === 'calendario') return {kind: 'cal', label: 'Calendario y plan de estudio', text: 'Plan de estudio que ve en la página (marcado [hecho] lo que ya ha hecho):\n' + planText() + '\n\nFechas del curso:\n' + DATES.map(d => d[0] + ' (' + d[1] + '): ' + d[2]).join('\n')};
   return {kind: 'inicio', label: 'Inicio', text: 'Página de inicio de la web de estudio.\n' + $$('#v-inicio .card').map(toText).join('\n\n')};
@@ -98,7 +99,7 @@ const SUG = {
   ex: ['Dame una pista', 'Revisa mi respuesta', '¿Cuántos puntos sacaría?', 'Explícame la solución paso a paso']
 };
 const RULES = () => 'Eres el tutor de Fundamentos de Programación (1.º del Grado en Ingeniería de Diseño Industrial, Elisava) de un estudiante que prepara el segundo examen parcial. Hoy es ' + fmt(today()) + '; la fecha probable del examen es el ' + fmt(pd(S.examDate)) + ' (sin confirmar). ' +
-  'Entran: funciones y paso de parámetros, funciones con retorno, cambio de estado y eventos (mousePressed, keyPressed), lectura de ficheros (BufferedReader con try/catch, loadStrings, split, int() y float()), programación orientada a objetos (clase, atributos, constructor, métodos, new, arrays de objetos, getters y setters) y esquemas de búsqueda. El examen probablemente es escrito, como el parcial 1: escribir código y decir qué sale por consola.\n' +
+  'Entran: funciones y paso de parámetros, funciones con retorno, cambio de estado y eventos (mousePressed, keyPressed), lectura de ficheros (BufferedReader con try/catch, loadStrings, split, int() y float()), programación orientada a objetos (clase, atributos, constructor, métodos, new, arrays de objetos, getters y setters) y esquemas de búsqueda. Formato del parcial, según el dossier del taller de repaso que ha dado el profesor (Talleres 4 y 9; ejercicios del mismo tipo y con los mismos puntos que los exámenes de los dos últimos cursos): A) una función con retorno, 1,5 a 2 p (0,5 por recibir lo que pide, un número o un array; 0,5 por devolver el valor; 0,5 por escribir por consola lo que pide); B) escribir una clase entera y el programa (setup y draw) que la usa, 2,5 a 3 p; C) leer, completar y arreglar código: describir una clase, completar un programa, detectar un error y arreglarlo y decir qué saldrá por consola, 4 p; E) dos preguntas de teoría de 1 p, siempre con una explicación corta y un ejemplo de código. Unos 10 minutos por punto. El test del bloque 1 (parte D) sale en el final y en la recuperación, no en el parcial.\n' +
   'Responde en el idioma en que te escriba (normalmente español), claro y breve, para alguien que empieza a programar. Usa Processing 4 en modo Java y el estilo de sus apuntes. Pon el código en bloques ```processing. Si su código tiene errores, di en qué línea y por qué. Cuando digas qué sale por consola, sigue el programa paso a paso; recuerda que Processing escribe los float con un decimal como mínimo (5.0) y que la división entre int es entera. ' +
   'No inventes datos de la asignatura (fechas, formato del examen, notas, lo que ha dicho el profesor): si no están en el contexto, dile que lo confirme en clase o en el aula virtual.\n' +
   'Entre <contexto> y </contexto> va lo que el estudiante tiene en pantalla en la web de estudio cuando pregunta.';

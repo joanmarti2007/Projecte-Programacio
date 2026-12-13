@@ -372,3 +372,39 @@ q('bus05', 'bus', '¿Qué sale por consola?',
 q('bus06', 'bus', 'En una búsqueda del máximo, ¿qué hay que guardar además del valor si después necesitas saber de qué elemento es?',
   ['Su posición (el índice i) en otra variable', 'Nada más', 'La longitud del array', 'El valor anterior'], 0,
   'Dos variables: <code>maximo</code> y <code>posMax</code>. Cuando <code>v[i] > maximo</code>, actualizas las dos. Con la posición, luego sabes el nombre del alumno o qué comida es.')
+
+# ------------------------------------------------------------------ TEST DEL BLOQUE 1 (dossier del taller de repaso, parte D)
+# Sale en el final y en la recuperación, no en el parcial.
+def d(id, pregunta, code, o, e, run=True):
+    r = None
+    if run:
+        r = 'void setup() {\n' + '\n'.join('  ' + l for l in code.split('\n')) + '\n  exit();\n}'
+    q(id, 'b1', pregunta, o, 0, e, code=code, run=r)
+
+d('d01', '¿Qué escribe?', 'int a = 10;\na += 3;\na = a % 4;\nprintln(a);', ['1', '3', '13', '3,25'],
+  '<code>a += 3</code> deja 13, y <code>%</code> es el resto de la división: 13 entre 4 da 3 y sobra 1.')
+d('d02', '¿Qué escribe?', 'int x = 4;\nx *= 3;\nx++;\nprintln(x);', ['13', '7', '12', '16'],
+  '<code>x *= 3</code> es <code>x = x * 3</code>: 12. Después <code>x++</code> suma 1: 13.')
+d('d03', '¿Qué escribe?', 'float b = 5 / 2;\nprintln(b);', ['2.0', '2.5', '3.0', 'Da error'],
+  '<code>5 / 2</code> son dos enteros: la división es entera y da 2. Después se guarda en un float, que se escribe 2.0. Para tener 2.5 haría falta <code>5.0 / 2</code>.')
+d('d04', '¿Qué escribe?', 'for (int i = 0; i < 7; i += 2) {\n  print(i + " ");\n}', ['0 2 4 6', '0 2 4 6 8', '2 4 6', '0 1 2 3 4 5 6'],
+  'Empieza en 0 y suma 2 cada vez: 0, 2, 4, 6. El 8 ya no cumple <code>i < 7</code>.')
+d('d05', '¿Qué escribe?', 'int n = 1;\nwhile (n < 20) {\n  n = n * 3;\n}\nprintln(n);', ['27', '9', '20', 'No acaba nunca'],
+  'n pasa por 3, 9 y 27. Con 27 ya no se cumple <code>n < 20</code> y sale del bucle.')
+d('d06', '¿Qué escribe?', 'int[] v = {2, 4, 6, 8};\nprintln(v[1] + v[3]);', ['12', '6', '10', 'Da error'],
+  'Los índices empiezan en 0: <code>v[1]</code> es 4 y <code>v[3]</code> es 8. 4 + 8 = 12.')
+d('d07', '¿Qué pasa?', 'int[] v = {2, 4, 6, 8};\nprintln(v[4]);', ['Da error', 'Escribe 8', 'Escribe 0', 'Escribe null'],
+  'El array tiene 4 casillas, de la 0 a la 3. <code>v[4]</code> no existe: ArrayIndexOutOfBoundsException.', run=False)
+d('d08', '¿Qué vale r?', 'boolean r = (5 > 3) && !(2 == 2);\nprintln(r);', ['false', 'true', 'Da error', 'Depende'],
+  '<code>5 > 3</code> es true y <code>!(2 == 2)</code> es !true, es decir, false. true && false da false.')
+d('d09', '¿Qué escribe?', 'int x = 15;\nif (x > 10) { println("A"); }\nelse if (x > 5) { println("B"); }\nelse { println("C"); }', ['A', 'B', 'A y B', 'C'],
+  'Se cumple la primera condición y escribe A. En un if / else if solo se ejecuta el primer bloque que se cumple, aunque 15 también sea mayor que 5.')
+d('d10', 'Un número entero al azar del 1 al 100. ¿Qué línea lo hace?', None,
+  ['int r = (int) random(1, 101);', 'int r = random(1, 100);', 'int r = int(random(100));', 'float r = random(1, 100);'],
+  '<code>random(1, 101)</code> da un float de 1 a 100,999…; al pasarlo a int se queda de 1 a 100. <code>random()</code> devuelve float y no se puede guardar en un int sin convertirlo; <code>int(random(100))</code> va de 0 a 99, y la última no es entera.', run=False)
+d('d11', '¿Dónde se dibuja el cuadrado?', 'rect(0, height - 50, 50, 50);', ['Abajo a la izquierda', 'Arriba a la izquierda', 'Arriba a la derecha', 'Abajo a la derecha'],
+  'x = 0 es el borde izquierdo y y = height − 50 deja el cuadrado de 50 pegado al borde de abajo: la y crece hacia abajo.', run=False)
+d('d12', '¿Qué hace noLoop()?', 'void setup() {\n  size(400, 400);\n  noLoop();\n}', ['draw() se ejecuta una sola vez', 'draw() no se ejecuta nunca', 'El programa se cierra', 'setup() se repite'],
+  'Con <code>noLoop()</code>, <code>draw()</code> se ejecuta una vez y se para. Con <code>loop()</code> vuelve a repetirse.', run=False)
+d('d13', 'La clase se llama Heli. ¿Cómo se declara una variable para guardar un Heli?', None, ['Heli h;', 'h Heli;', 'Heli h();', 'new Heli h;'],
+  'Como cualquier variable: primero el tipo (la clase) y después el nombre. El objeto se crea después con <code>h = new Heli(...);</code>', run=False)

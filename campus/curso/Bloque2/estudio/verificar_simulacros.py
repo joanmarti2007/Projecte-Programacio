@@ -1,12 +1,17 @@
 import sys, os, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from simulacros import SIMS
+from taller import TALLER
+SIMS = [TALLER] + SIMS
+SOLO = sys.argv[1] if len(sys.argv) > 1 else ''
 here = os.path.dirname(os.path.abspath(__file__))
 base = os.path.join(here, '..', 'vs')
 ok = bad = 0
 for S in SIMS:
     for e in S['ej']:
         pr = e['prueba']
+        if not pr or not e['id'].startswith(SOLO):
+            continue
         d = os.path.join(base, e['id']); os.makedirs(os.path.join(d, 'data'), exist_ok=True)
         for nombre, contenido in pr.get('datos', []):
             open(os.path.join(d, 'data', nombre), 'w', encoding='utf-8').write(contenido)
