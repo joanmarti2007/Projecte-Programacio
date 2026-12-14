@@ -1,0 +1,6 @@
+grupo.json    -> nombres del grupo, playa y fecha
+muestreo.csv  -> una fila por punto de muestreo con coordenadas GPS (Google Maps) y nº de piezas
+densidad.csv  -> una fila por pieza (10 micro + 10 meso).
+                 flota_en = primera solución en la que FLOTA: 1.0 (agua), 1.1, 1.2,
+                 o ">1.2" si se hunde en todas.
+fotos/        -> fotos con regla (para ImageJ), fotos de la playa, muestrario...
