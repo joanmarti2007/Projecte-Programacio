@@ -22,3 +22,6 @@ t = open('plantilla.html', encoding='utf-8').read()
 out = t.replace('__TOC__', toc).replace('__APUNTES__', body).replace('__DATA__', js)
 open('../programacion_parcial2.html', 'w', encoding='utf-8').write(out)
 print(len(out), len(qs), len(a.F), len(a.APUNTES))
+# Versión web independiente (sin Claude): documento completo para GitHub Pages o para abrir el fichero.
+web = out.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+open('../web/index.html', 'w', encoding='utf-8').write('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n</head>\n<body>\n' + web + '\n</body>\n</html>\n')
