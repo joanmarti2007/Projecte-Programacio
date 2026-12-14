@@ -114,29 +114,40 @@ for c in sorted(glob.glob(str(S / "imagej" / "*_resultados.csv"))):
                    img3=S / "imagej" / f"{n}_3_histograma.png"))
 
 # --- Cifras clave ---
-N_micro = sum(int(z.get("microplasticos") or 0) for z in zonas)
-N_meso = sum(int(z.get("mesoplasticos") or 0) for z in zonas)
+N_micro = sum(int(z.get("microplasticos") or 0) for z in zonas) or sum(p["tipo"].startswith("micro") for p in piezas)
+N_meso = sum(int(z.get("mesoplasticos") or 0) for z in zonas) or sum(p["tipo"].startswith("meso") for p in piezas)
+n_fr = collections.Counter(frac(p) for p in piezas)
 tot = len(piezas) or 1
 pct_flota = 100 * sum(frac(p) == "1.0" for p in piezas) / tot
-fotos_extra = [f for f in sorted(glob.glob(str(F / "*"))) if os.path.basename(f).split(".")[0] != "mapa"
-               and f.lower().endswith((".jpg", ".jpeg", ".png"))]
+PIES = json.load(open(D / "pies_foto.json", encoding="utf-8")) if (D / "pies_foto.json").exists() else {}
+fotos_dens = sorted(glob.glob(str(F / "densidad_*.*")))
 
 T = dict(  # textos por defecto; se pueden sobrescribir con datos/textos.json
     abstract=(f"Se recogieron micro- (<5 mm) y mesoplásticos (5–25 mm) en {len(zonas)} puntos de la playa de "
               f"{grupo['playa']} (Barcelona). Las partículas se contaron y midieron con ImageJ (diámetro de Feret) "
               f"y se separaron por densidad mediante flotación en agua y dos soluciones de NaCl (1,1 y 1,2 g/cm³). "
-              f"El {pct_flota:.0f} % de las piezas flotó en agua (<1 g/cm³), lo que apunta a poliolefinas (PE y PP), "
-              f"coherente con que los plásticos que llegan a la arena son los que flotan en el mar."),
-    discusion=("La mayoría de fragmentos que llegan a la playa son los que flotan en agua de mar (≈1,025 g/cm³): "
-               "PE y PP, los polímeros más usados en envases. Los plásticos más densos (PET, PVC) tienden a "
-               "hundirse cerca de la fuente y aparecen menos en la arena, salvo si contienen aire o están "
-               "colonizados por organismos. La separación por densidad solo acota familias de polímeros: "
-               "aditivos, cargas, burbujas de aire atrapadas y biofilm alteran la densidad aparente, por lo que "
-               "habría que confirmar con otros ensayos (llama, Beilstein, FTIR). En ImageJ, las partículas que se "
-               "tocan se cuentan como una sola y las muy oscuras o transparentes se confunden con el fondo, lo que "
-               "subestima N y sobrestima el tamaño medio."),
+              + (f"El {pct_flota:.0f} % de las piezas flotó en agua (<1 g/cm³), lo que apunta a poliolefinas (PE y PP)."
+               if pct_flota >= 50 else
+               f"Ninguna pieza flotó en agua; la mayoría tiene una densidad de 1,0–1,1 g/cm³ (PS/ABS) y "
+               f"{n_fr.get('>1.2', 0)} supera 1,2 g/cm³ (PET/PVC).")),
+    discusion=(("La mayoría de fragmentos flotó en agua (<1 g/cm³), lo que apunta a PE y PP, los polímeros más "
+                "usados en envases y los que flotan en agua de mar (≈1,025 g/cm³), por lo que el oleaje los deposita en la arena. "
+                if pct_flota >= 50 else
+                f"Ningún fragmento flotó en agua del grifo, así que no encontramos PE ni PP, los polímeros más abundantes en "
+                f"los estudios de playas. {n_fr.get('1.1', 0)} de las {len(piezas)} piezas flotaron a 1,1 g/cm³ "
+                f"(compatibles con PS o ABS), {n_fr.get('1.2', 0)} a 1,2 g/cm³ (PA, PMMA) y {n_fr.get('>1.2', 0)} se hundieron "
+                "en todas las soluciones (PET, PVC). Son fragmentos rígidos y de colores vivos, típicos de objetos duros "
+                "(juguetes de playa, tapones, carcasas, vasos de PS) más que de films o envases blandos. Al ser más densos que "
+                "el agua de mar, es probable que se hayan fragmentado en la propia playa o que el oleaje los haya arrastrado "
+                "por el fondo de la zona de rompiente hasta la orilla. " if piezas else "")
+               + "La separación por densidad solo acota familias de polímeros: aditivos y cargas minerales (CaCO₃, talco, "
+               "pigmentos) aumentan la densidad, y las burbujas de aire o la arena incrustada en las grietas la alteran, por lo "
+               "que habría que confirmar con otros ensayos (llama, Beilstein, FTIR). Si la sal no se disuelve del todo, la "
+               "solución queda por debajo de la densidad prevista. En ImageJ, las partículas que se tocan se cuentan como una "
+               "sola y las transparentes se confunden con el fondo, lo que subestima N y sobrestima el tamaño medio."),
     conclusiones=(f"Se identificaron {N_micro} microplásticos y {N_meso} mesoplásticos en {len(zonas)} puntos de "
-                  f"muestreo. El {pct_flota:.0f} % de las piezas tiene densidad <1 g/cm³ (PE/PP). El análisis de "
+                  f"muestreo. " + (f"El {pct_flota:.0f} % de las piezas tiene densidad <1 g/cm³ (PE/PP). " if pct_flota >= 50 else
+                  f"Ninguna tiene densidad <1 g/cm³: predominan polímeros de 1,0–1,1 g/cm³ (PS/ABS). ") + "El análisis de "
                   "imagen con ImageJ permite contar y medir de forma rápida y reproducible, siempre que la foto "
                   "tenga un fondo uniforme y las partículas estén separadas. La presencia de fragmentos secundarios "
                   "(con bordes erosionados y decolorados) indica la degradación de residuos mayores mal gestionados."),
@@ -176,7 +187,7 @@ def tabla_zonas():
     h = "<table><tr><th>Zona</th><th>Descripción</th><th>Coordenadas GPS</th><th>Micro</th><th>Meso</th></tr>"
     for z in zonas:
         h += (f'<tr><td>{e(z["zona"])}</td><td>{e(z["descripcion"])}</td><td>{float(z["lat"]):.5f} N, {float(z["lon"]):.5f} E</td>'
-              f'<td>{e(z["microplasticos"])}</td><td>{e(z["mesoplasticos"])}</td></tr>')
+              f'<td>{e(z["microplasticos"] or "—")}</td><td>{e(z["mesoplasticos"] or "—")}</td></tr>')
     return h + "</table>"
 
 
@@ -257,7 +268,11 @@ autores = "<br>".join(e(a) for a in grupo["autores"])
 ij_figs = "".join(
     f'<div class="row3">{fig(r["img1"], f"Foto original con escala — {e(r["nombre"])}")}'
     f'{fig(r["img2"], f"Partículas detectadas (N = {r["N"]})")}{fig(r["img3"], "Histograma del diámetro de Feret")}</div>'
+    + (f'<div class="row2">{fig(F / (r["nombre"] + "_imagej_outlines.jpg"), "Captura de ImageJ: contornos y numeración (Analyze Particles).")}'
+       f'{fig(F / (r["nombre"] + "_imagej_histograma.jpg"), "Captura de ImageJ: Analyze › Distribution (Feret).")}</div>'
+       if (F / (r["nombre"] + "_imagej_outlines.jpg")).exists() else "")
     for r in ij)
+dens_figs = ('<div class="row3">' + "".join(fig(f, e(PIES.get(os.path.basename(f), os.path.basename(f)))) for f in fotos_dens) + "</div>") if fotos_dens else ""
 mem = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Memoria Reto 3</title><style>{CSS}
 @page{{size:A4;margin:18mm 17mm 18mm 17mm}} body{{font-size:10.5pt;line-height:1.45}}
 h2{{font-size:15pt;color:#1a365d;border-bottom:2px solid #1a365d;padding-bottom:3px;margin-top:1.2em}} h3{{font-size:11pt;margin-top:.9em}}
@@ -265,7 +280,7 @@ h2{{font-size:15pt;color:#1a365d;border-bottom:2px solid #1a365d;padding-bottom:
 .row2{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;break-inside:avoid}} table{{font-size:9pt;margin:6px 0;break-inside:avoid}}
 .cover{{height:255mm;display:flex;flex-direction:column;justify-content:space-between}}
 .cover h1{{font-size:28pt;line-height:1.15;color:#1a365d}} .kpi{{display:flex;gap:10px;margin:10px 0}} .kpi div{{flex:1;background:#ebf4ff;padding:8px;border-radius:6px;text-align:center}}
-.kpi b{{display:block;font-size:18pt;color:#1a365d}} figure{{break-inside:avoid}}
+.kpi b{{display:block;font-size:18pt;color:#1a365d}} figure{{break-inside:avoid}} .cover img{{max-height:140mm;width:auto;margin:0 auto}} .fmap img{{max-height:125mm;width:auto;margin:0 auto}}
 </style></head><body>
 <section class="cover"><div><p style="letter-spacing:.15em;color:#4a5568">ELISAVA · {e(grupo['asignatura']).upper()} · RETO 3</p>
 <h1>{e(grupo['titulo'])}</h1><p style="font-size:13pt">Playa de {e(grupo['playa'])}</p></div>
@@ -281,14 +296,14 @@ h2{{font-size:15pt;color:#1a365d;border-bottom:2px solid #1a365d;padding-bottom:
 <h2 class="pb">4. Resultados y discusión</h2>
 <div class="kpi"><div><b>{N_micro}</b>microplásticos</div><div><b>{N_meso}</b>mesoplásticos</div><div><b>{len(zonas)}</b>puntos de muestreo</div><div><b>{pct_flota:.0f} %</b>flota en agua</div></div>
 <h3>4.1 Localización y recuento</h3><p><i>Tabla 1. Puntos de muestreo y número de piezas recogidas.</i></p>{tabla_zonas()}
-{fig(mapa, "Figura 1. Mapa de los puntos de muestreo.", "max-width:70%;margin:auto")}
+<div class="fmap">{fig(mapa, "Figura 1. Mapa de los puntos de muestreo (imagen: Esri World Imagery).")}</div>
 <h3>4.2 Análisis de partículas con ImageJ</h3><p><i>Tabla 2. Resultados del análisis de partículas.</i></p>{tabla_ij() if ij else "<p>(pendiente)</p>"}
 {ij_figs}
 <h3>4.3 Separación por densidad</h3><p><i>Tabla 3. Clasificación por fracciones de densidad y polímeros compatibles.</i></p>{tabla_frac()}
 <div class="row2">{fig(G / "densidades.png", "Figura. Nº de piezas en cada fracción de densidad.")}{fig(G / "referencia_densidades.png", "Figura. Densidades de referencia y soluciones utilizadas [7].")}</div>
+{dens_figs}
 <p><i>Tabla 4. Detalle de las piezas analizadas.</i></p>{tabla_piezas()}
 <h3>4.4 Discusión</h3><p>{e(T['discusion'])}</p>
-{''.join(fig(f, '') for f in fotos_extra[:4]) and '<div class="row2">' + ''.join(fig(f, 'Figura. ' + e(os.path.basename(f).rsplit('.',1)[0].replace('_',' '))) for f in fotos_extra[:4]) + '</div>'}
 <h2 class="pb">5. Conclusiones</h2><p>{e(T['conclusiones'])}</p>
 <h2>6. Referencias bibliográficas</h2>{REFS}
 </body></html>"""
@@ -315,7 +330,7 @@ desde el mar o se forman en la propia arena al fragmentarse residuos mayores por
 de qué tamaño y de qué polímeros son?</p><h2>Método</h2><p><b>1.</b> Muestreo georreferenciado en {len(zonas)} puntos ·
 <b>2.</b> Recuento y Feret con ImageJ · <b>3.</b> Flotación en agua y NaCl (1,0 · 1,1 · 1,2 g/cm³)</p></div>
 <div class="card mp"><h2>Puntos de muestreo</h2>{fig(mapa, "")}</div>
-<div class="card span ij"><h2>Análisis de partículas · ImageJ</h2>{f'<div class="row3">{fig(r0["img1"], "Foto con escala")}{fig(r0["img2"], f"Threshold y recuento (N = {r0["N"]})")}{fig(r0["img3"], "Distribución del diámetro de Feret")}</div>' if r0 else '(pendiente)'}</div>
+<div class="card span ij"><h2>Análisis de partículas · ImageJ</h2>{f'<div class="row3">{fig(r0["img1"], "Foto con escala")}{fig(F / (r0["nombre"] + "_imagej_outlines.jpg") if (F / (r0["nombre"] + "_imagej_outlines.jpg")).exists() else r0["img2"], f"ImageJ: contornos y recuento (N = {r0["N"]})")}{fig(r0["img3"], "Distribución del diámetro de Feret")}</div>' if r0 else '(pendiente)'}</div>
 <div class="card span"><h2>Separación por densidad</h2><div class="dens">{fig(G / "densidades.png", "")}{fig(G / "referencia_densidades.png", "")}</div>{tabla_frac()}
 <p style="font-size:14pt"><b>¿Por qué?</b> {e(T['discusion'].split('. ')[0])}.</p></div>
 <div class="card span"><h2>Conclusiones</h2><p>{e(T['conclusiones'])}</p></div>

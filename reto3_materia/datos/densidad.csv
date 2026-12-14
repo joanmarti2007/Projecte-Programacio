@@ -1,3 +1,10 @@
 muestra,tipo,zona,color,forma,flota_en
-M01,micro,Z1,blanco,fragmento,1.0
-M02,meso,Z2,azul,film,1.1
+ME1,meso,,azul claro,fragmento rígido,1.1
+ME2,meso,,naranja,fragmento rígido (curvado),>1.2
+ME3,meso,,blanco,fragmento rígido,1.1
+ME4,meso,,turquesa,fragmento rígido,1.1
+ME5,meso,,azul,fragmento rígido,1.1
+ME6,meso,,verde,fragmento rígido,1.2
+ME7,meso,,azul claro,fragmento rígido,1.2
+ME8,meso,,transparente,fragmento rígido,1.1
+ME9,meso,,amarillo verdoso,fragmento rígido (plano),1.1
