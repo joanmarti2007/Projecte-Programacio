@@ -3,9 +3,10 @@
   "asignatura": "Materia",
   "grupo": "Taller 4",
   "autores": [
-    "NOMBRE APELLIDO 1",
-    "NOMBRE APELLIDO 2",
-    "NOMBRE APELLIDO 3"
+    "Joan Martí",
+    "Martio Cuellar",
+    "Pere Moles",
+    "Miquel Franco"
   ],
   "curso": "Curso 2026-2027, 1º GEDI",
   "profesores": [
@@ -16,5 +17,5 @@
     "Pau Tubau"
   ],
   "playa": "la Barceloneta",
-  "fecha_muestreo": "DD/MM/2026"
+  "fecha_muestreo": ""
 }

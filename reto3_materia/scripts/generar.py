@@ -114,6 +114,16 @@ for c in sorted(glob.glob(str(S / "imagej" / "*_resultados.csv"))):
                    img2=S / "imagej" / f"{n}_2_particulas.png",
                    img3=S / "imagej" / f"{n}_3_histograma.png"))
 
+# --- Piezas por zona ---
+if zonas and any(z.get("piezas") for z in zonas):
+    fig_, ax = plt.subplots(figsize=(6.4, 3.2), dpi=200)
+    b = ax.bar([z["zona"] for z in zonas], [int(z["piezas"] or 0) for z in zonas], color="#2b6cb0", edgecolor="white")
+    ax.bar_label(b, [f"N = {int(z['piezas'] or 0)}" for z in zonas], fontsize=8, padding=2)
+    ax.set_ylabel("Nº de piezas"); ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title("Partículas recogidas en cada punto de muestreo", fontsize=10)
+    fig_.tight_layout(); fig_.savefig(G / "piezas_por_zona.png"); plt.close(fig_)
+
 # --- Histograma conjunto de Feret ---
 if ij:
     fig_, ax = plt.subplots(figsize=(6.4, 3.6), dpi=200)
@@ -207,11 +217,12 @@ def tabla_piezas():
 
 
 def tabla_zonas():
-    h = "<table><tr><th>Zona</th><th>Descripción</th><th>Coordenadas GPS</th><th>Micro</th><th>Meso</th></tr>"
+    h = "<table><tr><th>Zona</th><th>Descripción</th><th>Coordenadas GPS</th><th>Nº de piezas (N)</th></tr>"
     for z in zonas:
         h += (f'<tr><td>{e(z["zona"])}</td><td>{e(z["descripcion"])}</td><td>{float(z["lat"]):.5f} N, {float(z["lon"]):.5f} E</td>'
-              f'<td>{e(z["microplasticos"] or "—")}</td><td>{e(z["mesoplasticos"] or "—")}</td></tr>')
-    return h + "</table>"
+              f'<td>{e(z.get("piezas") or "—")}</td></tr>')
+    tot_z = sum(int(z.get("piezas") or 0) for z in zonas)
+    return h + f"<tr><th colspan=3>Total</th><th>{tot_z}</th></tr></table>"
 
 
 def tabla_ij():
@@ -268,7 +279,7 @@ METODOS = f"""<h3>Materiales y equipos</h3>
 <li>Laboratorio: vasos de precipitados, agua del grifo, NaCl, balanza, varilla, pinzas, papel absorbente, fondo negro mate y regla para las fotos.</li>
 <li>Software: ImageJ (versión online ij.imjoy.io) para el análisis de partículas; hoja de cálculo para las tablas y gráficas.</li></ul>
 <h3>Toma de muestras</h3>
-<p>El {e(grupo['fecha_muestreo'])} se muestreó la playa de {e(grupo['playa'])} en {len(zonas)} puntos (Tabla 1), desde la orilla
+<p>{('El ' + e(grupo['fecha_muestreo']) + ' se') if grupo.get('fecha_muestreo') else 'Se'} muestreó la playa de {e(grupo['playa'])} en {len(zonas)} puntos (Tabla 1), desde la orilla
 hasta la zona seca, registrando las coordenadas GPS de cada uno con Google Maps. En cada punto se tamizó la capa superficial de
 arena (≈2 cm) y se recogieron con pinzas los fragmentos de plástico visibles, guardándolos en bolsas etiquetadas por zona.</p>
 <h3>Separación de micro y mesoplásticos</h3>
@@ -320,6 +331,7 @@ h2{{font-size:15pt;color:#1a365d;border-bottom:2px solid #1a365d;padding-bottom:
 <div class="kpi"><div><b>{N_micro}</b>microplásticos</div><div><b>{N_meso}</b>mesoplásticos</div><div><b>{len(zonas)}</b>puntos de muestreo</div><div><b>{pct_flota:.0f} %</b>flota en agua</div></div>
 <h3>4.1 Localización y recuento</h3><p><i>Tabla 1. Puntos de muestreo y número de piezas recogidas.</i></p>{tabla_zonas()}
 <div class="fmap">{fig(mapa, "Figura 1. Mapa de los puntos de muestreo (imagen: Esri World Imagery).")}</div>
+{fig(G / "piezas_por_zona.png", "Figura 2. Número de partículas recogidas en cada zona.", "max-width:70%;margin:auto")}
 <h3>4.2 Análisis de partículas con ImageJ</h3><p><i>Tabla 2. Resultados del análisis de partículas.</i></p>{tabla_ij() if ij else "<p>(pendiente)</p>"}
 {ij_figs}
 {fig(G / "feret_total.png", "Figura. Distribución conjunta del diámetro de Feret; la línea marca el límite de 5 mm entre micro y mesoplásticos.", "max-width:75%;margin:auto") if ij else ""}
@@ -353,7 +365,7 @@ footer{{position:absolute;bottom:0;width:420mm;padding:5mm 14mm;font-size:10pt;c
 desde el mar o se forman en la propia arena al fragmentarse residuos mayores por la radiación UV y la abrasión. ¿Cuántos hay,
 de qué tamaño y de qué polímeros son?</p><h2>Método</h2><p><b>1.</b> Muestreo georreferenciado en {len(zonas)} puntos ·
 <b>2.</b> Recuento y Feret con ImageJ · <b>3.</b> Flotación en agua y NaCl (1,0 · 1,1 · 1,2 g/cm³)</p></div>
-<div class="card mp"><h2>Puntos de muestreo</h2>{fig(mapa, "")}</div>
+<div class="card mp"><h2>Puntos de muestreo</h2><div class="dens" style="align-items:center">{fig(mapa, "")}{fig(G / "piezas_por_zona.png", "")}</div></div>
 <div class="card span ij"><h2>Análisis de partículas · ImageJ</h2><div class="row4">{"".join(
     fig(F / (r["nombre"] + "_imagej_outlines.jpg") if (F / (r["nombre"] + "_imagej_outlines.jpg")).exists() else r["img2"],
         f'{r["nombre"].capitalize()}: N = {r["N"]}, Feret medio {r["media"]:.2f} mm') for r in ij[::-1])}

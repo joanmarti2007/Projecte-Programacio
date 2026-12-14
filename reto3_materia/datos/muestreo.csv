@@ -1,5 +1,5 @@
-zona,descripcion,lat,lon,microplasticos,mesoplasticos,foto
-Z1,arena seca junto al paseo (sur del espigón),41.37693,2.19132,,,
-Z2,zona intermedia cerca de la orilla,41.37819,2.19239,,,
-Z3,zona intermedia,41.37877,2.19254,,,
-Z4,orilla (extremo norte),41.38096,2.19417,,,
+zona,descripcion,lat,lon,piezas
+Z1,arena seca junto al paseo (sur del espigón),41.37693,2.19132,3
+Z2,zona intermedia cerca de la orilla,41.37819,2.19239,6
+Z3,zona intermedia,41.37877,2.19254,7
+Z4,orilla (extremo norte),41.38096,2.19417,6

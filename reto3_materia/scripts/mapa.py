@@ -37,7 +37,7 @@ for z, (px, py) in zip(zonas, P):
     X, Y = px - x0, py - y0
     ax.scatter([X], [Y], s=260, color="#e53e3e", edgecolor="white", linewidth=2, zorder=3)
     ax.text(X, Y, z["zona"].replace("Z", ""), color="white", fontsize=9, fontweight="bold", ha="center", va="center", zorder=4)
-    ax.annotate(f'{z["zona"]}\n{float(z["lat"]):.5f} N\n{float(z["lon"]):.5f} E', (X, Y), xytext=(16, -4),
+    ax.annotate(f'{z["zona"]}' + (f' · N = {z["piezas"]}' if z.get("piezas") else "") + f'\n{float(z["lat"]):.5f} N\n{float(z["lon"]):.5f} E', (X, Y), xytext=(16, -4),
                 textcoords="offset points", fontsize=8, color="white", va="center",
                 bbox=dict(fc="black", ec="none", alpha=0.55, pad=2.5))
 # barra de escala (100 m) y norte
