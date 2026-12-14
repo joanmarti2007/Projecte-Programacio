@@ -1,8 +1,8 @@
 muestra,tipo,zona,color,forma,flota_en
 ME1,meso,,azul claro,fragmento rígido,1.1
 ME2,meso,,naranja,fragmento rígido (curvado),>1.2
-ME3,meso,,blanco,fragmento rígido,1.1
-ME4,meso,,turquesa,fragmento rígido,1.1
+ME3,meso,,blanco,fragmento rígido,1.0
+ME4,meso,,turquesa,fragmento rígido,1.0
 ME5,meso,,azul,fragmento rígido,1.1
 ME6,meso,,verde,fragmento rígido,1.2
 ME7,meso,,azul claro,fragmento rígido,1.2
@@ -10,14 +10,14 @@ ME8,meso,,transparente,fragmento rígido,1.1
 ME9,meso,,amarillo verdoso,fragmento rígido (plano),1.1
 MI1,micro,,amarillo verdoso,fragmento,1.1
 MI2,micro,,azul claro,fragmento,1.1
-MI3,micro,,turquesa,fragmento alargado,1.1
+MI3,micro,,turquesa,fragmento alargado,1.0
 MI4,micro,,turquesa,fragmento,1.1
-MI5,micro,,amarillo verdoso,fragmento,1.1
+MI5,micro,,amarillo verdoso,fragmento,>1.2
 MI6,micro,,transparente,fragmento,1.1
 MI7,micro,,verde,fragmento,1.1
-MI8,micro,,amarillo,fragmento,>1.2
+MI8,micro,,amarillo,fragmento,1.1
 MI9,micro,,amarillo,fragmento,1.1
 MI10,micro,,azul claro,fragmento,1.1
-MI11,micro,,negro translúcido,film,1.1
+MI11,micro,,negro translúcido,film,1.0
 MI12,micro,,naranja,fragmento,1.1
-MI13,micro,,blanco,fragmento alargado,1.1
+MI13,micro,,blanco,fragmento alargado,1.0
