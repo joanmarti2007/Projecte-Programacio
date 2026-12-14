@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--min-area", type=float, default=0.05, help="mm², excluye artefactos")
     ap.add_argument("--max-area", type=float, default=1e9, help="mm²")
     ap.add_argument("--incluir-bordes", action="store_true", help="no excluir partículas que tocan el borde")
+    ap.add_argument("--cierre", type=int, default=3, help="radio (px) para cerrar contornos abiertos")
     ap.add_argument("--bins", type=int, default=12)
     ap.add_argument("--titulo", default="")
     a = ap.parse_args()
@@ -93,19 +94,22 @@ def main():
         x0, y0, w, h = map(int, a.roi.split(","))
         crop = img[y0:y0 + h, x0:x0 + w]
 
-    # Señal: brillo + saturación (las partículas de color oscuro también destacan sobre fondo negro)
-    hsv = color.rgb2hsv(crop)
-    gray = color.rgb2gray(crop)
-    sig = gray if a.fondo == "oscuro" else 1 - gray
-    sig = np.maximum(sig, hsv[..., 1] * hsv[..., 2])
-    # Subtract Background (≈ rolling ball): restar fondo suavizado
+    # Señal: diferencia de color (ΔE en CIELAB) respecto al color medio del fondo.
+    # Detecta igual las piezas claras, oscuras, de color o translúcidas.
+    lab_img = color.rgb2lab(crop)
+    bg_lab = np.median(lab_img.reshape(-1, 3), axis=0)
+    sig = np.sqrt(((lab_img - bg_lab) ** 2).sum(-1))
+    sig = filters.gaussian(sig, sigma=1.5)
+    # Subtract Background (≈ rolling ball): restar variaciones lentas de iluminación
     bg = filters.gaussian(sig, sigma=max(crop.shape[:2]) / 15)
-    sig = np.clip(sig - bg, 0, 1)
-    sig8 = (sig / (sig.max() or 1) * 255).astype(np.uint8)
+    sig = np.clip(sig - bg, 0, None)
+    sig8 = (np.clip(sig / np.percentile(sig, 99.9), 0, 1) * 255).astype(np.uint8)
     thr = a.thr if a.thr is not None else filters.threshold_otsu(sig8)
     mask = sig8 > thr
     mask = morphology.remove_small_objects(mask, max_size=3)
-    mask = morphology.remove_small_holes(mask, max_size=63)
+    mask = morphology.closing(mask, morphology.disk(a.cierre))
+    from scipy import ndimage
+    mask = ndimage.binary_fill_holes(mask)  # piezas translúcidas: rellenar el interior
     if not a.incluir_bordes:  # "Exclude on edges" de ImageJ
         from skimage.segmentation import clear_border
         mask = clear_border(mask, buffer_size=2)

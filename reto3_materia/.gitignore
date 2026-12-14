@@ -1,3 +1,5 @@
 campus/
 salida/
 __pycache__/
+fotos/*
+!fotos/mapa.png
