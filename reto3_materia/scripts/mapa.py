@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Mapa satélite (Esri World Imagery) con los puntos de datos/muestreo.csv -> fotos/mapa.png"""
-import csv, io, math, pathlib, sys, urllib.request
+import argparse, csv, glob, io, math, pathlib, urllib.request
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
 R = pathlib.Path(__file__).resolve().parent.parent
-Z = int(sys.argv[1]) if len(sys.argv) > 1 else 18
+ap = argparse.ArgumentParser()
+ap.add_argument("zoom", nargs="?", type=int, default=18)
+ap.add_argument("--aspect", type=float, help="ancho/alto deseado del recorte")
+ap.add_argument("--out", default="fotos/mapa.png")
+A = ap.parse_args()
+Z = A.zoom
+from matplotlib import font_manager
+for f in glob.glob(str(R / "fuentes" / "*.ttf")):
+    font_manager.fontManager.addfont(f)
+plt.rcParams["font.family"] = "IBM Plex Sans"
 zonas = list(csv.DictReader(open(R / "datos" / "muestreo.csv", encoding="utf-8")))
 URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 
@@ -21,6 +30,12 @@ P = [xy(float(z["lat"]), float(z["lon"])) for z in zonas]
 m = 220  # margen en píxeles
 x0, x1 = min(p[0] for p in P) - m, max(p[0] for p in P) + m
 y0, y1 = min(p[1] for p in P) - m, max(p[1] for p in P) + m
+if A.aspect:  # ampliar el lado corto hasta la proporción pedida
+    w, h = x1 - x0, y1 - y0
+    if w / h < A.aspect:
+        d = (h * A.aspect - w) / 2; x0, x1 = x0 - d, x1 + d
+    else:
+        d = (w / A.aspect - h) / 2; y0, y1 = y0 - d, y1 + d
 tx0, tx1, ty0, ty1 = int(x0 // 256), int(x1 // 256), int(y0 // 256), int(y1 // 256)
 mosaic = Image.new("RGB", ((tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256))
 for tx in range(tx0, tx1 + 1):
@@ -49,6 +64,6 @@ ax.annotate("N", xy=(W - 35, 30), xytext=(W - 35, 80), color="white", ha="center
             arrowprops=dict(arrowstyle="-|>", color="white", lw=2))
 ax.text(W - 6, H - 6, "Imagen: Esri, Maxar, Earthstar Geographics", color="white", fontsize=6, ha="right", va="bottom")
 plt.subplots_adjust(0, 0, 1, 1)
-out = R / "fotos" / "mapa.png"
+out = R / A.out
 out.parent.mkdir(exist_ok=True)
 fig.savefig(out); print("OK", out, img.size)
