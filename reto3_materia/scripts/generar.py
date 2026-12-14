@@ -109,9 +109,28 @@ for c in sorted(glob.glob(str(S / "imagej" / "*_resultados.csv"))):
     ij.append(dict(nombre=n, N=len(rows),
                    media=sum(fer) / len(fer) if fer else 0, mx=max(fer, default=0), mn=min(fer, default=0),
                    micro=sum(f < 5 for f in fer), meso=sum(5 <= f <= 25 for f in fer),
-                   img1=S / "imagej" / f"{n}_1_original_escala.png",
+                   img1=(F / f"{n}_escala_recorte.jpg") if (F / f"{n}_escala_recorte.jpg").exists() else S / "imagej" / f"{n}_1_original_escala.png",
+                   fer=fer,
                    img2=S / "imagej" / f"{n}_2_particulas.png",
                    img3=S / "imagej" / f"{n}_3_histograma.png"))
+
+# --- Histograma conjunto de Feret ---
+if ij:
+    fig_, ax = plt.subplots(figsize=(6.4, 3.6), dpi=200)
+    allf = [f for r in ij for f in r["fer"]]
+    bins = list(range(0, int(max(allf)) + 2))
+    cols = {"micro": "#4c8bd6", "meso": "#e08a3c"}
+    ax.hist([r["fer"] for r in ij], bins=bins, stacked=True, edgecolor="white",
+            color=[cols["micro" if "micro" in r["nombre"] else "meso"] for r in ij],
+            label=[f'{r["nombre"].capitalize()} (N = {r["N"]})' for r in ij])
+    ax.axvline(5, color="#c53030", ls="--", lw=1.2)
+    ax.text(5.1, ax.get_ylim()[1] * 0.95, "5 mm", color="#c53030", fontsize=8, va="top")
+    ax.set_xlabel("Diámetro de Feret (mm)"); ax.set_ylabel("Nº de partículas")
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, fontsize=8)
+    ax.set_title("Distribución de tamaños (diámetro de Feret)", fontsize=10)
+    fig_.tight_layout(); fig_.savefig(G / "feret_total.png"); plt.close(fig_)
+mal = [(r["nombre"], sum(f >= 5 for f in r["fer"]), r["N"]) for r in ij if "micro" in r["nombre"] and any(f >= 5 for f in r["fer"])]
 
 # --- Cifras clave ---
 N_micro = sum(int(z.get("microplasticos") or 0) for z in zonas) or sum(p["tipo"].startswith("micro") for p in piezas)
@@ -145,6 +164,10 @@ T = dict(  # textos por defecto; se pueden sobrescribir con datos/textos.json
                "que habría que confirmar con otros ensayos (llama, Beilstein, FTIR). Si la sal no se disuelve del todo, la "
                "solución queda por debajo de la densidad prevista. En ImageJ, las partículas que se tocan se cuentan como una "
                "sola y las transparentes se confunden con el fondo, lo que subestima N y sobrestima el tamaño medio."),
+    tamano=(" ".join(f"De las {n} partículas separadas como microplásticos, {k} tienen un diámetro de Feret de 5 mm o más, "
+                     "así que según la definición serían mesoplásticos pequeños. Al separarlas a ojo con la regla se tiende a "
+                     "medir la anchura y no la dimensión máxima, que es lo que mide el diámetro de Feret; el análisis de imagen "
+                     "corrige esta clasificación." for _, k, n in mal)),
     conclusiones=(f"Se identificaron {N_micro} microplásticos y {N_meso} mesoplásticos en {len(zonas)} puntos de "
                   f"muestreo. " + (f"El {pct_flota:.0f} % de las piezas tiene densidad <1 g/cm³ (PE/PP). " if pct_flota >= 50 else
                   f"Ninguna tiene densidad <1 g/cm³: predominan polímeros de 1,0–1,1 g/cm³ (PS/ABS). ") + "El análisis de "
@@ -299,11 +322,12 @@ h2{{font-size:15pt;color:#1a365d;border-bottom:2px solid #1a365d;padding-bottom:
 <div class="fmap">{fig(mapa, "Figura 1. Mapa de los puntos de muestreo (imagen: Esri World Imagery).")}</div>
 <h3>4.2 Análisis de partículas con ImageJ</h3><p><i>Tabla 2. Resultados del análisis de partículas.</i></p>{tabla_ij() if ij else "<p>(pendiente)</p>"}
 {ij_figs}
+{fig(G / "feret_total.png", "Figura. Distribución conjunta del diámetro de Feret; la línea marca el límite de 5 mm entre micro y mesoplásticos.", "max-width:75%;margin:auto") if ij else ""}
 <h3>4.3 Separación por densidad</h3><p><i>Tabla 3. Clasificación por fracciones de densidad y polímeros compatibles.</i></p>{tabla_frac()}
 <div class="row2">{fig(G / "densidades.png", "Figura. Nº de piezas en cada fracción de densidad.")}{fig(G / "referencia_densidades.png", "Figura. Densidades de referencia y soluciones utilizadas [7].")}</div>
 {dens_figs}
 <p><i>Tabla 4. Detalle de las piezas analizadas.</i></p>{tabla_piezas()}
-<h3>4.4 Discusión</h3><p>{e(T['discusion'])}</p>
+<h3>4.4 Discusión</h3><p>{e(T['tamano'])}</p><p>{e(T['discusion'])}</p>
 <h2 class="pb">5. Conclusiones</h2><p>{e(T['conclusiones'])}</p>
 <h2>6. Referencias bibliográficas</h2>{REFS}
 </body></html>"""
@@ -318,7 +342,7 @@ header p{{margin:0;font-size:15pt;opacity:.9}} main{{display:grid;grid-template-
 .card{{background:#fff;border-radius:4mm;padding:7mm;box-shadow:0 1px 3px rgba(0,0,0,.08)}} h2{{font-size:22pt;color:#1a365d}}
 .span{{grid-column:1/3}} .kpi{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}} .kpi div{{background:#ebf4ff;border-radius:3mm;padding:3mm;text-align:center;font-size:13pt}}
 .kpi b{{display:block;font-size:32pt;color:#1a365d}} .row3{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;align-items:start}} table{{font-size:11pt}}
-.card img{{max-height:66mm;width:auto;margin:0 auto}} .ij img{{max-height:88mm}} .mp img{{max-height:80mm}} .dens{{display:grid;grid-template-columns:1fr 1fr;gap:5mm}} .card p{{margin:.3em 0}}
+.card img{{max-height:66mm;width:auto;margin:0 auto}} .ij img{{max-height:88mm}} .mp img{{max-height:80mm}} .dens{{display:grid;grid-template-columns:1fr 1fr;gap:5mm}} .row4{{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:4mm;align-items:start}} .row4 img{{max-height:80mm}} .card p{{margin:.3em 0}}
 footer{{position:absolute;bottom:0;width:420mm;padding:5mm 14mm;font-size:10pt;color:#4a5568}}
 </style></head><body>
 <header><p style="letter-spacing:.2em;font-size:12pt">ELISAVA · MATERIA · RETO 3 · {e(grupo['grupo']).upper()}</p>
@@ -330,7 +354,10 @@ desde el mar o se forman en la propia arena al fragmentarse residuos mayores por
 de qué tamaño y de qué polímeros son?</p><h2>Método</h2><p><b>1.</b> Muestreo georreferenciado en {len(zonas)} puntos ·
 <b>2.</b> Recuento y Feret con ImageJ · <b>3.</b> Flotación en agua y NaCl (1,0 · 1,1 · 1,2 g/cm³)</p></div>
 <div class="card mp"><h2>Puntos de muestreo</h2>{fig(mapa, "")}</div>
-<div class="card span ij"><h2>Análisis de partículas · ImageJ</h2>{f'<div class="row3">{fig(r0["img1"], "Foto con escala")}{fig(F / (r0["nombre"] + "_imagej_outlines.jpg") if (F / (r0["nombre"] + "_imagej_outlines.jpg")).exists() else r0["img2"], f"ImageJ: contornos y recuento (N = {r0["N"]})")}{fig(r0["img3"], "Distribución del diámetro de Feret")}</div>' if r0 else '(pendiente)'}</div>
+<div class="card span ij"><h2>Análisis de partículas · ImageJ</h2><div class="row4">{"".join(
+    fig(F / (r["nombre"] + "_imagej_outlines.jpg") if (F / (r["nombre"] + "_imagej_outlines.jpg")).exists() else r["img2"],
+        f'{r["nombre"].capitalize()}: N = {r["N"]}, Feret medio {r["media"]:.2f} mm') for r in ij[::-1])}
+{fig(ij[-1]["img1"], "Foto con regla (microplásticos)") if ij else ""}{fig(G / "feret_total.png", "Distribución del diámetro de Feret")}</div></div>
 <div class="card span"><h2>Separación por densidad</h2><div class="dens">{fig(G / "densidades.png", "")}{fig(G / "referencia_densidades.png", "")}</div>{tabla_frac()}
 <p style="font-size:14pt"><b>¿Por qué?</b> {e(T['discusion'].split('. ')[0])}.</p></div>
 <div class="card span"><h2>Conclusiones</h2><p>{e(T['conclusiones'])}</p></div>

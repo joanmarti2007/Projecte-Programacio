@@ -1,3 +1,6 @@
-{"densidad_1_agua.jpg": "Agua del grifo (1,0 g/cm³): se hunden todas las piezas.",
+{
+ "densidad_1_agua.jpg": "Agua del grifo (1,0 g/cm³): se hunden todas las piezas.",
  "densidad_2_nacl_1-1.jpg": "NaCl 17,5 g/100 ml (1,1 g/cm³): flotan la mayoría.",
- "densidad_3_nacl_1-2.jpg": "NaCl 37,5 g/100 ml (1,2 g/cm³): solo se hunde la pieza naranja."}
+ "densidad_3_nacl_1-2.jpg": "NaCl 37,5 g/100 ml (1,2 g/cm³): solo se hunde la pieza naranja.",
+ "densidad_4_micro_nacl_1-2.jpg": "Microplásticos en NaCl 37,5 g/100 ml (1,2 g/cm³): flotan todos menos uno."
+}
