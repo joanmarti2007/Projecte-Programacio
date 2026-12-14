@@ -409,8 +409,8 @@ figcaption::before{{counter-increment:fig;content:"Figura " counter(fig) ". ";fo
 .abstract{{background:{SURF};border-left:3px solid {BLUE};padding:14px 16px;margin-bottom:22px}}
 .toc{{list-style:none;padding:0;margin:0}} .toc li{{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid {LINE}}}
 .toc .mono{{color:{BLUE};font-size:8pt;padding-top:2px}}
-.concl{{list-style:none;padding:0;counter-reset:c}} .concl li{{counter-increment:c;padding:9px 0 9px 34px;border-bottom:1px solid {LINE};position:relative;margin:0}}
-.concl li::before{{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:10px;font:500 8pt 'IBM Plex Mono';color:{BLUE}}}
+.concl{{list-style:none;padding:0;counter-reset:c}} .concl{{margin-bottom:28px}} .concl li{{counter-increment:c;padding:10px 0 10px 34px;border-bottom:1px solid {LINE};position:relative;margin:0}}
+.concl li::before{{content:counter(c);position:absolute;left:2px;top:6px;font:300 16pt 'IBM Plex Sans';color:{INK}}}
 .refs{{font-size:8.3pt;padding-left:1.6em}} .refs li{{margin:.35em 0}}
 /* portada */
 .cover{{width:210mm;height:297mm;display:grid;grid-template-columns:1fr 84mm;break-after:page}}
@@ -477,7 +477,7 @@ pos = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Pós
 @page{{size:420mm 594mm;margin:0}}
 html,body{{height:594mm;overflow:hidden}} body{{width:420mm;font-size:14pt;line-height:1.45;background:{LINE}}}
 .grid{{display:grid;width:420mm;height:594mm;gap:.5mm;grid-template-columns:repeat(12,1fr);
-  grid-template-rows:84mm 40mm 134mm 136mm 124mm 1fr}}
+  grid-template-rows:84mm 40mm 128mm 128mm 120mm 1fr}}
 .t{{background:#fff;padding:9mm 10mm;display:flex;flex-direction:column;min-height:0;min-width:0}}
 .t h2{{font-weight:600;font-size:15pt;margin:0 0 5mm;display:flex;gap:4mm;align-items:baseline}}
 .t h2 .mono{{font-size:10pt;font-weight:500;color:{BLUE}}}
