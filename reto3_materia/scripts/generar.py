@@ -387,7 +387,7 @@ mem = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Memo
 @page:first{{margin:0;@bottom-left{{content:none}}@bottom-right{{content:none}}}}
 body{{font-size:9.6pt;line-height:1.55;counter-reset:fig tab}}
 p{{margin:0 0 .75em}} ul,ol{{margin:0 0 .9em;padding-left:1.3em}} li{{margin:.15em 0}}
-h2{{font-weight:300;font-size:21pt;line-height:1.2;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid {INK};break-after:avoid}}
+h2{{font-weight:300;font-size:21pt;line-height:1.2;margin:30px 0 14px;padding-bottom:10px;border-bottom:1px solid {INK};break-after:avoid}}
 h2 .num{{display:block;font-size:8pt;font-weight:500;color:{BLUE};letter-spacing:.08em;margin-bottom:6px}}
 h3{{font-weight:600;font-size:10pt;margin:1.3em 0 .4em;break-after:avoid}}
 .pb{{break-before:page}}
