@@ -412,7 +412,7 @@ figcaption::before{{counter-increment:fig;content:"Figura " counter(fig) ". ";fo
 <p class="sub">Playa de {e(grupo['playa'])}{', ' + e(fecha) if fecha else ''}</p>
 <div class="meta">
 <div><h4>Autores</h4><ul>{autores}</ul></div>
-<div><h4>Profesores</h4><ul>{prof}</ul></div>
+<div><h4>Profesora</h4><ul>{prof}</ul></div>
 <div><h4>Asignatura</h4>{e(grupo['asignatura'])}, {e(grupo['grupo'])}</div>
 <div><h4>Curso</h4>{e(grupo['curso'])}</div>
 </div></div><div class="img"><img src="{b64(F / 'mapa_portada.png')}" alt="Mapa de los puntos de muestreo"></div></section>
@@ -507,7 +507,7 @@ y la arena parten en la propia playa.</p>
 <figure><img src="{b64(G / 'referencia_densidades.png')}" alt="Densidades de referencia"></figure>
 <div class="side">{tabla_frac()}<p class="why">{e(DISC[0].split('. ')[0])}. {e(DISC[0].split('. ')[1])}.</p></div></div></div>
 <div class="t cc"><h2><span class="mono">05</span>Conclusiones</h2><ol>{''.join(f'<li>{e(t)}</li>' for t in CONCL)}</ol></div>
-<div class="t ft"><p><b>Profesores:</b> {', '.join(e(p) for p in grupo['profesores'])}</p>
+<div class="t ft"><p><b>Profesora:</b> {', '.join(e(p) for p in grupo['profesores'])}</p>
 <p><b>Referencias:</b> Boucher y Friot (2017), IUCN · Surfing for Science, UB · Koch (2022), Tutorial ImageJ · Granta EduPack 2021 R2 · Imagen de satélite: Esri World Imagery</p></div>
 </div></body></html>"""
 (S / "poster.html").write_text(pos, encoding="utf-8")
