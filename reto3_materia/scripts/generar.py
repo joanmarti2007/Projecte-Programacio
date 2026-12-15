@@ -190,20 +190,20 @@ INTRO = f"""
 <p>Llamamos <b>microplásticos</b> a las partículas de polímero sintético de menos de 5 mm, y <b>mesoplásticos</b> a los
 fragmentos de 5 a 25 mm. Los microplásticos <b>primarios</b> llegan al medio con ese tamaño: microesferas de cosméticos,
 fibras que suelta la ropa sintética al lavarla o polvo de neumático. Según la UICN, el lavado de textiles sintéticos y
-el desgaste de neumáticos suman casi dos tercios de esta fuente [1]. Los <b>secundarios</b> salen de residuos más grandes
-que la radiación UV, la oxidación y el roce con la arena y el oleaje parten en trozos cada vez más pequeños [1, 4].</p>
+el desgaste de neumáticos suman casi dos tercios de esta fuente. Los <b>secundarios</b> salen de residuos más grandes
+que la radiación UV, la oxidación y el roce con la arena y el oleaje parten en trozos cada vez más pequeños.</p>
 <p>El Mediterráneo es un mar semicerrado, renueva poco su agua y tiene costas muy pobladas. Cózar et al. encontraron
 plástico flotante en el 100 % de los puntos que muestrearon, con concentraciones comparables a las de las grandes zonas
-de acumulación de los océanos [2]. En la costa catalana, el proyecto de ciencia ciudadana <i>Surfing for Science</i>, de
+de acumulación de los océanos. En la costa catalana, el proyecto de ciencia ciudadana <i>Surfing for Science</i>, de
 la Universitat de Barcelona, mide los microplásticos que flotan cerca de la orilla y ha detectado una proporción alta de
-fragmentos pequeños, que atribuye a la rotura de plásticos mayores en esa misma franja [3]. La playa recibe lo que el mar
+fragmentos pequeños, que atribuye a la rotura de plásticos mayores en esa misma franja. La playa recibe lo que el mar
 deja en la línea de marea y devuelve al mar los residuos que la gente abandona en la arena.</p>
 <p>Peces, aves e invertebrados marinos ingieren estas partículas, que además retienen contaminantes y pueden pasar a la
-cadena alimentaria [4]. Como diseñadores elegimos los materiales de objetos que pueden acabar en este ciclo. Saber qué
+cadena alimentaria. Como diseñadores elegimos los materiales de objetos que pueden acabar en este ciclo. Saber qué
 polímeros llegan a la playa nos ayuda a escoger materiales, a diseñar para el reciclaje y a evitar piezas de un solo uso.</p>
 <p>Un fragmento erosionado pierde su forma y a menudo su color, y a simple vista cuesta reconocer su polímero. La
 <b>separación por densidad</b> lo acota con un método casero: cada polímero tiene su densidad, y al sumergir las piezas en
-líquidos de densidad conocida las agrupamos por familias [7, 8]. PE y PP pesan menos de 1 g/cm³; PS y ABS, entre 1,0 y
+líquidos de densidad conocida las agrupamos por familias. PE y PP pesan menos de 1 g/cm³; PS y ABS, entre 1,0 y
 1,1 g/cm³; PA y PMMA, entre 1,1 y 1,2 g/cm³. PET y PVC superan 1,2 g/cm³.</p>"""
 
 OBJ = """<ul>
@@ -219,7 +219,7 @@ METODOS = f"""
 <li><b>Muestreo:</b> guantes, pinzas, bolsas con cierre etiquetadas por zona y un móvil con Google Maps.</li>
 <li><b>Laboratorio:</b> vasos, agua del grifo, sal común (NaCl), balanza de cocina, cuchara, pinzas, papel absorbente,
 fondo negro mate y regla graduada en milímetros.</li>
-<li><b>Software:</b> ImageJ [6] para el análisis de partículas y una hoja de cálculo para tablas y gráficas.</li>
+<li><b>Software:</b> ImageJ para el análisis de partículas y una hoja de cálculo para tablas y gráficas.</li>
 </ul>
 <h3>Toma de muestras</h3>
 <p>{'El ' + e(fecha) + ' muestreamos' if fecha else 'Muestreamos'} la playa de {e(grupo['playa'])} en {len(zonas)} puntos
@@ -231,7 +231,7 @@ de la arena y los guardamos en una bolsa con el código de la zona.</p>
 grupos: menos de 5 mm y de 5 a 25 mm. Descartamos conchas, piedras y restos vegetales.</p>
 <h3>Análisis de tamaño con ImageJ</h3>
 <p>Fotografiamos cada grupo sobre un fondo negro mate, con las piezas separadas, la cámara perpendicular y una regla en el
-mismo plano. En ImageJ seguimos los pasos del tutorial de la asignatura [5]:</p>
+mismo plano. En ImageJ seguimos los pasos del tutorial de la asignatura:</p>
 <ol>
 <li><i>Analyze › Set Scale</i>: trazamos una línea de 10 mm sobre la regla.</li>
 <li>Recortamos la zona de las piezas con <i>Duplicate</i> y aplicamos <i>Process › Subtract Background</i>.</li>
@@ -240,7 +240,7 @@ mismo plano. En ImageJ seguimos los pasos del tutorial de la asignatura [5]:</p>
 <li><i>Analyze › Distribution</i> para el histograma de tamaños.</li>
 </ol>
 <h3>Identificación por densidad</h3>
-<p>Preparamos tres líquidos según el Anexo del enunciado [7]: agua del grifo (1,0 g/cm³), 100 ml de agua con 17,5 g de
+<p>Preparamos tres líquidos según el Anexo del enunciado: agua del grifo (1,0 g/cm³), 100 ml de agua con 17,5 g de
 NaCl (1,1 g/cm³) y 100 ml de agua con 37,5 g de NaCl (1,2 g/cm³). Probamos todas las piezas en los tres líquidos, del
 menos al más denso, y anotamos en cuáles flotaba cada una. Antes de anotar removimos el vaso y soltamos las burbujas
 pegadas a las piezas. La densidad de una pieza queda entre la del último líquido en el que se hunde y la del primero en
@@ -258,9 +258,9 @@ R_DENS = (f"{len(flotan)} de las {N_tot} piezas flotaron en agua del grifo ({lis
           f"{len(hundidas)} se hundieron en las tres ({lista(hundidas)}).")
 DISC = [
     f"{len(flotan)} de las {N_tot} piezas flotan en agua y encajan con PE o PP. Son los polímeros más usados en envases "
-    "[11] y flotan en el agua de mar (1,025 g/cm³), así que el oleaje los deja en la arena. Entre ellas está MI11, un "
+    " y flotan en el agua de mar (1,025 g/cm³), así que el oleaje los deja en la arena. Entre ellas está MI11, un "
     "film negro translúcido como el de una bolsa de PE. La mayoría, "
-    f"{n_fr.get('1.1', 0)} piezas, tiene la densidad del PS o el ABS [8]: fragmentos rígidos de colores vivos que encajan "
+    f"{n_fr.get('1.1', 0)} piezas, tiene la densidad del PS o el ABS: fragmentos rígidos de colores vivos que encajan "
     "con juguetes de playa, tapones, vasos o carcasas rotos. Como pesan más que el agua de mar, pensamos que se partieron "
     "en la propia playa o que el oleaje los arrastró por el fondo de la rompiente hasta la orilla.",
     (f"{len(grandes)} de los {N_micro} microplásticos miden entre {num(grandes[0], 1)} y {num(grandes[-1], 1)} mm de "
@@ -269,8 +269,8 @@ DISC = [
      if grandes else ""),
     "La densidad solo acota familias de polímeros. Las cargas minerales como el carbonato cálcico o el talco y los "
     "pigmentos suben la densidad de una pieza; el aire atrapado en una grieta la baja y la arena incrustada la sube. "
-    "Para confirmar el polímero harían falta la prueba de llama, el ensayo de Beilstein [10] o un FTIR.",
-    "El agua disuelve unos 36 g de NaCl por cada 100 g a 25 °C [9]. Los 17,5 g de la solución de 1,1 g/cm³ tendrían "
+    "Para confirmar el polímero harían falta la prueba de llama, el ensayo de Beilstein o un FTIR.",
+    "El agua disuelve unos 36 g de NaCl por cada 100 g a 25 °C. Los 17,5 g de la solución de 1,1 g/cm³ tendrían "
     "que disolverse del todo, pero en el vaso quedó sal en el fondo: esa solución pudo quedar por debajo de su densidad "
     "teórica. Los 37,5 g de la solución de 1,2 g/cm³ superan ese límite, así que el exceso de sal se queda sin disolver "
     "y la solución saturada puede quedar algo por debajo de 1,2 g/cm³.",
@@ -449,7 +449,7 @@ figcaption::before{{counter-increment:fig;content:"Figura " counter(fig) ". ";fo
 <div><b>{N_meso}</b><span>mesoplásticos, 5 a 25 mm</span></div><div><b>{len(flotan)}</b><span>piezas flotan en agua (PE o PP)</span></div></div>
 <h3>4.1 Localización y recuento</h3><p>{e(R_ZONAS)}</p>
 <p class="cap">Puntos de muestreo, coordenadas y número de piezas (N).</p>{tabla_zonas()}
-<div class="row2" style="grid-template-columns:.8fr 1.2fr;align-items:center">{fig(mapa, "Puntos de muestreo en la playa de " + e(grupo['playa']) + ". Imagen de satélite: Esri World Imagery [12].", "map")}
+<div class="row2" style="grid-template-columns:.8fr 1.2fr;align-items:center">{fig(mapa, "Puntos de muestreo en la playa de " + e(grupo['playa']) + ". Imagen de satélite: Esri World Imagery.", "map")}
 {fig(G / "piezas_por_zona.png", "Número de piezas recogidas en cada punto.", "chart")}</div>
 
 <h3 class="pb">4.2 Análisis de partículas con ImageJ</h3><p>{e(R_IJ)}</p>
@@ -459,8 +459,8 @@ figcaption::before{{counter-increment:fig;content:"Figura " counter(fig) ". ";fo
 {fig(G / "feret_total.png", "Diámetro de Feret de cada partícula. La línea discontinua marca el límite de 5 mm entre micro y mesoplásticos.", "chart")}
 
 <h3>4.3 Separación por densidad</h3><p>{e(R_DENS)}</p>
-<p class="cap">Fracciones de densidad, polímeros compatibles según el Anexo del enunciado [7, 8] y piezas en cada una.</p>{tabla_frac()}
-<div class="row2">{fig(G / "densidades.png", "Piezas que flotan en cada líquido.")}{fig(G / "referencia_densidades.png", "Densidad de polímeros comunes frente a los líquidos de separación [8].")}</div>
+<p class="cap">Fracciones de densidad, polímeros compatibles según el Anexo del enunciado y piezas en cada una.</p>{tabla_frac()}
+<div class="row2">{fig(G / "densidades.png", "Piezas que flotan en cada líquido.")}{fig(G / "referencia_densidades.png", "Densidad de polímeros comunes frente a los líquidos de separación.")}</div>
 <div class="row3 dens" style="grid-template-columns:repeat(4,1fr)">{''.join(fig(f, e(PIES.get(os.path.basename(f), ''))) for f in fotos_dens[:4])}</div>
 <p class="cap">Resultado de cada pieza (MI: microplástico, ME: mesoplástico).</p>{tabla_piezas()}
 
