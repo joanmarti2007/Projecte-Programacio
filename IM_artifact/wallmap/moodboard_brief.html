@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Moodboard del proyecto Brief</title>
+<style>
+@page { size: 420mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --red: #C8102E; --ink: #1d1d1d; }
+html, body { background: #fff; }
+body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 420mm; height: 297mm; overflow: hidden; background: #fff; }
+.abs { position: absolute; }
+.grid { position: absolute; inset: 0; pointer-events: none; }
+.grid i { position: absolute; border-color: #e3e3e3; border-style: dashed; border-width: 0; }
+.grid b { position: absolute; font: 700 6.5pt Arial; color: #b5b5b5; }
+.head { left: 8mm; top: 6mm; width: 404mm; height: 24mm; border-bottom: .5mm solid var(--ink); }
+.brand { font: 700 7pt Arial; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.title { font: 900 19pt/1.05 "Arial Black", Arial, sans-serif; margin-top: 1.5mm; }
+.meta { font-size: 7.5pt; color: #555; margin-top: 1.2mm; }
+.intro { position: absolute; right: 0; top: 0; width: 196mm; height: 21mm; border: .6mm solid var(--red); border-radius: 2mm; padding: 2.5mm 3.5mm; color: #7a3b44; font-size: 8.5pt; line-height: 1.35; }
+.intro b { color: var(--red); }
+.cat { position: absolute; width: 199mm; }
+.cat h3 { font: 900 12pt "Arial Black", Arial, sans-serif; text-transform: uppercase; color: var(--red); letter-spacing: .02em; }
+.cat h3 em { font-style: normal; color: var(--ink); margin-right: 2mm; }
+.cat .kw { font-size: 9.5pt; color: #444; margin-top: 1mm; padding-bottom: 2mm; border-bottom: .35mm solid var(--ink); }
+.card { position: absolute; width: 96.5mm; }
+.card img { display: block; width: 96.5mm; height: 78mm; object-fit: cover; border: .3mm solid #bbb; }
+.card b { display: block; font-size: 11pt; margin-top: 1.6mm; }
+.card span { display: block; font-size: 8.5pt; color: #444; margin-top: .4mm; }
+.sw { position: absolute; height: 14mm; width: 79.6mm; font: 8pt/1.3 "Courier New", monospace; padding: 2mm 2.5mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.note { position: absolute; left: 8mm; width: 404mm; font-size: 6.3pt; color: #666; line-height: 1.35; }
+</style></head>
+<body><div class="sheet">
+<div class="grid" id="grid"></div>
+
+<div class="abs head">
+  <div class="brand">Engineering Design Process ELISAVA · Metodologías del Diseño · Proyecto Brief, diseño inclusivo</div>
+  <div class="title">MOODBOARD · AUDÍFONOS BAJO LA LLUVIA</div>
+  <div class="meta">Grupo 4 · Persona usuaria: Paula, 15 años · GEDI 1.º · 2026-2027</div>
+  <div class="intro"><b>Cómo leerlo.</b> Las palabras clave salen de los requisitos y se agrupan como ellos: comunicación, ergonomía, estructura y función. Las fotos son referencias de sensación y de material, no productos. Para el mural, podéis imprimir las fotos y pegarlas, y dibujar el resto a mano.</div>
+</div>
+
+<div id="mb"></div>
+
+<p class="note" style="top:283mm">Tonos de piel y pelo orientativos: hay que ajustarlos a los de Paula con una foto. Fotos: Wikimedia Commons. Hidrófugo: കാക്കര (CC BY-SA 3.0); Membrana: ZooFari (Public domain); A medida: DoctorVonDrake (CC BY 4.0); Unión magnética: Maciej J. Mrowinski (CC BY-SA 4.0); Discreto: Bastique (CC BY 4.0); Integrado: Museumjack (CC BY 4.0); Personal: autor desconocido (CC BY 4.0); Escurre: Mschulenburg (CC BY-SA 4.0).</p>
+</div>
+<script>
+(function(){const g=document.getElementById('grid');const cols=6,rows=4,W=420,H=297;let h='';
+for(let i=1;i<cols;i++)h+=`<i style="left:${W/cols*i}mm;top:0;bottom:0;border-left-width:.25mm"></i>`;
+for(let j=1;j<rows;j++)h+=`<i style="top:${H/rows*j}mm;left:0;right:0;border-top-width:.25mm"></i>`;
+for(let i=0;i<cols;i++)h+=`<b style="left:${W/cols*i+W/cols/2-1}mm;top:1.2mm">${'ABCDEF'[i]}</b><b style="left:${W/cols*i+W/cols/2-1}mm;bottom:1mm">${'ABCDEF'[i]}</b>`;
+for(let j=0;j<rows;j++)h+=`<b style="left:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b><b style="right:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b>`;
+g.innerHTML=h;})();
+(function(){const G=[
+['Comunicación','discreto · mate · personal · cuidado · fiable · no médico',[['m5','Discreto','No se nota más que el propio audífono.'],['m7','Personal','Tejido, color y forma que ella elegiría.']]],
+['Ergonomía','a medida · suave · ligero · sin presión · una mano · intuitivo',[['m3','A medida','Copia la forma exacta del miniRITE.'],['m6','Integrado','Se apoya en la oreja con lo que ya lleva.']]],
+['Estructura','envolvente · dos piezas · abierto por abajo · unión magnética · sin costuras',[['m4','Unión magnética','Las piezas encajan solas, con un clic.'],['m2','Membrana','Ventanas de malla sobre micrófonos y pila.']]],
+['Función','hidrófugo · transpirable · escurre · deja oír · ventila',[['m1','Hidrófugo','El agua forma gotas y resbala.'],['m8','Escurre','El agua sale por abajo y no se queda.']]]];
+const P=[['#1D1B18','tinta','#fff'],['#5B4636','tono pelo','#fff'],['#D8C3B0','tono piel','#1D1B18'],['#8C6418','ocre','#fff'],['#EEF0F2','gris lluvia','#1D1B18']];
+let h='';G.forEach(([c,kw,cards],k)=>{const x=8+(k%2)*205,y=35+Math.floor(k/2)*119;
+ h+=`<div class="cat" style="left:${x}mm;top:${y}mm"><h3><em>${k+1}</em>${c}</h3><div class="kw">${kw}</div></div>`;
+ cards.forEach(([m,t,d],j)=>{h+=`<div class="card" style="left:${x+j*102.5}mm;top:${y+14}mm"><img src="mood/${m}.jpg" alt="${t}"><b>${t}</b><span>${d}</span></div>`});});
+P.forEach(([hex,n,fg],k)=>{h+=`<div class="sw" style="left:${8+k*81.1}mm;top:266mm;background:${hex};color:${fg};${hex=='#EEF0F2'?'border:.3mm solid #bbb;':''}"><span>${hex}</span><span>${n}</span></div>`});
+document.getElementById('mb').innerHTML=h;})();
+</script>
+</body></html>
