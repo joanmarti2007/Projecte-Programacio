@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Wallmap del proyecto Brief</title>
+<style>
+@page { size: 420mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --red: #C8102E; --wine: #7A1F2B; --ink: #1d1d1d; --y: #FFF1A6; --g: #BFE3A6; --p: #F7BCC4; --b: #B4D3EE; --line: #9a9a9a; }
+html, body { background: #fff; }
+body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 420mm; height: 297mm; overflow: hidden; background: #fff; }
+.abs { position: absolute; }
+/* rejilla para pasar a gran formato */
+.grid { position: absolute; inset: 0; pointer-events: none; }
+.grid i { position: absolute; border-color: #e3e3e3; border-style: dashed; border-width: 0; }
+.grid b { position: absolute; font: 700 6.5pt Arial; color: #b5b5b5; }
+/* cabecera */
+.head { left: 8mm; top: 6mm; width: 404mm; height: 24mm; border-bottom: .5mm solid var(--ink); }
+.brand { font: 700 7pt Arial; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.title { font: 900 19pt/1.05 "Arial Black", Arial, sans-serif; margin-top: 1.5mm; }
+.meta { font-size: 7.5pt; color: #555; margin-top: 1.2mm; }
+.q { position: absolute; right: 0; top: 0; width: 196mm; height: 21mm; border: .6mm solid var(--red); border-radius: 2mm; padding: 2mm 3.5mm; color: var(--red); }
+.q b { font: 900 12.5pt/1.15 "Arial Black", Arial, sans-serif; display: block; }
+.q span { font-size: 7.5pt; color: #7a3b44; display: block; margin-top: 1mm; line-height: 1.3; }
+/* zonas */
+.zone { position: absolute; border: .35mm solid var(--ink); border-radius: 1.5mm; }
+.zt { position: absolute; left: 3mm; top: 2.2mm; font: 900 9.5pt "Arial Black", Arial, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.zt em { font: 700 9.5pt Arial; font-style: normal; color: var(--red); margin-right: 1.5mm; }
+.zs { position: absolute; left: 3mm; top: 7.6mm; font-size: 6.8pt; color: #666; }
+.note { font-size: 6.2pt; color: #777; }
+/* post-its */
+.pi { position: absolute; padding: 1.4mm 1.6mm; font-size: 7pt; line-height: 1.22; box-shadow: .4mm .5mm 0 rgba(0,0,0,.18); }
+.pi small { display: block; margin-top: 1mm; font-size: 5.8pt; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+.y { background: var(--y); } .g { background: var(--g); } .p { background: var(--p); } .b { background: var(--b); }
+/* perfil */
+.photo { position: absolute; border: .35mm dashed #999; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 6.8pt; color: #888; padding: 2mm; }
+.kv { position: absolute; font-size: 7.2pt; line-height: 1.28; }
+.kv h5 { font: 700 6.4pt Arial; text-transform: uppercase; letter-spacing: .06em; color: var(--red); margin: 0 0 .6mm; }
+.kv p { margin-bottom: 1.8mm; }
+.quote { position: absolute; font: italic 9pt/1.3 Georgia, serif; }
+/* propuesta de valor */
+.vp h6 { font: 700 6.2pt Arial; text-transform: uppercase; letter-spacing: .06em; color: var(--wine); margin-bottom: .6mm; }
+.vp ul { list-style: none; font-size: 6.6pt; line-height: 1.25; }
+.vp li::before { content: "– "; }
+/* storyboard */
+.panel { position: absolute; border: .35mm solid var(--ink); background: #fff; }
+.panel .n { position: absolute; left: 1.5mm; top: 1mm; font: 900 8pt "Arial Black", Arial; color: var(--red); }
+.panel svg { position: absolute; left: 0; top: 0; }
+.cap { position: absolute; font-size: 6.9pt; line-height: 1.25; }
+.cap b { display: block; font-size: 7pt; }
+</style></head>
+<body><div class="sheet">
+
+<!-- rejilla A-F / 1-4 para ampliar a mano -->
+<div class="grid" id="grid"></div>
+
+<!-- cabecera -->
+<div class="abs head">
+  <div class="brand">Engineering Design Process ELISAVA · Metodologías del Diseño · Proyecto Brief, diseño inclusivo</div>
+  <div class="title">AUDÍFONOS BAJO LA LLUVIA</div>
+  <div class="meta">Grupo 4 · Persona usuaria: Paula, 15 años · GEDI 1.º · 2026-2027</div>
+  <div class="q"><b>¿Cómo podríamos mantener secos los micrófonos y la pila sin tapar el sonido?</b>
+    <span>Reto: diseñar un accesorio que permita a Paula llevar los audífonos puestos cuando llueve, en sus trayectos y en el patio, sin que se mojen los micrófonos ni la pila, sin tapar el sonido y sin añadirle más molestia de la que ya nota.</span></div>
+</div>
+
+<!-- 1 · MAPA DE STAKEHOLDERS -->
+<div class="zone" style="left:8mm;top:34mm;width:132mm;height:120mm"></div>
+<div class="zt abs" style="left:11mm;top:36.2mm"><em>1</em>Mapa de stakeholders</div>
+<div class="zs abs" style="left:11mm;top:41.8mm">Quién rodea a Paula y al problema, de más cerca a más lejos</div>
+<svg class="abs" style="left:8mm;top:34mm" width="132mm" height="120mm" viewBox="0 0 132 120">
+  <circle cx="66" cy="70" r="48" fill="#F3F8FC" stroke="#9a9a9a" stroke-width=".35" stroke-dasharray="1.2 1"/>
+  <circle cx="66" cy="70" r="34" fill="#FCF1F3" stroke="#9a9a9a" stroke-width=".35" stroke-dasharray="1.2 1"/>
+  <circle cx="66" cy="70" r="21" fill="#F1F8EC" stroke="#9a9a9a" stroke-width=".35" stroke-dasharray="1.2 1"/>
+</svg>
+<div class="pi y" style="left:60mm;top:99mm;width:28mm">Paula<small>persona usuaria</small></div>
+<!-- directos -->
+<div class="pi g" style="left:49mm;top:85mm;width:22mm">Familia<small>firma el consentimiento</small></div>
+<div class="pi g" style="left:88mm;top:87mm;width:21mm">Amigos y amigas<small>conversaciones</small></div>
+<div class="pi g" style="left:58mm;top:112mm;width:30mm">Clínica y audioprotesista<small>norma: sin audífonos con lluvia</small></div>
+<!-- intermedios -->
+<div class="pi p" style="left:29mm;top:95mm;width:19mm">Escuela<small>patio y comedor</small></div>
+<div class="pi p" style="left:97mm;top:103mm;width:22mm">Fabricante del audífono<small>Oticon, miniRITE</small></div>
+<div class="pi p" style="left:89mm;top:126mm;width:21mm">Equipo de diseño<small>Grupo 4</small></div>
+<!-- indirectos -->
+<div class="pi b" style="left:19mm;top:117mm;width:19mm">FGC y metro<small>trayecto diario</small></div>
+<div class="pi b" style="left:54mm;top:61mm;width:40mm">Marcas de accesorios<small>Ear Gear, MED-EL WaterWear</small></div>
+<div class="pi b" style="left:36mm;top:136mm;width:30mm">Otras personas con audífonos</div>
+<div class="abs note" style="left:115mm;top:138mm;width:24mm;line-height:1.5">
+  <span style="display:inline-block;width:3mm;height:2.4mm;background:var(--g);vertical-align:middle"></span> Directos<br>
+  <span style="display:inline-block;width:3mm;height:2.4mm;background:var(--p);vertical-align:middle"></span> Intermedios<br>
+  <span style="display:inline-block;width:3mm;height:2.4mm;background:var(--b);vertical-align:middle"></span> Indirectos</div>
+
+<!-- 2 · PERFIL DE USUARIO -->
+<div class="zone" style="left:144mm;top:34mm;width:132mm;height:120mm"></div>
+<div class="zt abs" style="left:147mm;top:36.2mm"><em>2</em>Perfil de usuario</div>
+<div class="zs abs" style="left:147mm;top:41.8mm">User profile · persona real, sin datos inventados</div>
+<div class="photo" style="left:148mm;top:48mm;width:38mm;height:48mm">Foto o dibujo de Paula<br>(con su permiso)</div>
+<div class="photo" style="left:148mm;top:99mm;width:38mm;height:26mm">Dibujo del audífono:<br>micrófonos y tapa de la pila</div>
+<div class="kv" style="left:190mm;top:48mm;width:82mm">
+  <h5>Quién es</h5><p><b>Paula, 15 años.</b> Pérdida auditiva bilateral parcial. Lleva dos audífonos miniRITE de pila (Oticon), con moldes a medida.</p>
+  <h5>Rutina</h5><p>Va de Sabadell a Barcelona en FGC y metro. Pasa el día en la calle, el andén, el patio y el comedor.</p>
+  <h5>Características</h5><p>Permanente: pérdida auditiva.<br>Situacional: la lluvia.</p>
+  <h5>Norma de la clínica</h5><p>Con lluvia, playa o piscina, sin audífonos.</p>
+  <h5>Qué siente</h5><p>Los nota raros e incómodos, pero no le dan vergüenza. Se siente orgullosa de llevarlos.</p>
+</div>
+<div class="quote" style="left:148mm;top:129mm;width:124mm">«Estoy todo el rato así», sobre quitarse y ponerse los audífonos cuando llueve.<span class="note" style="font:6pt Arial;display:block;margin-top:.8mm">Diario de usuario, 3 de noviembre</span></div>
+
+<!-- 3 · PROPUESTA DE VALOR -->
+<div class="zone" style="left:280mm;top:34mm;width:132mm;height:120mm"></div>
+<div class="zt abs" style="left:283mm;top:36.2mm"><em>3</em>Propuesta de valor</div>
+<div class="zs abs" style="left:283mm;top:41.8mm">Value Proposition Canvas · mapa de valor (cuadrado) y perfil (círculo)</div>
+<svg class="abs" style="left:280mm;top:34mm" width="132mm" height="120mm" viewBox="0 0 132 120">
+  <rect x="4" y="12" width="56" height="72" fill="none" stroke="#1d1d1d" stroke-width=".4"/>
+  <line x1="4" y1="36" x2="60" y2="36" stroke="#1d1d1d" stroke-width=".3"/>
+  <line x1="4" y1="60" x2="60" y2="60" stroke="#1d1d1d" stroke-width=".3"/>
+  <circle cx="96" cy="50" r="33" fill="none" stroke="#1d1d1d" stroke-width=".4"/>
+  <line x1="96" y1="50" x2="96" y2="17" stroke="#1d1d1d" stroke-width=".3"/>
+  <line x1="96" y1="50" x2="67.4" y2="66.5" stroke="#1d1d1d" stroke-width=".3"/>
+  <line x1="96" y1="50" x2="124.6" y2="66.5" stroke="#1d1d1d" stroke-width=".3"/>
+</svg>
+<div class="vp abs" style="left:285.5mm;top:47.5mm;width:53mm"><h6>Producto</h6><ul><li>Accesorio que protege los audífonos mientras los lleva puestos con lluvia.</li></ul></div>
+<div class="vp abs" style="left:285.5mm;top:71.5mm;width:53mm"><h6>Aliviadores</h6><ul><li>No tiene que quitárselos al salir.</li><li>Protege micrófonos y pila.</li><li>Se pone con un gesto.</li></ul></div>
+<div class="vp abs" style="left:285.5mm;top:95.5mm;width:53mm"><h6>Creadores de alegrías</h6><ul><li>Sigue oyendo a sus amigos aunque llueva.</li><li>Discreto, o con un diseño que elija ella.</li></ul></div>
+<div class="vp abs" style="left:350mm;top:63mm;width:25mm;text-align:right"><h6>Trabajos</h6><ul><li>Ir en FGC y metro</li><li>Seguir conversaciones</li><li>Cuidar unos audífonos caros</li></ul></div>
+<div class="vp abs" style="left:377.5mm;top:63mm;width:25mm"><h6>Alegrías</h6><ul><li>Llevarlos todo el día sin pensar en el tiempo</li><li>Que la protección no se note</li></ul></div>
+<div class="vp abs" style="left:360mm;top:96mm;width:32mm;text-align:center"><h6>Frustraciones</h6><ul><li>Quitárselos 6 veces en un día de lluvia</li><li>No oír a sus amigos</li></ul></div>
+<div class="abs" style="left:284mm;top:123mm;width:124mm;font-size:7.3pt;line-height:1.3;border-left:.8mm solid var(--red);padding-left:2.5mm">
+  <b>Para Paula</b>, que lleva audífonos de pila y se los tiene que quitar cada vez que llueve, <b>diseñamos un accesorio</b> que mantiene secos los micrófonos y la pila sin tapar el sonido, <b>para que pueda llevarlos puestos todo el día.</b></div>
+
+<!-- 4 · INSIGHTS -->
+<div class="zone" style="left:8mm;top:158mm;width:404mm;height:52mm"></div>
+<div class="zt abs" style="left:11mm;top:160.2mm"><em>4</em>Insights</div>
+<div class="zs abs" style="left:11mm;top:165.8mm">¿Qué hemos aprendido de la investigación que abre una oportunidad de diseño? Cada post-it indica de dónde sale.</div>
+<div id="ins"></div>
+
+<!-- 5 · STORYBOARD -->
+<div class="zone" style="left:8mm;top:214mm;width:404mm;height:77mm"></div>
+<div class="zt abs" style="left:11mm;top:216.2mm"><em>5</em>Storyboard</div>
+<div class="zs abs" style="left:11mm;top:221.8mm">Un día de lluvia de Paula con el accesorio. Propuesta de guion: ajustad las viñetas a la solución final que elijáis.</div>
+<div id="sb"></div>
+
+</div>
+<script>
+// rejilla
+(function(){const g=document.getElementById('grid');const cols=6,rows=4,W=420,H=297;let h='';
+for(let i=1;i<cols;i++)h+=`<i style="left:${W/cols*i}mm;top:0;bottom:0;border-left-width:.25mm"></i>`;
+for(let j=1;j<rows;j++)h+=`<i style="top:${H/rows*j}mm;left:0;right:0;border-top-width:.25mm"></i>`;
+for(let i=0;i<cols;i++)h+=`<b style="left:${W/cols*i+W/cols/2-1}mm;top:1.2mm">${'ABCDEF'[i]}</b><b style="left:${W/cols*i+W/cols/2-1}mm;bottom:1mm">${'ABCDEF'[i]}</b>`;
+for(let j=0;j<rows;j++)h+=`<b style="left:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b><b style="right:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b>`;
+g.innerHTML=h;})();
+// insights
+(function(){const I=[
+['El problema es la lluvia, no el agua en general. En la playa o la piscina no se los pondría.','Entrevista'],
+['Quitárselos es un ritual repetido: 6 veces en un día de lluvia.','Diario, 3 nov'],
+['Sin audífonos le cuesta seguir una conversación tranquila con sus amigos.','Diario'],
+['El sudor no es un problema: la protección puede dejar pasar algo de humedad.','Entrevista'],
+['Ya los nota raros e incómodos: no podemos añadir más molestia.','Perfil'],
+['Proteger no puede ser tapar: una funda estanca ahoga el sonido y la pila.','Análisis del objeto'],
+['Tiene que convencer a la clínica y al audioprotesista.','Perfil'],
+['El hueco de mercado existe: nada protege de la lluvia y deja oír a la vez.','Estudio de mercado'],
+['Se siente orgullosa de sus audífonos: el accesorio puede ser un complemento estético.','Testeo con Paula']];
+const w=41.5,gap=3.2,x0=11,y0=171;let h='';
+I.forEach(([t,s],k)=>{h+=`<div class="pi y" style="left:${x0+k*(w+gap)}mm;top:${y0+(k%2?2:0)}mm;width:${w}mm;height:34mm;font-size:8.4pt;padding:2.2mm 2.4mm;transform:rotate(${[-1.2,.8,-.6,1,-.9,.6,-1.1,.9,-.5][k]}deg)">${t}<small>${s}</small></div>`});
+document.getElementById('ins').innerHTML=h;})();
+// storyboard
+(function(){
+const P=(x,y,s=1,arm='')=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#1d1d1d" stroke-width=".55" fill="none" stroke-linecap="round"><circle cx="0" cy="-15" r="3.4"/><path d="M0 -11.6 V-2 M0 -2 L-3 6 M0 -2 L3 6 ${arm||'M0 -9 L-3.4 -4 M0 -9 L3.4 -4'}"/><path d="M3.1 -16.4 q1.6 .8 .6 2.6" stroke="#C8102E" stroke-width=".9"/></g>`;
+const rain=(x,y,w,h)=>{let r='';for(let i=0;i<w;i+=4)for(let j=0;j<h;j+=6)r+=`<path d="M${x+i+(j%12?2:0)} ${y+j} l-1 2.4" stroke="#6f9fc9" stroke-width=".4"/>`;return r};
+const S=[
+['Antes de salir','Ve que llueve por la ventana. Se pone el accesorio sobre los audífonos.',
+ `<rect x="6" y="5" width="18" height="16" fill="none" stroke="#1d1d1d" stroke-width=".45"/><path d="M15 5 V21 M6 13 H24" stroke="#1d1d1d" stroke-width=".3"/>${rain(8,7,15,12)}${P(40,28,1,'M0 -9 L3 -17 M0 -9 L-3.4 -4')}`],
+['En la calle','Empieza a llover. Camina con los audífonos puestos y sigue oyendo el tráfico.',
+ `${rain(4,3,52,14)}${P(30,28)}<path d="M2 34.5 H58" stroke="#1d1d1d" stroke-width=".4"/><path d="M42 14 q3 2 0 4 M45 12 q5 4 0 8" stroke="#1d1d1d" stroke-width=".35" fill="none"/>`],
+['En el andén de FGC','Habla con una amiga mientras llega el tren, y la oye.',
+ `<rect x="34" y="8" width="24" height="20" rx="2" fill="none" stroke="#1d1d1d" stroke-width=".45"/><path d="M38 12 h7 v6 h-7z M48 12 h7 v6 h-7z" stroke="#1d1d1d" stroke-width=".3" fill="none"/>${P(14,30)}${P(25,30)}<path d="M5 6 h14 v6 h-9 l-3 3 v-3 h-2z" fill="#fff" stroke="#1d1d1d" stroke-width=".35"/><path d="M2 34.5 H58" stroke="#1d1d1d" stroke-width=".4"/>`],
+['En el patio','Llueve en el patio. Sigue la conversación con el grupo sin quitarse los audífonos.',
+ `${rain(4,3,52,10)}${P(16,30)}${P(30,30)}${P(44,30)}<path d="M2 34.5 H58" stroke="#1d1d1d" stroke-width=".4"/>`],
+['Llega a clase','Se quita el accesorio con un solo gesto. Los micrófonos y la pila están secos.',
+ `${P(22,30,1,'M0 -9 L3 -16 M0 -9 L-3.4 -4')}<path d="M38 18 l4 4 l9 -10" stroke="#3c8a3c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M2 34.5 H58" stroke="#1d1d1d" stroke-width=".4"/>`],
+['Por la noche','Deja el accesorio secando junto al estuche de los audífonos.',
+ `<path d="M6 26 H54" stroke="#1d1d1d" stroke-width=".45"/><rect x="16" y="19" width="12" height="7" rx="1.5" fill="none" stroke="#1d1d1d" stroke-width=".45"/><path d="M34 25.5 q3 -7 6 0" stroke="#C8102E" stroke-width=".7" fill="none"/><path d="M48 8 a5 5 0 1 0 4 8 a4 4 0 1 1 -4 -8z" fill="none" stroke="#1d1d1d" stroke-width=".4"/>`]];
+const w=63.5,gap=3.2,x0=11,y0=227,hh=38;let h='';
+S.forEach(([t,c,svg],k)=>{const x=x0+k*(w+gap);
+ h+=`<div class="panel" style="left:${x}mm;top:${y0}mm;width:${w}mm;height:${hh}mm"><span class="n">${k+1}</span><svg width="${w}mm" height="${hh}mm" viewBox="-1.75 -1 ${w} ${hh}">${svg}</svg></div>
+ <div class="cap" style="left:${x}mm;top:${y0+hh+1.6}mm;width:${w}mm"><b>${t}</b>${c}</div>`});
+document.getElementById('sb').innerHTML=h;})();
+</script>
+</body></html>
