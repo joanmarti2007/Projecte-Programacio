@@ -46,6 +46,13 @@ body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); -webkit-pri
 .panel svg { position: absolute; left: 0; top: 0; }
 .cap { position: absolute; font-size: 6.9pt; line-height: 1.25; }
 .cap b { display: block; font-size: 7pt; }
+.mbc h5 { font: 700 7pt Arial; text-transform: uppercase; letter-spacing: .05em; color: var(--red); }
+.mbc .kw { font-size: 5.8pt; color: #666; line-height: 1.25; margin-top: .6mm; height: 7.2mm; }
+.mbc .card { margin-top: 1.2mm; }
+.mbc .card img { display: block; width: 30mm; height: 14.5mm; object-fit: cover; border: .25mm solid #ccc; }
+.mbc .card b { display: block; font-size: 6.6pt; margin-top: .7mm; }
+.mbc .card span { display: block; font-size: 5.8pt; line-height: 1.2; color: #444; height: 4.6mm; }
+.sw { position: absolute; height: 6mm; font-size: 5.4pt; padding: .8mm 1mm; line-height: 1.15; }
 </style></head>
 <body><div class="sheet">
 
@@ -126,16 +133,23 @@ body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); -webkit-pri
   <b>Para Paula</b>, que lleva audífonos de pila y se los tiene que quitar cada vez que llueve, <b>diseñamos un accesorio</b> que mantiene secos los micrófonos y la pila sin tapar el sonido, <b>para que pueda llevarlos puestos todo el día.</b></div>
 
 <!-- 4 · INSIGHTS -->
-<div class="zone" style="left:8mm;top:158mm;width:404mm;height:52mm"></div>
+<div class="zone" style="left:8mm;top:158mm;width:404mm;height:40mm"></div>
 <div class="zt abs" style="left:11mm;top:160.2mm"><em>4</em>Insights</div>
 <div class="zs abs" style="left:11mm;top:165.8mm">¿Qué hemos aprendido de la investigación que abre una oportunidad de diseño? Cada post-it indica de dónde sale.</div>
 <div id="ins"></div>
 
 <!-- 5 · STORYBOARD -->
-<div class="zone" style="left:8mm;top:214mm;width:404mm;height:77mm"></div>
-<div class="zt abs" style="left:11mm;top:216.2mm"><em>5</em>Storyboard</div>
-<div class="zs abs" style="left:11mm;top:221.8mm">Un día de lluvia de Paula con el accesorio. Propuesta de guion: ajustad las viñetas a la solución final que elijáis.</div>
+<div class="zone" style="left:8mm;top:202mm;width:268mm;height:89mm"></div>
+<div class="zt abs" style="left:11mm;top:204.2mm"><em>5</em>Storyboard</div>
+<div class="zs abs" style="left:11mm;top:209.8mm">Un día de lluvia de Paula con el accesorio. Propuesta de guion: ajustad las viñetas a la solución final que elijáis.</div>
 <div id="sb"></div>
+
+<!-- 6 · MOODBOARD -->
+<div class="zone" style="left:280mm;top:202mm;width:132mm;height:89mm"></div>
+<div class="zt abs" style="left:283mm;top:204.2mm"><em>6</em>Moodboard</div>
+<div class="zs abs" style="left:283mm;top:209.8mm;width:126mm">Palabras clave de los requisitos. Las fotos son referencias de sensación y de material, no productos.</div>
+<div id="mb"></div>
+<div class="abs" style="left:283mm;top:286.2mm;width:126mm;font-size:4.9pt;color:#777;line-height:1.2">Fotos: Wikimedia Commons (autores y licencias en el Taller 04). Tonos de piel y pelo orientativos: ajustadlos con una foto de Paula.</div>
 
 </div>
 <script>
@@ -157,8 +171,8 @@ g.innerHTML=h;})();
 ['Tiene que convencer a la clínica y al audioprotesista.','Perfil'],
 ['El hueco de mercado existe: nada protege de la lluvia y deja oír a la vez.','Estudio de mercado'],
 ['Se siente orgullosa de sus audífonos: el accesorio puede ser un complemento estético.','Testeo con Paula']];
-const w=41.5,gap=3.2,x0=11,y0=171;let h='';
-I.forEach(([t,s],k)=>{h+=`<div class="pi y" style="left:${x0+k*(w+gap)}mm;top:${y0+(k%2?2:0)}mm;width:${w}mm;height:34mm;font-size:8.4pt;padding:2.2mm 2.4mm;transform:rotate(${[-1.2,.8,-.6,1,-.9,.6,-1.1,.9,-.5][k]}deg)">${t}<small>${s}</small></div>`});
+const w=41.5,gap=3.2,x0=11,y0=169.5;let h='';
+I.forEach(([t,s],k)=>{h+=`<div class="pi y" style="left:${x0+k*(w+gap)}mm;top:${y0+(k%2?1.2:0)}mm;width:${w}mm;height:24.5mm;font-size:7.6pt;padding:1.8mm 2.2mm;transform:rotate(${[-1.2,.8,-.6,1,-.9,.6,-1.1,.9,-.5][k]}deg)">${t}<small>${s}</small></div>`});
 document.getElementById('ins').innerHTML=h;})();
 // storyboard
 (function(){
@@ -177,10 +191,20 @@ const S=[
  `${P(22,30,1,'M0 -9 L3 -16 M0 -9 L-3.4 -4')}<path d="M38 18 l4 4 l9 -10" stroke="#3c8a3c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M2 34.5 H58" stroke="#1d1d1d" stroke-width=".4"/>`],
 ['Por la noche','Deja el accesorio secando junto al estuche de los audífonos.',
  `<path d="M6 26 H54" stroke="#1d1d1d" stroke-width=".45"/><rect x="16" y="19" width="12" height="7" rx="1.5" fill="none" stroke="#1d1d1d" stroke-width=".45"/><path d="M34 25.5 q3 -7 6 0" stroke="#C8102E" stroke-width=".7" fill="none"/><path d="M48 8 a5 5 0 1 0 4 8 a4 4 0 1 1 -4 -8z" fill="none" stroke="#1d1d1d" stroke-width=".4"/>`]];
-const w=63.5,gap=3.2,x0=11,y0=227,hh=38;let h='';
+const w=41.5,gap=2.4,x0=11,y0=216,hh=31;let h='';
 S.forEach(([t,c,svg],k)=>{const x=x0+k*(w+gap);
- h+=`<div class="panel" style="left:${x}mm;top:${y0}mm;width:${w}mm;height:${hh}mm"><span class="n">${k+1}</span><svg width="${w}mm" height="${hh}mm" viewBox="-1.75 -1 ${w} ${hh}">${svg}</svg></div>
+ h+=`<div class="panel" style="left:${x}mm;top:${y0}mm;width:${w}mm;height:${hh}mm"><span class="n">${k+1}</span><svg width="${w}mm" height="${hh}mm" viewBox="-1.75 -1 63.5 38">${svg}</svg></div>
  <div class="cap" style="left:${x}mm;top:${y0+hh+1.6}mm;width:${w}mm"><b>${t}</b>${c}</div>`});
 document.getElementById('sb').innerHTML=h;})();
+// moodboard
+(function(){const G=[
+['Comunicación','discreto · mate · personal · cuidado · fiable · no médico',[['m5','Discreto','No se nota más que el propio audífono.'],['m7','Personal','Tejido, color y forma que ella elegiría.']]],
+['Ergonomía','a medida · suave · ligero · sin presión · una mano · intuitivo',[['m3','A medida','Copia la forma exacta del miniRITE.'],['m6','Integrado','Se apoya en la oreja con lo que ya lleva.']]],
+['Estructura','envolvente · dos piezas · abierto por abajo · unión magnética · sin costuras',[['m4','Unión magnética','Las piezas encajan solas, con un clic.'],['m2','Membrana','Ventanas de malla sobre micrófonos y pila.']]],
+['Función','hidrófugo · transpirable · escurre · deja oír · ventila',[['m1','Hidrófugo','El agua forma gotas y resbala.'],['m8','Escurre','El agua sale por abajo y no se queda.']]]];
+const P=[['#1D1B18','tinta','#fff'],['#5B4636','tono pelo','#fff'],['#D8C3B0','tono piel','#1D1B18'],['#8C6418','ocre','#fff'],['#EEF0F2','gris lluvia','#1D1B18']];
+let h='';G.forEach(([c,kw,cards],k)=>{h+=`<div class="mbc abs" style="left:${283+k*32}mm;top:216mm;width:30mm"><h5>${c}</h5><div class="kw">${kw}</div>${cards.map(([m,t,d])=>`<div class="card"><img src="mood/${m}.jpg" alt=""><b>${t}</b><span>${d}</span></div>`).join('')}</div>`});
+P.forEach(([hex,n,fg],k)=>{h+=`<div class="sw" style="left:${283+k*25.5}mm;top:279mm;width:24mm;background:${hex};color:${fg};${hex=='#EEF0F2'?'border:.25mm solid #ccc;':''}">${hex}<br>${n}</div>`});
+document.getElementById('mb').innerHTML=h;})();
 </script>
 </body></html>
