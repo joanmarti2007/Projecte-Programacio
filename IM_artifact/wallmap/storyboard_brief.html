@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Storyboard del proyecto Brief</title>
+<style>
+@page { size: 420mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --red: #C8102E; --ink: #1d1d1d; }
+html, body { background: #fff; }
+body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 420mm; height: 297mm; overflow: hidden; background: #fff; }
+.abs { position: absolute; }
+.grid { position: absolute; inset: 0; pointer-events: none; }
+.grid i { position: absolute; border-color: #e3e3e3; border-style: dashed; border-width: 0; }
+.grid b { position: absolute; font: 700 6.5pt Arial; color: #b5b5b5; }
+.head { left: 8mm; top: 6mm; width: 404mm; height: 24mm; border-bottom: .5mm solid var(--ink); }
+.brand { font: 700 7pt Arial; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.title { font: 900 19pt/1.05 "Arial Black", Arial, sans-serif; margin-top: 1.5mm; }
+.meta { font-size: 7.5pt; color: #555; margin-top: 1.2mm; }
+.intro { position: absolute; right: 0; top: 0; width: 196mm; height: 21mm; border: .6mm solid var(--red); border-radius: 2mm; padding: 2.5mm 3.5mm; color: #7a3b44; font-size: 8.5pt; line-height: 1.35; }
+.intro b { color: var(--red); }
+.panel { position: absolute; border: .45mm solid var(--ink); background: #fff; overflow: hidden; }
+.panel .n { position: absolute; left: 2mm; top: 1.5mm; font: 900 13pt "Arial Black", Arial; color: var(--red); }
+.panel .shot { position: absolute; right: 2mm; top: 2mm; font: 700 6.5pt Arial; letter-spacing: .08em; text-transform: uppercase; background: #fff; border: .3mm solid var(--ink); padding: .6mm 1.4mm; }
+.panel svg { position: absolute; left: 0; top: 0; }
+.cap { position: absolute; font-size: 8.6pt; line-height: 1.32; }
+.cap b { display: block; font: 900 10.5pt "Arial Black", Arial; margin-bottom: 1mm; }
+.cap .snd { display: block; margin-top: 1.4mm; padding-top: 1.2mm; border-top: .3mm dashed #999; color: #555; font-size: 8pt; }
+.cap .snd::before { content: "Sonido · "; font-weight: 700; color: var(--red); }
+.note { position: absolute; left: 8mm; width: 404mm; font-size: 6.6pt; color: #666; line-height: 1.35; }
+</style></head>
+<body><div class="sheet">
+<div class="grid" id="grid"></div>
+
+<div class="abs head">
+  <div class="brand">Engineering Design Process ELISAVA · Metodologías del Diseño · Proyecto Brief, diseño inclusivo</div>
+  <div class="title">STORYBOARD · UN DÍA DE LLUVIA CON LA FUNDA</div>
+  <div class="meta">Propuesta P1 · Funda hidrofóbica · Grupo 4 · Persona usuaria: Paula, 15 años · GEDI 1.º · 2026-2027</div>
+  <div class="intro"><b>Cómo leerlo.</b> Ocho viñetas, de la mañana a la noche, que muestran cómo la funda cambia un día de lluvia de Paula. Cada una indica el plano, lo que pasa y lo que se oye, para usarla también como guion del vídeo. Los dibujos son orientativos: copiadlos con la rejilla y ajustad la funda a vuestro prototipo.</div>
+</div>
+
+<div id="sb"></div>
+
+<p class="note" style="top:286.5mm">Datos de la investigación: trayecto Sabadell–Barcelona en FGC y metro (perfil de usuario); 6 veces quitarse y ponerse los audífonos en un día de lluvia (diario de usuario, 3 de noviembre); orgullo por sus audífonos (testeo con Paula). Las prestaciones de la funda (dejar oír y dejar respirar la pila) son objetivos de diseño que hay que comprobar con el prototipo.</p>
+</div>
+<script>
+(function(){const g=document.getElementById('grid');const cols=6,rows=4,W=420,H=297;let h='';
+for(let i=1;i<cols;i++)h+=`<i style="left:${W/cols*i}mm;top:0;bottom:0;border-left-width:.25mm"></i>`;
+for(let j=1;j<rows;j++)h+=`<i style="top:${H/rows*j}mm;left:0;right:0;border-top-width:.25mm"></i>`;
+for(let i=0;i<cols;i++)h+=`<b style="left:${W/cols*i+W/cols/2-1}mm;top:1.2mm">${'ABCDEF'[i]}</b><b style="left:${W/cols*i+W/cols/2-1}mm;bottom:1mm">${'ABCDEF'[i]}</b>`;
+for(let j=0;j<rows;j++)h+=`<b style="left:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b><b style="right:1.6mm;top:${H/rows*j+H/rows/2}mm">${j+1}</b>`;
+g.innerHTML=h;})();
+
+(function(){
+const K='#1d1d1d', R='#C8102E', B='#6f9fc9';
+const L=(d,w=.6,c=K,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// persona: x,y = pies; s = escala; arms = path opcional; paula = pelo largo y audífono rojo
+const P=(x,y,s=1,o={})=>{const arm=o.arm||'M0 -15 L-5 -6 M0 -15 L5 -6';
+ const hair=o.paula?L('M-4.6 -27 q0 -6 4.6 -6.4 q4.6 .4 4.6 6.4 l.6 6 M-4.6 -27 l-.6 6',.6):'';
+ const aid=o.paula?`<path d="M4.4 -28.6 q2.2 1.2 .8 3.6" stroke="${R}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`:'';
+ return `<g transform="translate(${x} ${y}) scale(${s})">${L('M0 -21 V-6 M0 -6 L-4 6 M0 -6 L4 6 '+arm,.7)}<circle cx="0" cy="-26" r="5" fill="#fff" stroke="${K}" stroke-width=".7"/>${hair}${aid}</g>`};
+const rain=(x,y,w,h,st=5)=>{let r='';for(let i=0;i<w;i+=st)for(let j=0;j<h;j+=7)r+=L(`M${x+i+(j%14?2.5:0)} ${y+j} l-1.2 3`,.45,B);return r};
+const ground=y=>L(`M3 ${y} H92`,.5);
+const bubble=(x,y,w,t)=>`<g><path d="M${x} ${y} h${w} v9 h-${w-6} l-3 3.5 v-3.5 h-3 z" fill="#fff" stroke="${K}" stroke-width=".45"/><text x="${x+w/2}" y="${y+6.2}" font-size="4.2" text-anchor="middle" font-family="Arial">${t}</text></g>`;
+// oreja con miniRITE (primer plano); fun = funda dibujada
+const ear=(x,y,s,fun,arrow)=>`<g transform="translate(${x} ${y}) scale(${s})">
+ ${L('M0 0 q-2 -14 10 -16 q12 -1 12 12 q0 8 -6 12 q-4 3 -3 9 q1 6 -5 6 q-6 0 -7 -6',.9)}
+ ${L('M6 -4 q2 -6 7 -4 q4 3 0 8',.5)}
+ <rect x="18" y="-22" width="7" height="22" rx="3.5" transform="rotate(18 21 -11)" fill="#d9d9d9" stroke="${K}" stroke-width=".6"/>
+ ${L('M20 -2 q-6 6 -10 4',.5)}
+ ${fun?`<rect x="16.6" y="-24" width="9.8" height="22.5" rx="4.9" transform="rotate(18 21 -11)" fill="none" stroke="${R}" stroke-width="1.1" stroke-dasharray="${fun==='slide'?'2 1.2':'none'}"/>`:''}
+ ${arrow?L('M34 -30 l-5 9 M29 -21 l-.4 -3.6 M29 -21 l3 -1.4',.8,R):''}</g>`;
+const S=[
+['Mañana en casa','Plano general','Desde la ventana ve que llueve. Hasta ahora, este era el momento de dejar los audífonos en el estuche.','La lluvia contra el cristal.',
+ `<rect x="48" y="9" width="36" height="34" fill="#f4f8fb" stroke="${K}" stroke-width=".7"/>${L('M66 9 V43 M48 26 H84',.45)}${rain(50,11,32,30,4.5)}${P(30,56,1.25,{paula:1,arm:'M0 -15 L5 -9 L9 -13 M0 -15 L-5 -6'})}${ground(56)}`],
+['Se pone la funda','Plano detalle','Desliza la funda hidrofóbica sobre cada audífono, por detrás de la oreja, antes de salir de casa.','Un roce suave; ningún clic.',
+ `${ear(30,46,1.45,'slide',1)}<text x="74" y="58" font-size="4" font-family="Arial" fill="${R}">funda</text>${L('M73 56 l-11 -12',.4,R)}`],
+['Camino de la estación','Plano medio','Llueve y va con los audífonos puestos, sin paraguas para las orejas ni prisas por quitárselos.','Tráfico, pasos y lluvia: lo oye todo.',
+ `${rain(4,6,88,40)}${P(40,58,1.5,{paula:1,arm:'M0 -15 L-6 -8 M0 -15 L6 -8'})}${L('M70 30 q4 3 0 6 M74 27 q7 6 0 12',.6)}${ground(58)}`],
+['Las gotas resbalan','Plano detalle','El agua forma gotas y resbala por la funda. Está pensada para dejar pasar el sonido y el aire que necesita la pila.','Primer plano de la lluvia, amortiguado.',
+ `${ear(24,48,1.45,'on')}${[[54,18],[58,26],[55,34],[60,40]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="1.6" ry="2.2" fill="#dbe9f5" stroke="${B}" stroke-width=".5"/>`).join('')}${L('M62 22 l0 22',.4,B)}${L('M76 22 q-5 3 -9 3 M76 28 q-5 0 -9 0',.6)}<text x="78" y="27" font-size="3.6" font-family="Arial">sonido</text>${L('M70 46 q-4 -2 -8 -1',.6,R)}<text x="72" y="48" font-size="3.6" font-family="Arial" fill="${R}">aire</text>`],
+['Andén de FGC','Plano medio','Habla con una amiga mientras llega el tren y la entiende sin pedir que lo repita.','«¿Vienes luego?» y el tren que entra.',
+ `<rect x="56" y="12" width="34" height="30" rx="3" fill="none" stroke="${K}" stroke-width=".7"/>${L('M60 17 h11 v9 h-11z M75 17 h11 v9 h-11z',.45)}${P(20,56,1.35,{paula:1})}${P(38,56,1.35)}${bubble(30,-4,30,'¿Vienes luego?')}${ground(56)}`],
+['Patio, en el recreo','Plano general','Llueve en el patio. Antes se quitaba y se ponía los audífonos hasta 6 veces en un día así; hoy sigue la conversación con su grupo.','Risas del grupo bajo la lluvia.',
+ `${rain(4,5,88,24)}${P(22,58,1.15)}${P(38,58,1.15,{paula:1})}${P(54,58,1.15)}${P(70,58,1.15)}<text x="79" y="42" font-size="7" font-family="Arial Black,Arial" fill="${R}">×6</text>${L('M77 36 l14 8 M91 36 l-14 8',.8,R)}${ground(58)}`],
+['Por la noche','Plano detalle','Seca la funda y la deja junto al estuche de los audífonos. Mañana la vuelve a usar.','Silencio de casa.',
+ `${L('M6 48 H90',.6)}<rect x="16" y="34" width="26" height="14" rx="3" fill="none" stroke="${K}" stroke-width=".7"/>${L('M16 40 H42',.4)}<rect x="56" y="34" width="8" height="14" rx="4" fill="none" stroke="${R}" stroke-width="1"/><rect x="68" y="34" width="8" height="14" rx="4" fill="none" stroke="${R}" stroke-width="1"/>${L('M60 30 q1 -3 0 -5 M72 30 q1 -3 0 -5',.4,B)}${L('M82 8 a7 7 0 1 0 6 11 a5.5 5.5 0 1 1 -6 -11z',.6)}`],
+['Oír también cuando llueve','Primer plano','Paula sonríe con los audífonos a la vista y la funda en el color que ha elegido. Está orgullosa de sus audífonos y no tiene que esconderlos.','Texto en pantalla: «Oír también cuando llueve».',
+ `<circle cx="42" cy="34" r="17" fill="#fff" stroke="${K}" stroke-width=".9"/>${L('M25 32 q0 -20 17 -20 q17 0 17 20 M25 32 l-2 22 M59 32 l2 22',.8)}${L('M36 40 q6 5 12 0',.7)}<circle cx="36" cy="31" r="1" fill="${K}"/><circle cx="48" cy="31" r="1" fill="${K}"/><rect x="58.5" y="22" width="6" height="15" rx="3" fill="${R}" fill-opacity=".25" stroke="${R}" stroke-width="1"/>${rain(70,6,22,40)}`]];
+const W=95, G=8, X0=8, PH=80, rows=[37, 156];
+let h='';
+S.forEach(([t,shot,c,snd,svg],k)=>{const x=X0+(k%4)*(W+G), y=rows[Math.floor(k/4)];
+ h+=`<div class="panel" style="left:${x}mm;top:${y}mm;width:${W}mm;height:${PH}mm"><svg width="${W}mm" height="${PH}mm" viewBox="0 -7 95 80">${svg}</svg><span class="n">${k+1}</span><span class="shot">${shot}</span></div>
+ <div class="cap" style="left:${x}mm;top:${y+PH+2.5}mm;width:${W}mm"><b>${t}</b>${c}<span class="snd">${snd}</span></div>`});
+document.getElementById('sb').innerHTML=h;})();
+</script>
+</body></html>
