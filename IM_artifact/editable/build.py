@@ -39,7 +39,7 @@ out = ('<title>Informe de metodologías A4</title>\n'
        f'<template id="tpl">{tpl}</template>\n'
        f'<script id="app">{app}</script>\n')
 (root/'im_a4_editable.html').write_text(out)
-refs = sorted(set(re.findall(r'src="((?:fotos|img)/[^"]+)"', tpl)))
+refs = sorted(set(re.findall(r"""(?:src="|url\(['"]?)((?:fotos|img)/[^"')]+)""", tpl)))
 (root/'state.json').write_text('{"t":{},"img":{}}')
 refs.append('state.json')
 json.dump({r: r for r in refs}, open(root/'editable/files.json','w'), indent=0)
